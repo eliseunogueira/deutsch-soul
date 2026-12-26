@@ -1,67 +1,27 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Configuração de cores e fontes personalizada (Tailwind v4 CSS-first) */
+@theme {
+  --color-soul-black: #0a0a0a;
+  --color-soul-red: #dd0000;
+  --color-soul-red-dark: #b80000;
+  --color-soul-gray-50: #fafafa;
+  --color-soul-gray-100: #f5f5f5;
+  --color-soul-gray-200: #e5e5e5;
+  --color-soul-gray-500: #737373;
+  --color-soul-gray-600: #525252;
+  --color-soul-gray-700: #404040;
+  --color-soul-gray-900: #171717;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
 
 @layer base {
   body {
     @apply bg-soul-gray-50 text-soul-gray-900 font-sans antialiased;
   }
-}
-
-@layer components {
-  /* Botão primário */
-  .btn-primary {
-    @apply bg-soul-black text-white px-5 py-2.5 rounded-lg font-medium
-    transition-all duration-200 hover:bg-soul-gray-800
-    active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed;
-  }
-
-  /* Botão secundário */
-  .btn-secondary {
-    @apply bg-white text-soul-black border border-soul-gray-200 px-5 py-2.5 rounded-lg font-medium
-    transition-all duration-200 hover:border-soul-black
-    active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed;
-  }
-
-  /* Botão de áudio (destaque) */
-  .btn-audio {
-    @apply bg-soul-red text-white px-6 py-3 rounded-xl font-semibold
-    transition-all duration-200 hover:bg-soul-red-dark hover:shadow-elevated
-    active:scale-95 flex items-center gap-2;
-  }
-
-  /* Card */
-  .card {
-    @apply bg-white rounded-2xl shadow-card border border-soul-gray-100 p-6;
-  }
-
-  /* Badge */
-  .badge {
-    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold;
-  }
-
-  .badge-local {
-    @apply bg-green-100 text-green-800;
-  }
-
-  .badge-online {
-    @apply bg-blue-100 text-blue-800;
-  }
-
-  .badge-premium {
-    @apply bg-gradient-to-r from-indigo-500 to-purple-600 text-white;
-  }
-}
-
-/* Scrollbar customizada */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-soul-gray-100 rounded;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-soul-gray-300 rounded hover:bg-soul-gray-400;
 }

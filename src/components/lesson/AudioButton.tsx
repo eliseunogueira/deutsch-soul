@@ -21,12 +21,12 @@ export function AudioButton({ item }: { item: LearningItem }) {
         onClick={handleClick}
         aria-label={`Ouvir pronúncia de ${item.german}`}
         aria-pressed={status === 'playing'}
-        className='rounded-md border px-4 py-2 text-sm font-medium'
+        className='inline-flex items-center justify-center rounded border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:border-[var(--color-brand)] hover:bg-[var(--color-brand-light)] transition-colors'
       >
         {status === 'playing' ? 'Tocando...' : '🔊 Ouvir'}
       </button>
       {status === 'error' && (
-        <p className='mt-1 text-xs text-red-600' role='alert'>
+        <p className='mt-1 text-xs text-[var(--color-error)]' role='alert'>
           Áudio indisponível neste navegador. Use o texto como apoio.
         </p>
       )}

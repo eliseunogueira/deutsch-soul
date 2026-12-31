@@ -1,6 +1,6 @@
 // src/components/lesson/exercises/SpeakingExercise.tsx
 import { useState, useEffect, useRef, useCallback } from 'react';
-import type { SpeakingRepeatExercise, SpeakingAnswerExercise, LearningItem } from '../../../../types/lesson';
+import type { SpeakingRepeatExercise, SpeakingAnswerExercise, LearningItem } from '../../../types/lesson';
 import { speechRecognizer } from '../../../features/speech/SpeechRecognizer';
 import { matchRepeat, matchAnswer, matchPatterns } from '../../../features/speech/speechMatching';
 import { AudioButton } from '../AudioButton';
@@ -127,26 +127,26 @@ export function SpeakingExercise({ exercise, items, onSubmitResult, onAdvance }:
   if (state === 'result' && result) {
     return (
       <div className='space-y-4' role='status' aria-live='polite'>
-        <div className={`rounded-lg p-4 ${result.correct ? 'border-green-200 bg-green-50' : 'border-amber-200 bg-amber-50'}`}>
+        <div className={`rounded border p-4 ${result.correct ? 'border-green-200/60 bg-green-50' : 'border-amber-200/60 bg-amber-50'}`}>
           <div className='flex items-center gap-2 mb-2'>
             <span className='text-xl'>{result.correct ? '✓' : '⚠'}</span>
-            <strong className={result.correct ? 'text-green-800' : 'text-amber-800'}>
+            <strong className={`${result.correct ? 'text-green-800' : 'text-amber-800'} font-serif`}>
               {result.correct ? 'Muito bem!' : 'Quase lá'}
             </strong>
           </div>
 
-          <div className='text-sm space-y-1'>
-            <p><strong>Você disse:</strong> {result.transcript || '(nada reconhecido)'}</p>
+          <div className='text-sm space-y-1 text-neutral-700'>
+            <p><strong className='text-neutral-900'>Você disse:</strong> {result.transcript || '(nada reconhecido)'}</p>
             {exercise.type === 'speaking_repeat' && (
-              <p><strong>Esperado:</strong> {exercise.targetText}</p>
+              <p><strong className='text-neutral-900'>Esperado:</strong> {exercise.targetText}</p>
             )}
             {exercise.type === 'speaking_answer' && (
-              <p><strong>Palavras-chave:</strong> {exercise.expectedKeywords.join(', ')}</p>
+              <p><strong className='text-neutral-900'>Palavras-chave:</strong> {exercise.expectedKeywords.join(', ')}</p>
             )}
           </div>
 
           {!result.correct && (
-            <p className='text-xs mt-2 opacity-80'>
+            <p className='text-xs mt-2 opacity-70 text-neutral-600'>
               Tente novamente ou use a opção de digitação abaixo.
             </p>
           )}
@@ -156,17 +156,17 @@ export function SpeakingExercise({ exercise, items, onSubmitResult, onAdvance }:
           {!result.correct && (
             <button
               onClick={handleRetry}
-              className='flex-1 rounded-md border border-amber-300 bg-white px-4 py-2 text-sm font-medium text-amber-800 hover:bg-amber-100 transition-colors'
+              className='flex-1 rounded border border-amber-300 bg-white px-4 py-2 text-sm font-medium text-amber-800 hover:bg-amber-100 transition-colors'
             >
               Tentar novamente
             </button>
           )}
           <button
             onClick={onAdvance}
-            className={`flex-1 rounded-md px-4 py-2 text-sm font-medium text-white transition-colors ${
+            className={`flex-1 rounded border px-4 py-2 text-sm font-medium text-white transition-colors ${
               result.correct
-                ? 'bg-green-600 hover:bg-green-700'
-                : 'bg-amber-600 hover:bg-amber-700'
+                ? 'border-green-600 bg-green-600 hover:bg-green-700'
+                : 'border-amber-600 bg-amber-600 hover:bg-amber-700'
             }`}
           >
             {result.correct ? 'Continuar' : 'Ver resposta e avançar'}
@@ -174,8 +174,8 @@ export function SpeakingExercise({ exercise, items, onSubmitResult, onAdvance }:
         </div>
 
         {/* Typing fallback */}
-        <details className='border-t pt-3'>
-          <summary className='text-sm font-medium cursor-pointer'>
+        <details className='border-t border-neutral-200/60 pt-3'>
+          <summary className='text-sm font-medium cursor-pointer text-[var(--color-action)] hover:text-[var(--color-brand)]'>
             Não consigo falar agora → Digitar resposta
           </summary>
           <div className='mt-3 space-y-2'>
@@ -185,13 +185,13 @@ export function SpeakingExercise({ exercise, items, onSubmitResult, onAdvance }:
               onChange={(e) => setTypedInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleTypingSubmit()}
               placeholder='Digite em alemão...'
-              className='w-full rounded-md border px-4 py-3 text-base focus:border-soul-red focus:outline-none focus:ring-1 focus:ring-soul-red'
+              className='w-full rounded border border-neutral-300 bg-white px-4 py-3 text-base focus:border-[var(--color-brand)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-light)]'
               autoFocus
             />
             <button
               onClick={handleTypingSubmit}
               disabled={!typedInput.trim()}
-              className='w-full rounded-md bg-soul-red px-4 py-3 text-sm font-medium text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-soul-red-dark transition-colors'
+              className='w-full rounded border border-[var(--color-brand)] bg-[var(--color-brand)] px-4 py-3 text-sm font-medium text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--color-brand-light)] transition-colors'
             >
               Verificar resposta
             </button>
@@ -204,10 +204,10 @@ export function SpeakingExercise({ exercise, items, onSubmitResult, onAdvance }:
   // Idle, listening, or processing state
   return (
     <div className='space-y-4'>
-      <p className='text-lg font-medium'>{getPromptText()}</p>
+      <p className='text-lg font-serif font-medium text-neutral-800'>{getPromptText()}</p>
 
       {getTargetText() && (
-        <p className='text-xl font-mono text-soul-red bg-red-50 px-4 py-3 rounded-lg'>
+        <p className='text-xl font-mono text-[var(--color-error)] bg-[var(--color-error-light)] px-4 py-3 rounded border border-[var(--color-error-light)]'>
           {getTargetText()}
         </p>
       )}
@@ -215,8 +215,8 @@ export function SpeakingExercise({ exercise, items, onSubmitResult, onAdvance }:
       {audioItem && <AudioButton item={audioItem} />}
 
       {state === 'listening' && (
-        <div className='rounded-lg border-2 border-soul-red bg-red-50 p-4 text-center animate-pulse'>
-          <div className='flex items-center justify-center gap-2 text-soul-red font-medium'>
+        <div className='rounded border-2 border-[var(--color-brand)] bg-[var(--color-brand-light)] p-4 text-center animate-pulse'>
+          <div className='flex items-center justify-center gap-2 text-[var(--color-brand)] font-medium'>
             <span className='relative'>
               <svg width='24' height='24' viewBox='0 0 24 24' fill='currentColor'>
                 <path d='M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z' />
@@ -226,15 +226,15 @@ export function SpeakingExercise({ exercise, items, onSubmitResult, onAdvance }:
             <span>Ouvindo... Fale agora</span>
           </div>
           <div className='mt-2 flex justify-center gap-1'>
-            <span className='w-2 h-2 rounded-full bg-soul-red animate-bounce' style={{animationDelay: '0ms'}} />
-            <span className='w-2 h-2 rounded-full bg-soul-red animate-bounce' style={{animationDelay: '150ms'}} />
-            <span className='w-2 h-2 rounded-full bg-soul-red animate-bounce' style={{animationDelay: '300ms'}} />
+            <span className='w-2 h-2 rounded-full bg-[var(--color-brand)] animate-bounce' style={{animationDelay: '0ms'}} />
+            <span className='w-2 h-2 rounded-full bg-[var(--color-brand)] animate-bounce' style={{animationDelay: '150ms'}} />
+            <span className='w-2 h-2 rounded-full bg-[var(--color-brand)] animate-bounce' style={{animationDelay: '300ms'}} />
           </div>
         </div>
       )}
 
       {state === 'processing' && (
-        <div className='rounded-lg border border-blue-200 bg-blue-50 p-4 text-center'>
+        <div className='rounded border border-blue-200/60 bg-blue-50 p-4 text-center'>
           <div className='flex items-center justify-center gap-2 text-blue-700 font-medium'>
             <svg className='animate-spin' width='20' height='20' viewBox='0 0 24 24' fill='none'>
               <circle className='opacity-25' cx='12' cy='12' r='10' stroke='currentColor' strokeWidth='4' />
@@ -246,11 +246,11 @@ export function SpeakingExercise({ exercise, items, onSubmitResult, onAdvance }:
       )}
 
       {error && (
-        <div className='rounded-lg border border-red-200 bg-red-50 p-3 text-red-700 text-sm'>
+        <div className='rounded border border-[var(--color-error-light)] bg-[var(--color-error-light)] p-3 text-[var(--color-error)] text-sm'>
           <strong>Erro:</strong> {error}
           <button
             onClick={handleStartListening}
-            className='ml-2 text-sm underline hover:no-underline'
+            className='ml-2 text-sm underline hover:no-underline text-[var(--color-brand)]'
           >
             Tentar novamente
           </button>
@@ -260,7 +260,7 @@ export function SpeakingExercise({ exercise, items, onSubmitResult, onAdvance }:
       {state === 'idle' && !error && (
         <button
           onClick={handleStartListening}
-          className='w-full rounded-lg bg-soul-red px-6 py-4 text-lg font-medium text-white hover:bg-soul-red-dark transition-colors'
+          className='w-full rounded border border-[var(--color-brand)] bg-[var(--color-brand)] px-6 py-4 text-lg font-medium text-white hover:bg-[var(--color-brand-light)] transition-colors'
         >
           🎤 Iniciar gravação
         </button>
@@ -268,14 +268,14 @@ export function SpeakingExercise({ exercise, items, onSubmitResult, onAdvance }:
 
       {/* Engine info */}
       {engineName && state !== 'idle' && (
-        <p className='text-xs text-center opacity-60'>
+        <p className='text-xs text-center text-[var(--color-text-sub)] opacity-80'>
           Motor: {engineName === 'native' ? 'Navegador (Web Speech API)' : engineName === 'firefox-ondevice' ? 'Firefox (on-device)' : 'TinyASR (offline)'}
         </p>
       )}
 
       {/* Typing fallback */}
-      <details className='border-t pt-3'>
-        <summary className='text-sm font-medium cursor-pointer'>
+      <details className='border-t border-neutral-200/60 pt-3'>
+        <summary className='text-sm font-medium cursor-pointer text-[var(--color-action)] hover:text-[var(--color-brand)]'>
           Não consigo falar agora → Digitar resposta
         </summary>
         <div className='mt-3 space-y-2'>
@@ -285,13 +285,13 @@ export function SpeakingExercise({ exercise, items, onSubmitResult, onAdvance }:
             onChange={(e) => setTypedInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleTypingSubmit()}
             placeholder='Digite em alemão...'
-            className='w-full rounded-md border px-4 py-3 text-base focus:border-soul-red focus:outline-none focus:ring-1 focus:ring-soul-red'
+            className='w-full rounded border border-neutral-300 bg-white px-4 py-3 text-base focus:border-[var(--color-brand)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-light)]'
             autoFocus
           />
           <button
             onClick={handleTypingSubmit}
             disabled={!typedInput.trim()}
-            className='w-full rounded-md bg-soul-red px-4 py-3 text-sm font-medium text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-soul-red-dark transition-colors'
+            className='w-full rounded border border-[var(--color-brand)] bg-[var(--color-brand)] px-4 py-3 text-sm font-medium text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--color-brand-light)] transition-colors'
           >
             Verificar resposta
           </button>

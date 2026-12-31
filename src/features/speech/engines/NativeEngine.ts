@@ -61,7 +61,7 @@ export class NativeEngine implements SpeechRecognitionEngine {
 
   async isAvailable(): Promise<boolean> {
     if (typeof window === 'undefined') return false;
-    return 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window;
+    return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   }
 
   async start(config: RecognitionConfig): Promise<void> {

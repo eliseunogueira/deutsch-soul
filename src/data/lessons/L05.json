@@ -150,7 +150,7 @@
       "id": "L05-EX03",
       "type": "speaking_repeat",
       "prompt": "Repita o número em alemão:",
-      "targetText": "siebenundvierzig",
+      "targetText": "einundzwanzig",
       "audioItemId": "L05-02",
       "skillTested": "pronunciation",
       "relatedItemId": "L05-02"
@@ -176,9 +176,9 @@
     {
       "id": "L05-EX06",
       "type": "translation_production",
-      "prompt": "Como dizer '47' em alemão?",
-      "correctAnswer": "siebenundvierzig",
-      "acceptableAnswers": ["siebenundvierzig", "siebenundvierzig."],
+      "prompt": "Como dizer '21' em alemão?",
+      "correctAnswer": "einundzwanzig",
+      "acceptableAnswers": ["einundzwanzig", "einundzwanzig."],
       "skillTested": "production",
       "relatedItemId": "L05-02"
     }

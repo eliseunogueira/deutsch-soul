@@ -50,7 +50,7 @@ export class AudioPlayer {
       return this.playFile(item.audio.fileUrl);
     }
     if (item.audio.tts?.enabled) {
-      const voiceName = useVoiceStore.getState().voiceName || item.audio.tts.voiceName;
+      const voiceName = useVoiceStore.getState().voiceName || item.audio.tts.voiceName || undefined;
       return this.playTTS({ ...item.audio.tts, voiceName }, item.german);
     }
     console.warn(`[AudioPlayer] Áudio indisponível para o item ${item.id}`);

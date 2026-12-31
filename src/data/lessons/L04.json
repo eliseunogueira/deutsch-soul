@@ -67,7 +67,7 @@
     },
     {
       "id": "L04-05",
-      "category": "separable_verb_intro",
+      "category": "infinitive_construction",
       "skill": "grammar",
       "register": "neutral",
       "german": "Ich gehe gern spazieren.",
@@ -75,10 +75,10 @@
       "pronunciationApproximation": "Ikh ge-e gern shpa-tsi-ren",
       "ipa": "/ɪç ˈɡeːə ɡɛʁn ʃpaˈtsiːʁən/",
       "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
-      "context": "Primeiro verbo separável: 'spazieren gehen'.",
-      "vocabularyNotes": "'spazieren gehen' = passear, caminhar.",
-      "grammarNotes": "Verbo separável: 'gehen' separa o prefixo 'spazieren'. Frase principal: 'Ich gehe spazieren.' Prefixo vai para o final.",
-      "usageNotes": "Outros separáveis: 'aufstehen', 'anrufen', 'einkaufen', 'fernsehen'."
+      "context": "Construção com infinitivo: 'spazieren gehen'.",
+      "vocabularyNotes": "'spazieren gehen' = passear, caminhar. 'spazieren' fica no infinitivo no final.",
+      "grammarNotes": "Construção: verbo conjugado ('gehe') + 'gern' + infinitivo ('spazieren') no final da frase. Não é verbo separável — é infinitivo complementar.",
+      "usageNotes": "Outros exemplos: 'Ich schwimme gern', 'Ich lese gern'. Verbos separáveis reais (prefixo separa): 'aufstehen' → 'ich stehe auf', 'einkaufen' → 'ich kaufe ein'."
     },
     {
       "id": "L04-06",

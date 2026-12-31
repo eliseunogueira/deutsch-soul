@@ -8,12 +8,12 @@ describe('speechMatching', () => {
       expect(normalizeGerman('  HELLO WORLD  ')).toBe('hello world');
     });
 
-    it('handles ß → ss', () => {
+    it('handles ß -> ss', () => {
       expect(normalizeGerman('Ich heiße Müller')).toBe('ich heisse mueller');
       expect(normalizeGerman('Straße')).toBe('strasse');
     });
 
-    it('handles ä → ae, ö → oe, ü → ue', () => {
+    it('handles ä -> ae, ö -> oe, ü -> ue', () => {
       expect(normalizeGerman('Ärger')).toBe('aerger');
       expect(normalizeGerman('Österreich')).toBe('oesterreich');
       expect(normalizeGerman('für')).toBe('fuer');
@@ -56,33 +56,30 @@ describe('speechMatching', () => {
   });
 
   describe('matchAnswer', () => {
-    it('returns true when all keywords present (order-insensitive)', () => {
+    it('returns true when at least one keyword present', () => {
       expect(
-        matchAnswer(['ich komme aus', 'brasilien'], 'ich komme aus brasilien')
+        matchAnswer(['ich lese gern', 'ich mache gern sport'], 'ich lese gern')
       ).toBe(true);
       expect(
-        matchAnswer(['ich komme aus', 'brasilien'], 'brasilien ich komme aus')
-      ).toBe(true);
-    });
-
-    it('returns true when keywords embedded in longer text', () => {
-      expect(
-        matchAnswer(['ich komme aus', 'brasilien'], 'eu venho do brasil ich komme aus brasilien')
+        matchAnswer(['ich lese gern', 'ich mache gern sport'], 'ich mache gern sport')
       ).toBe(true);
     });
 
-    it('returns false when keyword missing', () => {
+    it('returns true when keyword embedded in longer text', () => {
       expect(
-        matchAnswer(['ich komme aus', 'brasilien'], 'ich bin ana')
+        matchAnswer(['ich lese gern', 'ich mache gern sport'], 'eu gosto de ler ich lese gern')
+      ).toBe(true);
+    });
+
+    it('returns false when no keywords present', () => {
+      expect(
+        matchAnswer(['ich lese gern', 'ich mache gern sport'], 'ich höre musik')
       ).toBe(false);
     });
 
     it('handles normalization on both sides', () => {
       expect(
-        matchAnswer(['Ich komme aus', 'Brasilien'], 'ICH KOMME AUS BRASILIEN')
-      ).toBe(true);
-      expect(
-        matchAnswer(['wo wohnst du', 'berlin'], 'Wo wohnst du? Berlin!')
+        matchAnswer(['Ich lese gern', 'Ich mache gern Sport'], 'ICH LESE GERN')
       ).toBe(true);
     });
   });

@@ -26,12 +26,13 @@ export function matchRepeat(expected: string, recognized: string): boolean {
 }
 
 /**
- * Check if recognized text contains all expected keywords for answer exercises.
+ * Check if recognized text contains any of the expected keywords for answer exercises.
  * Order-insensitive, uses normalized comparison.
+ * At least one keyword must be present for a valid answer.
  */
 export function matchAnswer(keywords: string[], recognized: string): boolean {
   const normalizedRecognized = normalizeGerman(recognized);
-  return keywords.every((keyword) => normalizedRecognized.includes(normalizeGerman(keyword)));
+  return keywords.some((keyword) => normalizedRecognized.includes(normalizeGerman(keyword)));
 }
 
 /**

@@ -1,7 +1,5 @@
-import { lesson01 } from './lesson01';
-// import { lesson02 } from './lesson02'; // Futuro
+import type { Lesson } from '../../types/lesson';
+import L01 from './L01.json';
+import L02 from './L02.json';
 
-export const lessons = [lesson01]; // Array que crescerá sem mudar o App.tsx
-
-export const getLessonById = (id: string) => lessons.find(l => l.id === id);
-export const getAllLessons = () => lessons;
+export const lessons = [L01, L02] as Lesson[];

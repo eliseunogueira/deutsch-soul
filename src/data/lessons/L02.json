@@ -1,0 +1,390 @@
+{
+  "lessonId": "L02",
+  "phase": 1,
+  "title": "Wer bist du?",
+  "objective": "Ao final desta lição, o aluno será capaz de dizer de onde vem, sua idade e profissão, além de perguntar essas informações em um microdiálogo de apresentação.",
+  "context": "Você está no primeiro dia de um curso de alemão em Berlim. Você conhece a Anna, uma estudante alemã. Vocês trocam informações básicas: nome, origem, idade e profissão.",
+  "items": [
+    {
+      "id": "L02-01",
+      "category": "dialogue_greeting",
+      "skill": "vocabulary",
+      "register": "informal",
+      "german": "Hallo! Ich bin Anna. Wie heißt du?",
+      "portuguese": "Olá! Eu sou a Anna. Como você se chama?",
+      "pronunciationApproximation": "Ha-lô! Ikh bin Á-na. Vi haist du?",
+      "ipa": "/ˈhalo ɪç bɪn ˈʔana viː haɪst duː/",
+      "audio": {
+        "tts": {
+          "enabled": true,
+          "lang": "de-DE",
+          "rate": 0.85
+        }
+      },
+      "context": "Abertura do diálogo. Anna se apresenta e pergunta seu nome de forma informal.",
+      "vocabularyNotes": "'Ich bin' = eu sou. Combina o cumprimento com a apresentação direta.",
+      "usageNotes": "Em contextos informais entre jovens, 'Ich bin [Nome]' é mais comum que 'Ich heiße [Nome]'."
+    },
+    {
+      "id": "L02-02",
+      "category": "dialogue_response",
+      "skill": "vocabulary",
+      "register": "informal",
+      "german": "Ich heiße Lucas. Freut mich!",
+      "portuguese": "Eu me chamo Lucas. Prazer!",
+      "pronunciationApproximation": "Ikh hai-se Lú-kas. Froit miH!",
+      "ipa": "/ɪç ˈhaɪsə ˈluːkas fʁɔɪt mɪç/",
+      "audio": {
+        "tts": {
+          "enabled": true,
+          "lang": "de-DE",
+          "rate": 0.85
+        }
+      },
+      "context": "Resposta natural: dizer o nome e expressar prazer em conhecer.",
+      "vocabularyNotes": "'Freut mich' = prazer (em conhecer). Literalmente: '(isso) me alegra'.",
+      "usageNotes": "Sempre use 'Freut mich' após saber o nome de alguém em um primeiro encontro."
+    },
+    {
+      "id": "L02-03",
+      "category": "dialogue_reciprocal",
+      "skill": "vocabulary",
+      "register": "informal",
+      "german": "Freut mich auch! Woher kommst du?",
+      "portuguese": "Prazer também! De onde você é?",
+      "pronunciationApproximation": "Froit miH auH! Vo-her komst du?",
+      "ipa": "/fʁɔɪt mɪç aʊ̯x voˈhɛʁ kɔmst duː/",
+      "audio": {
+        "tts": {
+          "enabled": true,
+          "lang": "de-DE",
+          "rate": 0.85
+        }
+      },
+      "context": "Anna retribui o prazer e faz a próxima pergunta do diálogo: origem.",
+      "vocabularyNotes": "'auch' = também. 'Woher' = de onde. 'kommst' = vens (2ª pessoa de 'kommen').",
+      "grammarNotes": "Para formal: 'Woher kommen Sie?' (com 'Sie' sempre maiúsculo).",
+      "usageNotes": "'Und du?' (E você?) é usado para devolver a pergunta sem repetir a frase inteira."
+    },
+    {
+      "id": "L02-04",
+      "category": "origin_statement",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich komme aus Brasilien.",
+      "portuguese": "Eu sou do Brasil.",
+      "pronunciationApproximation": "Ikh kó-me aus Bra-zi-li-en",
+      "ipa": "/ɪç ˈkɔmə aʊ̯s bʁaˈziːli̯ən/",
+      "audio": {
+        "tts": {
+          "enabled": true,
+          "lang": "de-DE",
+          "rate": 0.85
+        }
+      },
+      "context": "Resposta padrão para 'Woher kommst du?' quando se é de um país.",
+      "vocabularyNotes": "'kommen' = vir. 'aus' = de (origem). 'Brasilien' = Brasil.",
+      "grammarNotes": "Com países neutros (Brasilien, Deutschland), usa-se 'aus' sem artigo.",
+      "usageNotes": "Não diga 'Ich bin aus Brasilien' — soa estranho. O correto é 'Ich komme aus ...'."
+    },
+    {
+      "id": "L02-05",
+      "category": "origin_country",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich komme aus Deutschland.",
+      "portuguese": "Eu sou da Alemanha.",
+      "pronunciationApproximation": "Ikh kó-me aus Dóitsch-lant",
+      "ipa": "/ɪç ˈkɔmə aʊ̯s ˈdɔɪtʃlant/",
+      "audio": {
+        "tts": {
+          "enabled": true,
+          "lang": "de-DE",
+          "rate": 0.85
+        }
+      },
+      "context": "Para entender quando alguém diz que é da Alemanha, ou para dizer o mesmo.",
+      "vocabularyNotes": "'Deutschland' = Alemanha. Literalmente: 'terra do povo alemão'.",
+      "usageNotes": "Em alemão, o país se chama 'Deutschland', nunca 'Germany' nem 'Alemanha'."
+    },
+    {
+      "id": "L02-06",
+      "category": "age_statement",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich bin fünfundzwanzig Jahre alt.",
+      "portuguese": "Eu tenho vinte e cinco anos.",
+      "pronunciationApproximation": "Ikh bin füünf-unt-tsvân-tsich yá-re alt",
+      "ipa": "/ɪç bɪn ˈfʏnfʊntˈtsvantsɪç ˈjaːʁə alt/",
+      "audio": {
+        "tts": {
+          "enabled": true,
+          "lang": "de-DE",
+          "rate": 0.85
+        }
+      },
+      "context": "Estrutura padrão para dizer a idade. Substitua o número conforme necessário.",
+      "vocabularyNotes": "'Jahre' = anos. 'alt' = velho/idade. 'fünfundzwanzig' = 25 (literalmente 'cinco-e-vinte').",
+      "grammarNotes": "Em alemão se diz 'Eu SOU ... anos velho' (literalmente), não 'Eu TENHO ... anos' como em português.",
+      "usageNotes": "Estrutura fixa: 'Ich bin' + [número] + 'Jahre alt'. O 'ü' de 'fünf' é arredondado (lábios como para 'u', dizendo 'i'). O 'ch' final de 'zwanzig' é palatal (/ç/), como o 'ch' de 'mich'."
+    },
+    {
+      "id": "L02-07",
+      "category": "profession_feminine",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich bin Studentin.",
+      "portuguese": "Eu sou estudante. (feminino)",
+      "pronunciationApproximation": "Ikh bin Stu-den-tin",
+      "ipa": "/ɪç bɪn ʃtuˈdɛntɪn/",
+      "audio": {
+        "tts": {
+          "enabled": true,
+          "lang": "de-DE",
+          "rate": 0.85
+        }
+      },
+      "context": "Anna diz sua profissão. Forma feminina.",
+      "vocabularyNotes": "'Studentin' = estudante universitária (feminino).",
+      "grammarNotes": "Profissões em alemão vêm SEM artigo: 'Ich bin Studentin', NUNCA 'Ich bin eine Studentin'.",
+      "usageNotes": "A terminação '-in' marca o feminino em profissões. Masculino: 'Student'."
+    },
+    {
+      "id": "L02-08",
+      "category": "profession_masculine",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich bin Student.",
+      "portuguese": "Eu sou estudante. (masculino)",
+      "pronunciationApproximation": "Ikh bin Stu-dent",
+      "ipa": "/ɪç bɪn ʃtuˈdɛnt/",
+      "audio": {
+        "tts": {
+          "enabled": true,
+          "lang": "de-DE",
+          "rate": 0.85
+        }
+      },
+      "context": "Forma masculina da mesma profissão.",
+      "vocabularyNotes": "'Student' = estudante universitário (masculino).",
+      "grammarNotes": "Mesma regra: sem artigo. 'Ich bin Student', não 'Ich bin ein Student'.",
+      "usageNotes": "Outros exemplos: 'Lehrer' / 'Lehrerin', 'Arzt' / 'Ärztin', 'Ingenieur' / 'Ingenieurin'."
+    },
+    {
+      "id": "L02-09",
+      "category": "profession_question_formal",
+      "skill": "vocabulary",
+      "register": "formal",
+      "german": "Was machen Sie beruflich?",
+      "portuguese": "O que o senhor/a senhora faz profissionalmente?",
+      "pronunciationApproximation": "Vas ma-khen zi be-rúf-liH",
+      "ipa": "/vas ˈmaxən ziː bəˈʁuːflɪç/",
+      "audio": {
+        "tts": {
+          "enabled": true,
+          "lang": "de-DE",
+          "rate": 0.85
+        }
+      },
+      "context": "Forma educada e comum de perguntar sobre a profissão em contexto formal.",
+      "vocabularyNotes": "'was' = o que. 'machen' = fazer. 'beruflich' = profissionalmente.",
+      "usageNotes": "Informal: 'Was machst du beruflich?'. É mais educado que 'Qual é sua profissão?'."
+    },
+    {
+      "id": "L02-10",
+      "category": "profession_alt",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich arbeite als Ingenieur.",
+      "portuguese": "Eu trabalho como engenheiro.",
+      "pronunciationApproximation": "Ikh ar-bai-te als in-ge-niör",
+      "ipa": "/ɪç ˈʔaʁbaɪtə als ɪnʒeˈniøːɐ/",
+      "audio": {
+        "tts": {
+          "enabled": true,
+          "lang": "de-DE",
+          "rate": 0.85
+        }
+      },
+      "context": "Alternativa mais específica, enfatizando a função.",
+      "vocabularyNotes": "'arbeiten' = trabalhar. 'als' = como. 'Ingenieur' = engenheiro.",
+      "grammarNotes": "Com 'als', o artigo também é omitido.",
+      "usageNotes": "Use quando quiser enfatizar a função específica. Forma feminina: 'Ich arbeite als Ingenieurin.' (mesma regra: sem artigo)."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "L02-EX01",
+      "type": "sentence_building",
+      "prompt": "Organize as palavras para formar: 'Eu sou do Brasil.'",
+      "words": [
+        "Ich",
+        "komme",
+        "aus",
+        "Brasilien"
+      ],
+      "correctOrder": [
+        "Ich",
+        "komme",
+        "aus",
+        "Brasilien"
+      ],
+      "skillTested": "grammar",
+      "relatedItemId": "L02-04"
+    },
+    {
+      "id": "L02-EX02",
+      "type": "listening_recognition",
+      "prompt": "Ouça e selecione a tradução correta:",
+      "audioItemId": "L02-03",
+      "options": [
+        "Prazer também! De onde você é?",
+        "Eu sou da Alemanha.",
+        "Como você se chama?"
+      ],
+      "correctAnswer": "Prazer também! De onde você é?",
+      "skillTested": "listening",
+      "relatedItemId": "L02-03"
+    },
+    {
+      "id": "L02-EX03",
+      "type": "error_correction",
+      "prompt": "O que está errado nesta frase? 'Ich bin ein Studentin.'",
+      "options": [
+        "Deveria ser 'Ich komme ein Studentin.'",
+        "Profissões não usam artigo em alemão: 'Ich bin Studentin.'",
+        "Deveria ser 'Ich bin der Studentin.'"
+      ],
+      "correctAnswer": "Profissões não usam artigo em alemão: 'Ich bin Studentin.'",
+      "skillTested": "grammar",
+      "relatedItemId": "L02-07"
+    },
+    {
+      "id": "L02-EX04",
+      "type": "translation_production",
+      "prompt": "Como você diz 'Prazer também!' em alemão?",
+      "correctAnswer": "Freut mich auch!",
+      "acceptableAnswers": [
+        "Freut mich auch!",
+        "Freut mich auch",
+        "freut mich auch!"
+      ],
+      "skillTested": "production",
+      "relatedItemId": "L02-03"
+    },
+    {
+      "id": "L02-EX05",
+      "type": "context_matching",
+      "prompt": "Você está falando com um senhor mais velho em uma conferência. Como pergunta formalmente sobre a profissão dele?",
+      "options": [
+        "Was machst du beruflich?",
+        "Was machen Sie beruflich?",
+        "Wie alt bist du?"
+      ],
+      "correctAnswer": "Was machen Sie beruflich?",
+      "skillTested": "usage",
+      "relatedItemId": "L02-09"
+    },
+    {
+      "id": "L02-EX06",
+      "type": "sentence_building",
+      "prompt": "Organize as palavras para formar: 'Eu sou estudante.' (falante masculino)",
+      "words": [
+        "Student",
+        "bin",
+        "Ich"
+      ],
+      "correctOrder": [
+        "Ich",
+        "bin",
+        "Student"
+      ],
+      "skillTested": "grammar",
+      "relatedItemId": "L02-08"
+    },
+    {
+      "id": "L02-EX07",
+      "type": "recall",
+      "prompt": "Situação: Alguém pergunta 'Woher kommst du?' e você é do Brasil. Como responde?",
+      "correctAnswer": "Ich komme aus Brasilien.",
+      "acceptableAnswers": [
+        "Ich komme aus Brasilien.",
+        "Ich komme aus Brasilien"
+      ],
+      "skillTested": "recall",
+      "relatedItemId": "L02-04"
+    },
+    {
+      "id": "L02-EX08",
+      "type": "translation_production",
+      "prompt": "Como você diz 'Eu trabalho como engenheiro' em alemão?",
+      "correctAnswer": "Ich arbeite als Ingenieur.",
+      "acceptableAnswers": [
+        "Ich arbeite als Ingenieur.",
+        "Ich arbeite als Ingenieur"
+      ],
+      "skillTested": "production",
+      "relatedItemId": "L02-10"
+    }
+  ],
+  "reviewItems": [
+    {
+      "id": "L02-R01",
+      "type": "active_recall",
+      "prompt": "Situação: Você quer dizer que tem 28 anos. Como diz em alemão?",
+      "expectedAnswer": "Ich bin achtundzwanzig Jahre alt.",
+      "relatedItemId": "L02-06"
+    },
+    {
+      "id": "L02-R02",
+      "type": "active_recall",
+      "prompt": "Situação: Você é estudante universitária (mulher). Como diz sua profissão em alemão?",
+      "expectedAnswer": "Ich bin Studentin.",
+      "relatedItemId": "L02-07"
+    },
+    {
+      "id": "L02-R03",
+      "type": "active_recall",
+      "prompt": "Situação: Em uma conversa formal, como pergunta educadamente sobre a profissão da pessoa?",
+      "expectedAnswer": "Was machen Sie beruflich?",
+      "relatedItemId": "L02-09"
+    },
+    {
+      "id": "L02-R04",
+      "type": "active_recall",
+      "prompt": "Situação: Você quer devolver a pergunta 'De onde você é?' de forma informal. O que diz?",
+      "expectedAnswer": "Und du?",
+      "relatedItemId": "L02-03"
+    }
+  ],
+  "metadata": {
+    "estimatedDurationMinutes": 18,
+    "difficultyLevel": "A1_beginner",
+    "prerequisiteLessons": [
+      "L01"
+    ],
+    "nextLessons": [
+      "L03"
+    ],
+    "categories": [
+      "dialogue_greeting",
+      "dialogue_response",
+      "dialogue_reciprocal",
+      "origin_statement",
+      "origin_country",
+      "age_statement",
+      "profession_feminine",
+      "profession_masculine",
+      "profession_question_formal",
+      "profession_alt"
+    ],
+    "skillsTrained": [
+      "vocabulary",
+      "listening",
+      "production",
+      "usage",
+      "grammar",
+      "recall"
+    ]
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "lessonId": "L01",
+  "phase": 1,
+  "title": "Hallo! Wie geht's?",
+  "objective": "Ao final desta lição, o aluno será capaz de cumprimentar, perguntar como a pessoa está, apresentar-se e se despedir em situações básicas do dia a dia.",
+  "context": "Você está chegando na Alemanha e precisa interagir em situações cotidianas: encontrar um conhecido, entrar em uma loja, conhecer alguém novo e se despedir.",
+  "items": [
+    {
+      "id": "L01-01",
+      "category": "greeting_formal",
+      "skill": "vocabulary",
+      "register": "formal",
+      "german": "Guten Tag!",
+      "portuguese": "Bom dia! / Boa tarde!",
+      "pronunciationApproximation": "Gú-ten Taak",
+      "ipa": "/ˈɡuːtn̩ taːk/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Usado ao chegar em lojas, escritórios ou ao conhecer alguém pela primeira vez durante o dia. É educado e neutro.",
+      "vocabularyNotes": "'Gut' = bom. 'Tag' = dia.",
+      "grammarNotes": "Expressão fixa de saudação. O '-en' em 'Guten' é uma relíquia histórica da declinação do adjetivo. Não tente aplicar essa regra a outros adjetivos neste estágio.",
+      "usageNotes": "Não use 'Guten Tag' à noite. Para a noite, use 'Guten Abend'."
+    },
+    {
+      "id": "L01-02",
+      "category": "greeting_informal",
+      "skill": "vocabulary",
+      "register": "informal",
+      "german": "Hallo!",
+      "portuguese": "Olá! / Oi!",
+      "pronunciationApproximation": "Ha-lô",
+      "ipa": "/ˈhalo/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Usado com amigos, família e colegas próximos. Funciona a qualquer hora do dia.",
+      "vocabularyNotes": "Palavra universal de cumprimento, muito parecida com o português.",
+      "usageNotes": "O 'h' em alemão é sempre aspirado (como um sopro suave), nunca mudo."
+    },
+    {
+      "id": "L01-03",
+      "category": "question_informal",
+      "skill": "vocabulary",
+      "register": "informal",
+      "german": "Wie geht's?",
+      "portuguese": "Tudo bem? / Como vai?",
+      "pronunciationApproximation": "Vi gêts?",
+      "ipa": "/viː ɡeːts/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Muito comum entre jovens e em situações casuais. É a forma contraída de 'Wie geht es dir?'.",
+      "vocabularyNotes": "'Wie' = como. 'geht' = vai (do verbo 'gehen'). ''s' = 'es' (isso).",
+      "grammarNotes": "O 'g' de 'geht' tem som de 'g' de 'gato' (/g/), nunca som de 'j'. O 'ts' final é rápido e surdo, como o 'zz' de 'pizza'.",
+      "usageNotes": "Para situação formal, use 'Wie geht es Ihnen?'."
+    },
+    {
+      "id": "L01-04",
+      "category": "response",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Gut, danke.",
+      "portuguese": "Bem, obrigado(a).",
+      "pronunciationApproximation": "Gut, dán-ke",
+      "ipa": "/ɡuːt ˈdaŋkə/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Resposta padrão e educada para 'Wie geht's?' ou 'Wie geht es Ihnen?'.",
+      "vocabularyNotes": "'Danke' = obrigado. O 'e' final é pronunciado como um 'ê' bem suave.",
+      "usageNotes": "Para ser mais completo, diga 'Gut, danke. Und dir?' (Bem, obrigado. E você?)."
+    },
+    {
+      "id": "L01-05",
+      "category": "introduction",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich heiße ...",
+      "portuguese": "Eu me chamo ... / Meu nome é ...",
+      "pronunciationApproximation": "Ikh hai-se ...",
+      "ipa": "/ɪç ˈhaɪsə/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "A forma mais comum e natural de apresentar seu nome em alemão.",
+      "vocabularyNotes": "'heißen' = chamar-se (verbo). 'Ich' = eu.",
+      "grammarNotes": "O 'ch' após 'i' tem som parecido com o 'rr' carioca ou o 'j' espanhol, mas mais suave (som palatal /ç/).",
+      "usageNotes": "Existe também 'Mein Name ist ...', mas 'Ich heiße' é mais usado no dia a dia."
+    },
+    {
+      "id": "L01-06",
+      "category": "question_informal",
+      "skill": "vocabulary",
+      "register": "informal",
+      "german": "Wie heißt du?",
+      "portuguese": "Como você se chama?",
+      "pronunciationApproximation": "Vi haist du?",
+      "ipa": "/viː haɪst duː/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Pergunta informal para saber o nome de alguém da mesma idade ou mais jovem.",
+      "vocabularyNotes": "'du' = você (informal).",
+      "grammarNotes": "Para formal, use 'Wie heißen Sie?' (com 'Sie' = o senhor/a senhora, sempre com maiúscula).",
+      "usageNotes": "Sempre use a forma formal com pessoas mais velhas, em contexto profissional ou com desconhecidos."
+    },
+    {
+      "id": "L01-07",
+      "category": "expression",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Freut mich!",
+      "portuguese": "Prazer (em conhecer)!",
+      "pronunciationApproximation": "Froit miH",
+      "ipa": "/fʁɔɪt mɪç/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Dito logo após saber o nome de alguém. Equivalente a 'Prazer em conhecê-lo(a)'.",
+      "vocabularyNotes": "'freut' = alegra (do verbo 'sich freuen'). 'mich' = me.",
+      "grammarNotes": "Literalmente: '(Isso) me alegra'.",
+      "usageNotes": "O 'ch' final de 'mich' tem som de 'x' suave (palatal /ç/)."
+    },
+    {
+      "id": "L01-08",
+      "category": "farewell_informal",
+      "skill": "vocabulary",
+      "register": "informal",
+      "german": "Tschüss!",
+      "portuguese": "Tchau!",
+      "pronunciationApproximation": "Tchüss",
+      "ipa": "/tʃʏs/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Despedida informal com amigos, família e colegas.",
+      "vocabularyNotes": "Parecido com 'tchau' em português, mas com o som 'ü'.",
+      "usageNotes": "O som 'ü' não existe em português. Arredonde os lábios como se fosse dizer 'u' e tente falar 'i'."
+    },
+    {
+      "id": "L01-09",
+      "category": "farewell_formal",
+      "skill": "vocabulary",
+      "register": "formal",
+      "german": "Auf Wiedersehen!",
+      "portuguese": "Até logo! / Adeus!",
+      "pronunciationApproximation": "Auf vi-der-zê-en",
+      "ipa": "/aʊf ˈviːdɐˌzeːən/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Despedida formal, usada em lojas, escritórios e com desconhecidos.",
+      "vocabularyNotes": "'wieder' = de novo. 'sehen' = ver. Literalmente: 'até ver de novo'.",
+      "usageNotes": "No dia a dia, muitos alemães usam 'Tschüss' mesmo em contextos semi-formais. 'Auf Wiedersehen' é mais formal."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "L01-EX01",
+      "type": "listening_recognition",
+      "prompt": "Ouça e selecione a tradução correta:",
+      "audioItemId": "L01-01",
+      "options": ["Boa noite!", "Bom dia!", "Tchau!"],
+      "correctAnswer": "Bom dia!",
+      "skillTested": "listening",
+      "relatedItemId": "L01-01"
+    },
+    {
+      "id": "L01-EX02",
+      "type": "translation_production",
+      "prompt": "Como você diz 'Olá!' em alemão?",
+      "correctAnswer": "Hallo!",
+      "acceptableAnswers": ["Hallo!", "Hallo", "hallo!", "hallo"],
+      "skillTested": "production",
+      "relatedItemId": "L01-02"
+    },
+    {
+      "id": "L01-EX03",
+      "type": "context_matching",
+      "prompt": "Você entra em uma loja às 15h. Qual cumprimento é mais adequado?",
+      "options": ["Hallo!", "Guten Tag!", "Tschüss!"],
+      "correctAnswer": "Guten Tag!",
+      "skillTested": "usage",
+      "relatedItemId": "L01-01"
+    },
+    {
+      "id": "L01-EX04",
+      "type": "sentence_building",
+      "prompt": "Organize as palavras para formar: 'Eu me chamo Ana.'",
+      "words": ["Ich", "heiße", "Ana"],
+      "correctOrder": ["Ich", "heiße", "Ana"],
+      "skillTested": "grammar",
+      "relatedItemId": "L01-05"
+    },
+    {
+      "id": "L01-EX05",
+      "type": "translation_production",
+      "prompt": "Como perguntar informalmente 'Como você se chama?'",
+      "correctAnswer": "Wie heißt du?",
+      "acceptableAnswers": ["Wie heißt du?", "Wie heißt du", "wie heißt du?"],
+      "skillTested": "production",
+      "relatedItemId": "L01-06"
+    },
+    {
+      "id": "L01-EX06",
+      "type": "listening_recognition",
+      "prompt": "Ouça e selecione a tradução correta:",
+      "audioItemId": "L01-08",
+      "options": ["Olá!", "Prazer!", "Tchau!"],
+      "correctAnswer": "Tchau!",
+      "skillTested": "listening",
+      "relatedItemId": "L01-08"
+    },
+    {
+      "id": "L01-EX07",
+      "type": "recall",
+      "prompt": "Você conhece alguém e quer dizer 'Prazer em conhecer!'. O que você diz?",
+      "correctAnswer": "Freut mich!",
+      "acceptableAnswers": ["Freut mich!", "Freut mich", "freut mich!"],
+      "skillTested": "recall",
+      "relatedItemId": "L01-07"
+    },
+    {
+      "id": "L01-EX08",
+      "type": "context_matching",
+      "prompt": "Você está se despedindo do seu chefe no trabalho. Qual despedida é mais adequada?",
+      "options": ["Tschüss!", "Auf Wiedersehen!", "Hallo!"],
+      "correctAnswer": "Auf Wiedersehen!",
+      "skillTested": "usage",
+      "relatedItemId": "L01-09"
+    }
+  ],
+  "reviewItems": [
+    {
+      "id": "L01-R01",
+      "type": "active_recall",
+      "prompt": "Situação: São 10h da manhã. Você encontra um vizinho no elevador. Qual cumprimento formal você usa?",
+      "expectedAnswer": "Guten Tag!",
+      "relatedItemId": "L01-01"
+    },
+    {
+      "id": "L01-R02",
+      "type": "active_recall",
+      "prompt": "Situação: Um colega pergunta 'Wie geht's?'. Como você responde dizendo 'Bem, obrigado'?",
+      "expectedAnswer": "Gut, danke.",
+      "relatedItemId": "L01-04"
+    },
+    {
+      "id": "L01-R03",
+      "type": "active_recall",
+      "prompt": "Situação: Você está saindo de uma reunião formal. Qual despedida você usa?",
+      "expectedAnswer": "Auf Wiedersehen!",
+      "relatedItemId": "L01-09"
+    }
+  ],
+  "metadata": {
+    "estimatedDurationMinutes": 15,
+    "difficultyLevel": "A1_beginner",
+    "prerequisiteLessons": [],
+    "nextLessons": ["L02"],
+    "categories": [
+      "greeting_formal",
+      "greeting_informal",
+      "question_informal",
+      "response",
+      "introduction",
+      "expression",
+      "farewell_informal",
+      "farewell_formal"
+    ],
+    "skillsTrained": [
+      "vocabulary",
+      "listening",
+      "production",
+      "usage",
+      "grammar",
+      "recall"
+    ]
+  }
+}

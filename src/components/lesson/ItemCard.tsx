@@ -10,25 +10,25 @@ export function ItemCard({ item }: { item: LearningItem }) {
   ];
 
   return (
-    <article className='space-y-3 rounded-xl border p-5'>
-      <p lang='de' className='text-2xl font-bold' id={`item-${item.id}-german`}>{item.german}</p>
-      <p className='text-lg' id={`item-${item.id}-portuguese`}>{item.portuguese}</p>
-      <p className='text-sm' id={`item-${item.id}-pronunciation`}>
-        Pronúncia aproximada: <em>{item.pronunciationApproximation}</em>
+    <article className='space-y-3 rounded border border-neutral-200/60 bg-white p-5 shadow-sm'>
+      <p lang='de' className='text-2xl font-serif font-bold text-neutral-900' id={`item-${item.id}-german`}>{item.german}</p>
+      <p className='text-lg text-neutral-800' id={`item-${item.id}-portuguese`}>{item.portuguese}</p>
+      <p className='text-sm text-[var(--color-text-sub)]' id={`item-${item.id}-pronunciation`}>
+        Pronúncia aproximada: <em className='text-neutral-700'>{item.pronunciationApproximation}</em>
       </p>
       <details className='text-sm'>
-        <summary id={`item-${item.id}-ipa-summary`}>Ver IPA</summary>
-        <div id={`item-${item.id}-ipa`}>{item.ipa}</div>
+        <summary className='cursor-pointer underline text-[var(--color-action)] hover:text-[var(--color-brand)]' id={`item-${item.id}-ipa-summary`}>Ver IPA</summary>
+        <div id={`item-${item.id}-ipa`} className='mt-1 font-mono text-sm text-neutral-700'>{item.ipa}</div>
       </details>
       <AudioButton item={item} />
-      {notes.map(
-        ([label, text]) =>
-          text && (
-            <p key={label} className='text-sm' id={`item-${item.id}-${label.toLowerCase()}`}>
-              <strong>{label}:</strong> {text}
-            </p>
-          ),
-      )}
+      {notes.map(([label, text]) => {
+        if (!text || !label) return null;
+        return (
+          <p key={label} className='text-sm text-neutral-700' id={`item-${item.id}-${label.toLowerCase()}`}>
+            <strong className='text-neutral-900'>{label}:</strong> {text}
+          </p>
+        );
+      })}
     </article>
   );
 }

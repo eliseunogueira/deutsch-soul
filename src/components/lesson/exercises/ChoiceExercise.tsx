@@ -6,7 +6,7 @@ import { FeedbackPanel } from '../FeedbackPanel';
 
 interface ChoiceExerciseProps {
   exercise: RecognitionExercise;
-  audioItem?: LearningItem;
+  audioItem?: LearningItem | null;
   onSubmitResult: (correct: boolean, userAnswer: string) => void;
   onAdvance: () => void;
 }
@@ -34,12 +34,12 @@ export function ChoiceExercise({
 
   return (
     <div className='space-y-3'>
-      <p className='text-lg font-medium' id={`exercise-${exercise.id}-prompt`}>{exercise.prompt}</p>
+      <p className='text-lg font-serif font-medium text-neutral-800' id={`exercise-${exercise.id}-prompt`}>{exercise.prompt}</p>
       {audioItem && (
         <>
           <AudioButton item={audioItem} />
           {/* Sem áudio não há como responder: pular não grava tentativa */}
-          <button onClick={onAdvance} className='text-xs underline'>
+          <button onClick={onAdvance} className='text-xs underline text-[var(--color-action)] hover:text-[var(--color-brand)]'>
             Não consigo ouvir, pular
           </button>
         </>
@@ -54,7 +54,7 @@ export function ChoiceExercise({
               setAnswer(option);
               onSubmitResult(option === exercise.correctAnswer, option);
             }}
-            className='block w-full rounded-lg border-2 p-3 text-left hover:border-soul-red focus:outline-none focus:ring-2 focus:ring-soul-red'
+            className='block w-full rounded border border-neutral-300 bg-white p-3 text-left text-neutral-800 hover:border-[var(--color-brand)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]'
           >
             {option}
           </button>

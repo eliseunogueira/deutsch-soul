@@ -50,7 +50,11 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
       correctAnswer:
         'correctOrder' in currentExercise
           ? currentExercise.correctOrder.join(' ')
-          : currentExercise.correctAnswer,
+          : 'targetText' in currentExercise
+            ? currentExercise.targetText
+            : 'expectedKeywords' in currentExercise
+              ? currentExercise.expectedKeywords.join(', ')
+              : currentExercise.correctAnswer,
     });
   }
 
@@ -86,16 +90,16 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
   }
 
   const errorFallback = (
-    <div className='mx-auto max-w-2xl space-y-6 p-4 text-center'>
-      <h1 className='text-2xl font-bold text-red-700'>
+    <div className='mx-auto max-w-[600px] space-y-6 p-4 text-center'>
+      <h1 className='text-2xl font-serif font-bold text-[var(--color-error)]'>
         Oops! Algo deu errado
       </h1>
-      <p className='text-base opacity-80'>
+      <p className='text-base text-[var(--color-text-sub)]'>
         Ocorreu um erro inesperado. Por favor, recarregue a página.
       </p>
       <button
         onClick={() => window.location.reload()}
-        className='rounded-md bg-soul-red px-6 py-3 text-sm font-medium text-white hover:bg-soul-red-dark'>
+        className='inline-flex items-center justify-center rounded border border-[var(--color-error)] bg-[var(--color-error)] px-6 py-2 text-sm font-medium text-white hover:bg-[var(--color-error-dark)]'>
         Recarregar página
       </button>
     </div>
@@ -110,9 +114,9 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
   }
 
   return (
-    <section className='mx-auto max-w-2xl space-y-5 p-4'>
-      <header className='space-y-1 border-b pb-3'>
-        <div className='flex justify-between text-xs uppercase opacity-70'>
+    <section className='mx-auto max-w-[600px] space-y-4 p-4'>
+      <header className='space-y-2 border-b border-neutral-200/60 pb-3'>
+        <div className='flex justify-between text-xs uppercase tracking-wider text-[var(--color-text-sub)]'>
           <span>
             {lesson.lessonId} · Fase {lesson.phase}
           </span>
@@ -125,7 +129,7 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
               `Revisão ${reviewIndex + 1} de ${lesson.reviewItems.length}`}
           </span>
         </div>
-        <h1 className='text-xl font-bold'>{lesson.title}</h1>
+        <h1 className='text-xl font-serif font-bold text-neutral-900'>{lesson.title}</h1>
       </header>
 
       {stage === 'presentation' && currentItem && (

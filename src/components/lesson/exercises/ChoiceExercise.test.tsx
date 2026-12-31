@@ -20,7 +20,7 @@ describe('ChoiceExercise', () => {
     render(
       <ChoiceExercise exercise={exercise} onSubmitResult={onSubmitResult} onAdvance={vi.fn()} />,
     );
-    fireEvent.click(screen.getByRole('button', { name: option }));
+    fireEvent.click(screen.getByRole('radio', { name: option }));
     expect(onSubmitResult).toHaveBeenCalledExactlyOnceWith(correct, option);
   });
 });

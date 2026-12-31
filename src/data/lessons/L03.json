@@ -1,0 +1,166 @@
+{
+  "lessonId": "L03",
+  "phase": 1,
+  "title": "Wo wohnst du?",
+  "objective": "Ao final desta lição, o aluno será capaz de dizer onde mora (país, cidade, tipo de moradia) e perguntar onde a outra pessoa mora.",
+  "context": "Você está conversando com um colega novo no curso de alemão. Vocês trocam informações sobre onde moram.",
+  "items": [
+    {
+      "id": "L03-01",
+      "category": "question_informal",
+      "skill": "vocabulary",
+      "register": "informal",
+      "german": "Wo wohnst du?",
+      "portuguese": "Onde você mora?",
+      "pronunciationApproximation": "Vo vohnst du?",
+      "ipa": "/voː ˈvoːnst duː/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Pergunta informal para saber onde alguém mora.",
+      "vocabularyNotes": "'wohnen' = morar (verbo regular).",
+      "grammarNotes": "Verbo 'wohnen' no presente: ich wohne, du wohnst, er/sie/es wohnt.",
+      "usageNotes": "Formal: 'Wo wohnen Sie?'"
+    },
+    {
+      "id": "L03-02",
+      "category": "country_statement",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich wohne in Brasilien.",
+      "portuguese": "Eu moro no Brasil.",
+      "pronunciationApproximation": "Ikh vo-ne in Bra-zi-li-en",
+      "ipa": "/ɪç ˈvoːnə ɪn bʁaˈziːli̯ən/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Resposta padrão para 'Wo wohnst du?' com país.",
+      "vocabularyNotes": "'in' + país (neutro, sem artigo).",
+      "grammarNotes": "Países neutros usam 'in' sem artigo: 'in Brasilien', 'in Deutschland'.",
+      "usageNotes": "Não diga 'Ich wohne im Brasilien'."
+    },
+    {
+      "id": "L03-03",
+      "category": "city_statement",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich wohne in Berlin.",
+      "portuguese": "Eu moro em Berlim.",
+      "pronunciationApproximation": "Ikh vo-ne in Ber-lin",
+      "ipa": "/ɪç ˈvoːnə ɪn bɛʁˈliːn/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Dizer a cidade onde mora.",
+      "vocabularyNotes": "Cidades usam 'in' sem artigo.",
+      "grammarNotes": "Mesma regra dos países neutros.",
+      "usageNotes": ""
+    },
+    {
+      "id": "L03-04",
+      "category": "housing_type",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich wohne in einer Wohnung.",
+      "portuguese": "Eu moro em um apartamento.",
+      "pronunciationApproximation": "Ikh vo-ne ai-ner voh-nung",
+      "ipa": "/ɪç ˈvoːnə ˈʔaɪnɐ ˈvoːnʊŋ/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Dizer o tipo de moradia.",
+      "vocabularyNotes": "'Wohnung' = apartamento (feminino). 'Haus' = casa (neutro).",
+      "grammarNotes": "'in einer Wohnung' = dativo feminino (in + dem = im, mas feminino = in der → einer).",
+      "usageNotes": "Outros: 'in einem Haus', 'in einem Zimmer', 'in einer WG' (república)."
+    },
+    {
+      "id": "L03-05",
+      "category": "question_reciprocal",
+      "skill": "vocabulary",
+      "register": "informal",
+      "german": "Und du? Wo wohnst du?",
+      "portuguese": "E você? Onde você mora?",
+      "pronunciationApproximation": "Unt du? Vo vohnst du?",
+      "ipa": "/ʊnt duː voː ˈvoːnst duː/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Devolver a pergunta de forma natural.",
+      "vocabularyNotes": "'Und du?' = E você? (informal).",
+      "grammarNotes": "",
+      "usageNotes": "Formal: 'Und Sie? Wo wohnen Sie?'"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "L03-EX01",
+      "type": "sentence_building",
+      "prompt": "Organize as palavras para formar: 'Eu moro no Brasil.'",
+      "words": ["Ich", "wohne", "in", "Brasilien"],
+      "correctOrder": ["Ich", "wohne", "in", "Brasilien"],
+      "skillTested": "grammar",
+      "relatedItemId": "L03-02"
+    },
+    {
+      "id": "L03-EX02",
+      "type": "listening_recognition",
+      "prompt": "Ouça e selecione a tradução correta:",
+      "audioItemId": "L03-01",
+      "options": ["Como você se chama?", "Onde você mora?", "De onde você é?"],
+      "correctAnswer": "Onde você mora?",
+      "skillTested": "listening",
+      "relatedItemId": "L03-01"
+    },
+    {
+      "id": "L03-EX03",
+      "type": "speaking_repeat",
+      "prompt": "Repita em alemão:",
+      "targetText": "Ich wohne in Berlin.",
+      "acceptableVariants": ["Ich wohne in Berlin"],
+      "audioItemId": "L03-03",
+      "skillTested": "pronunciation",
+      "relatedItemId": "L03-03"
+    },
+    {
+      "id": "L03-EX04",
+      "type": "context_matching",
+      "prompt": "Você quer dizer que mora em um apartamento. Qual frase usa?",
+      "options": ["Ich wohne in einem Haus.", "Ich wohne in einer Wohnung.", "Ich wohne in Brasilien."],
+      "correctAnswer": "Ich wohne in einer Wohnung.",
+      "skillTested": "usage",
+      "relatedItemId": "L03-04"
+    },
+    {
+      "id": "L03-EX05",
+      "type": "speaking_answer",
+      "prompt": "Responda em alemão: 'Onde você mora?'",
+      "expectedKeywords": ["ich wohne in", "brasilien", "berlin", "deutschland"],
+      "acceptablePatterns": ["ich wohne in brasilien", "ich wohne in berlin", "ich wohne in deutschland"],
+      "skillTested": "production",
+      "relatedItemIds": ["L03-02", "L03-03"]
+    },
+    {
+      "id": "L03-EX06",
+      "type": "translation_production",
+      "prompt": "Como você pergunta informalmente 'Onde você mora?'",
+      "correctAnswer": "Wo wohnst du?",
+      "acceptableAnswers": ["Wo wohnst du?", "Wo wohnst du"],
+      "skillTested": "production",
+      "relatedItemId": "L03-01"
+    }
+  ],
+  "reviewItems": [
+    {
+      "id": "L03-R01",
+      "type": "active_recall",
+      "prompt": "Situação: Alguém pergunta 'Wo wohnst du?' e você mora em São Paulo. Como responde?",
+      "expectedAnswer": "Ich wohne in São Paulo.",
+      "relatedItemId": "L03-02"
+    },
+    {
+      "id": "L03-R02",
+      "type": "active_recall",
+      "prompt": "Situação: Você quer perguntar formalmente onde a pessoa mora.",
+      "expectedAnswer": "Wo wohnen Sie?",
+      "relatedItemId": "L03-01"
+    }
+  ],
+  "metadata": {
+    "estimatedDurationMinutes": 15,
+    "difficultyLevel": "A1_beginner",
+    "prerequisiteLessons": ["L02"],
+    "nextLessons": ["L04"],
+    "categories": ["question_informal", "country_statement", "city_statement", "housing_type", "question_reciprocal"],
+    "skillsTrained": ["vocabulary", "listening", "production", "usage", "grammar", "pronunciation", "recall"]
+  }
+}

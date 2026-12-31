@@ -85,10 +85,14 @@ export function SentenceBuilding({
 
   return (
     <div className='space-y-4'>
-      <p className='text-lg font-medium'>{exercise.prompt}</p>
+      <p className='text-lg font-medium' id={`exercise-${exercise.id}-prompt`}>{exercise.prompt}</p>
 
       {/* Área de construção */}
-      <div className='min-h-[60px] rounded-lg border-2 border-dashed border-red-200 bg-red-50 p-3'>
+      <div
+        role="list"
+        aria-label="Palavras selecionadas"
+        className='min-h-[60px] rounded-lg border-2 border-dashed border-red-200 bg-red-50 p-3'
+      >
         {selectedWords.length === 0 ? (
           <p className='text-sm text-gray-400 italic'>
             Clique nas palavras abaixo para construir a frase
@@ -98,8 +102,10 @@ export function SentenceBuilding({
             {selectedWords.map((token) => (
               <button
                 key={token.id}
+                role="listitem"
                 onClick={() => handleWordRemove(token)}
-                className='rounded-md bg-soul-red px-3 py-1.5 text-sm font-medium text-white hover:bg-soul-red-dark transition-colors'>
+                className='rounded-md bg-soul-red px-3 py-1.5 text-sm font-medium text-white hover:bg-soul-red-dark transition-colors focus:outline-none focus:ring-2 focus:ring-soul-red'
+              >
                 {token.text}
               </button>
             ))}
@@ -108,12 +114,14 @@ export function SentenceBuilding({
       </div>
 
       {/* Palavras disponíveis */}
-      <div className='flex flex-wrap gap-2'>
+      <div role="list" aria-label="Palavras disponíveis" className='flex flex-wrap gap-2'>
         {availableWords.map((token) => (
           <button
             key={token.id}
+            role="listitem"
             onClick={() => handleWordClick(token)}
-            className='rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors'>
+            className='rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-soul-red'
+          >
             {token.text}
           </button>
         ))}
@@ -124,13 +132,13 @@ export function SentenceBuilding({
         <button
           onClick={handleReset}
           disabled={selectedWords.length === 0}
-          className='flex-1 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors'>
+          className='flex-1 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-soul-red'>
           Recomeçar
         </button>
         <button
           onClick={checkAnswer}
           disabled={selectedWords.length === 0}
-          className='flex-1 rounded-md bg-soul-red px-4 py-2 text-sm font-medium text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-soul-red-dark transition-colors'>
+          className='flex-1 rounded-md bg-soul-red px-4 py-2 text-sm font-medium text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-soul-red-dark transition-colors focus:outline-none focus:ring-2 focus:ring-soul-red'>
           Verificar ordem
         </button>
       </div>

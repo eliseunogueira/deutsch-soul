@@ -3,8 +3,11 @@ import { useState } from 'react';
 import type { Lesson } from '../../types/lesson';
 import { audioPlayer } from '../../utils/audioPlayer';
 import { useLessonProgress } from '../../features/learning/useLessonProgress';
-import { ItemCard } from './ItemCard';
-import { ExerciseRunner } from './ExerciseRunner';
+import { ErrorBoundary } from '../ErrorBoundary';
+import { PresentationStage } from './PresentationStage';
+import { PracticeStage } from './PracticeStage';
+import { RecallStage } from './RecallStage';
+import { CompleteStage } from './CompleteStage';
 
 type LessonStage = 'presentation' | 'practice' | 'recall' | 'complete';
 
@@ -82,22 +85,27 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
     }
   }
 
+  const errorFallback = (
+    <div className='mx-auto max-w-2xl space-y-6 p-4 text-center'>
+      <h1 className='text-2xl font-bold text-red-700'>
+        Oops! Algo deu errado
+      </h1>
+      <p className='text-base opacity-80'>
+        Ocorreu um erro inesperado. Por favor, recarregue a página.
+      </p>
+      <button
+        onClick={() => window.location.reload()}
+        className='rounded-md bg-soul-red px-6 py-3 text-sm font-medium text-white hover:bg-soul-red-dark'>
+        Recarregar página
+      </button>
+    </div>
+  );
+
   if (stage === 'complete') {
     return (
-      <section className='mx-auto max-w-2xl space-y-6 p-4 text-center'>
-        <h1 className='text-2xl font-bold text-green-700'>
-          Lição Concluída! 🎉
-        </h1>
-        <p className='text-base opacity-80'>
-          Você completou "{lesson.title}". Suas tentativas foram salvas e as
-          revisões aparecerão nos próximos dias.
-        </p>
-        <button
-          onClick={() => window.location.reload()}
-          className='rounded-md bg-soul-red px-6 py-3 text-sm font-medium text-white hover:bg-soul-red-dark'>
-          Voltar ao início
-        </button>
-      </section>
+      <ErrorBoundary fallback={errorFallback}>
+        <CompleteStage lesson={lesson} onRestart={() => window.location.reload()} />
+      </ErrorBoundary>
     );
   }
 
@@ -121,47 +129,35 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
       </header>
 
       {stage === 'presentation' && currentItem && (
-        <div className='space-y-5'>
-          <ItemCard key={currentItem.id} item={currentItem} />
-          <footer className='flex justify-end'>
-            <button
-              onClick={goToNextItem}
-              className='rounded-md bg-soul-red px-6 py-3 text-sm font-medium text-white hover:bg-soul-red-dark transition-colors'>
-              {itemIndex === lesson.items.length - 1
-                ? 'Ir para a prática guiada'
-                : 'Próximo item'}
-            </button>
-          </footer>
-        </div>
+        <ErrorBoundary fallback={errorFallback}>
+          <PresentationStage
+            lesson={lesson}
+            itemIndex={itemIndex}
+            onNext={goToNextItem}
+          />
+        </ErrorBoundary>
       )}
 
       {stage === 'practice' && currentExercise && (
-        <div className='rounded-xl border p-5'>
-          <ExerciseRunner
-            items={lesson.items}
-            key={`practice-${currentExercise.id}`}
-            item={currentExercise}
-            stage='practice'
-            onSubmitResult={handleExerciseSubmit}
+        <ErrorBoundary fallback={errorFallback}>
+          <PracticeStage
+            lesson={lesson}
+            exerciseIndex={exerciseIndex}
+            onSubmit={handleExerciseSubmit}
             onAdvance={handleExerciseAdvance}
           />
-        </div>
+        </ErrorBoundary>
       )}
 
       {stage === 'recall' && currentReview && (
-        <div className='rounded-xl border border-purple-100 bg-purple-50 p-5'>
-          <h3 className='text-sm font-semibold text-purple-800 mb-3'>
-            Revisão Independente (Sem dicas)
-          </h3>
-          <ExerciseRunner
-            items={lesson.items}
-            key={`recall-${currentReview.id}`}
-            item={currentReview}
-            stage='recall'
-            onSubmitResult={handleReviewSubmit}
+        <ErrorBoundary fallback={errorFallback}>
+          <RecallStage
+            lesson={lesson}
+            reviewIndex={reviewIndex}
+            onSubmit={handleReviewSubmit}
             onAdvance={handleReviewAdvance}
           />
-        </div>
+        </ErrorBoundary>
       )}
     </section>
   );

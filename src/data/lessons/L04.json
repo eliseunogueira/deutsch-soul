@@ -1,0 +1,210 @@
+{
+  "lessonId": "L04",
+  "phase": 1,
+  "title": "Was machst du gern?",
+  "objective": "Ao final desta lição, o aluno será capaz de falar sobre hobbies, atividades de lazer e frequência, usando 'gern', 'mögen' e verbos separáveis básicos.",
+  "context": "Você está no intervalo do curso de alemão. Conversa com colegas sobre o que gostam de fazer no tempo livre.",
+  "items": [
+    {
+      "id": "L04-01",
+      "category": "question_hobby",
+      "skill": "vocabulary",
+      "register": "informal",
+      "german": "Was machst du gern in deiner Freizeit?",
+      "portuguese": "O que você gosta de fazer no tempo livre?",
+      "pronunciationApproximation": "Vas ma-khst du gern in dai-ner frai-tsait?",
+      "ipa": "/vas ˈmaxst duː ɡɛʁn ˈʔaɪ̯nɐ ˈfraɪ̯t͡saɪ̯t/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Pergunta padrão sobre hobbies.",
+      "vocabularyNotes": "'Freizeit' = tempo livre. 'gern' = gostar (de fazer algo).",
+      "grammarNotes": "'Was machst du gern?' = O que você faz gostosamente? Word order: verbo na 2ª posição.",
+      "usageNotes": ""
+    },
+    {
+      "id": "L04-02",
+      "category": "hobby_reading",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich lese gern.",
+      "portuguese": "Eu gosto de ler.",
+      "pronunciationApproximation": "Ikh le-ze gern",
+      "ipa": "/ɪç ˈleːzə ɡɛʁn/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Dizer que gosta de ler.",
+      "vocabularyNotes": "'lesen' = ler. 'gern' depois do verbo.",
+      "grammarNotes": "Estrutura: ich lese gern (não 'ich gern lese').",
+      "usageNotes": ""
+    },
+    {
+      "id": "L04-03",
+      "category": "hobby_sport",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich mache gern Sport.",
+      "portuguese": "Eu gosto de fazer esporte.",
+      "pronunciationApproximation": "Ikh ma-khe gern shport",
+      "ipa": "/ɪç ˈmaxə ɡɛʁn ʃpɔʁt/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Dizer que gosta de esportes.",
+      "vocabularyNotes": "'Sport machen' = fazer esporte (expressão fixa).",
+      "grammarNotes": "Verbo 'machen' conjugado: ich mache. 'gern' após o verbo.",
+      "usageNotes": ""
+    },
+    {
+      "id": "L04-04",
+      "category": "hobby_music",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich höre gern Musik.",
+      "portuguese": "Eu gosto de ouvir música.",
+      "pronunciationApproximation": "Ikh hoe-re gern mu-sik",
+      "ipa": "/ɪç ˈhøːʁə ɡɛʁn muˈziːk/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Dizer que gosta de ouvir música.",
+      "vocabularyNotes": "'hören' = ouvir. 'Musik' = música.",
+      "grammarNotes": "Verbo separável? Não. 'hören' é regular.",
+      "usageNotes": ""
+    },
+    {
+      "id": "L04-05",
+      "category": "separable_verb_intro",
+      "skill": "grammar",
+      "register": "neutral",
+      "german": "Ich gehe gern spazieren.",
+      "portuguese": "Eu gosto de passear / caminhar.",
+      "pronunciationApproximation": "Ikh ge-e gern shpa-tsi-ren",
+      "ipa": "/ɪç ˈɡeːə ɡɛʁn ʃpaˈtsiːʁən/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Primeiro verbo separável: 'spazieren gehen'.",
+      "vocabularyNotes": "'spazieren gehen' = passear, caminhar.",
+      "grammarNotes": "Verbo separável: 'gehen' separa o prefixo 'spazieren'. Frase principal: 'Ich gehe spazieren.' Prefixo vai para o final.",
+      "usageNotes": "Outros separáveis: 'aufstehen', 'anrufen', 'einkaufen', 'fernsehen'."
+    },
+    {
+      "id": "L04-06",
+      "category": "frequency_often",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich mache oft Sport.",
+      "portuguese": "Eu faço esporte frequentemente.",
+      "pronunciationApproximation": "Ikh ma-khe oft shport",
+      "ipa": "/ɪç ˈmaxə ɔft ʃpɔʁt/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Expressar frequência.",
+      "vocabularyNotes": "'oft' = frequentemente, muitas vezes.",
+      "grammarNotes": "Advérbio de frequência antes do objeto/verbo principal: 'Ich mache oft Sport'.",
+      "usageNotes": "Outros: 'manchmal' (às vezes), 'selten' (raramente), 'nie' (nunca), 'immer' (sempre)."
+    },
+    {
+      "id": "L04-07",
+      "category": "like_mogen",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich mag Kaffee.",
+      "portuguese": "Eu gosto de café.",
+      "pronunciationApproximation": "Ikh mak kaf-fe",
+      "ipa": "/ɪç maːk ˈkafe/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Expressar gostar de algo (substantivo) com 'mögen'.",
+      "vocabularyNotes": "'mögen' = gostar (verbo modal). Conjugação: ich mag, du magst, er/sie/es mag.",
+      "grammarNotes": "'mögen' + substantivo (acusativo). Diferente de 'gern' + verbo.",
+      "usageNotes": "Não confunda: 'Ich mag Kaffee' (substantivo) vs 'Ich trinke gern Kaffee' (verbo + gern)."
+    },
+    {
+      "id": "L04-08",
+      "category": "question_mogen",
+      "skill": "vocabulary",
+      "register": "informal",
+      "german": "Magst du Tee?",
+      "portuguese": "Você gosta de chá?",
+      "pronunciationApproximation": "Makst du te?",
+      "ipa": "/maːkst duː teː/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Perguntar se alguém gosta de algo.",
+      "vocabularyNotes": "'Tee' = chá.",
+      "grammarNotes": "Pergunta com verbo modal: 'Magst du...?'",
+      "usageNotes": "Resposta: 'Ja, ich mag Tee.' / 'Nein, ich mag keinen Tee.'"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "L04-EX01",
+      "type": "sentence_building",
+      "prompt": "Organize: 'Eu gosto de ler.'",
+      "words": ["Ich", "lese", "gern"],
+      "correctOrder": ["Ich", "lese", "gern"],
+      "skillTested": "grammar",
+      "relatedItemId": "L04-02"
+    },
+    {
+      "id": "L04-EX02",
+      "type": "listening_recognition",
+      "prompt": "Ouça e selecione:",
+      "audioItemId": "L04-05",
+      "options": ["Eu gosto de café.", "Eu gosto de passear.", "Eu faço esporte."],
+      "correctAnswer": "Eu gosto de passear.",
+      "skillTested": "listening",
+      "relatedItemId": "L04-05"
+    },
+    {
+      "id": "L04-EX03",
+      "type": "speaking_repeat",
+      "prompt": "Repita em alemão:",
+      "targetText": "Ich höre gern Musik.",
+      "audioItemId": "L04-04",
+      "skillTested": "pronunciation",
+      "relatedItemId": "L04-04"
+    },
+    {
+      "id": "L04-EX04",
+      "type": "error_correction",
+      "prompt": "O que está errado? 'Ich gern lese.'",
+      "options": ["Nada, está correto.", "Word order: 'Ich lese gern.'", "Deveria ser 'Ich mag lese.'"],
+      "correctAnswer": "Word order: 'Ich lese gern.'",
+      "skillTested": "grammar",
+      "relatedItemId": "L04-02"
+    },
+    {
+      "id": "L04-EX05",
+      "type": "speaking_answer",
+      "prompt": "Responda em alemão: 'O que você gosta de fazer no tempo livre?'",
+      "expectedKeywords": ["ich lese gern", "ich mache gern sport", "ich höre gern musik", "ich gehe gern spazieren"],
+      "acceptablePatterns": ["ich lese gern", "ich mache gern sport", "ich höre gern musik", "ich gehe spazieren"],
+      "skillTested": "production",
+      "relatedItemIds": ["L04-02", "L04-03", "L04-04", "L04-05"]
+    },
+    {
+      "id": "L04-EX06",
+      "type": "translation_production",
+      "prompt": "Como dizer 'Eu faço esporte frequentemente'?",
+      "correctAnswer": "Ich mache oft Sport.",
+      "acceptableAnswers": ["Ich mache oft Sport", "Ich mache oft Sport."],
+      "skillTested": "production",
+      "relatedItemId": "L04-06"
+    }
+  ],
+  "reviewItems": [
+    {
+      "id": "L04-R01",
+      "type": "active_recall",
+      "prompt": "Situação: Alguém pergunta 'Was machst du gern?' e você gosta de nadar (schwimmen). Como responde?",
+      "expectedAnswer": "Ich schwimme gern.",
+      "relatedItemId": "L04-02"
+    },
+    {
+      "id": "L04-R02",
+      "type": "active_recall",
+      "prompt": "Situação: Corrija a frase: 'Ich mag gern Kaffee.'",
+      "expectedAnswer": "Ich mag Kaffee. (oder: Ich trinke gern Kaffee.)",
+      "relatedItemId": "L04-07"
+    }
+  ],
+  "metadata": {
+    "estimatedDurationMinutes": 18,
+    "difficultyLevel": "A1_beginner",
+    "prerequisiteLessons": ["L03"],
+    "nextLessons": ["L05"],
+    "categories": ["question_hobby", "hobby_reading", "hobby_sport", "hobby_music", "separable_verb_intro", "frequency_often", "like_mogen", "question_mogen"],
+    "skillsTrained": ["vocabulary", "listening", "production", "usage", "grammar", "pronunciation", "recall"]
+  }
+}

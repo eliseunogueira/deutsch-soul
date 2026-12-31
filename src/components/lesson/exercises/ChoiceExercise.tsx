@@ -34,7 +34,7 @@ export function ChoiceExercise({
 
   return (
     <div className='space-y-3'>
-      <p className='text-lg font-medium'>{exercise.prompt}</p>
+      <p className='text-lg font-medium' id={`exercise-${exercise.id}-prompt`}>{exercise.prompt}</p>
       {audioItem && (
         <>
           <AudioButton item={audioItem} />
@@ -44,17 +44,22 @@ export function ChoiceExercise({
           </button>
         </>
       )}
-      {options.map((option) => (
-        <button
-          key={option}
-          onClick={() => {
-            setAnswer(option);
-            onSubmitResult(option === exercise.correctAnswer, option);
-          }}
-          className='block w-full rounded-lg border-2 p-3 text-left hover:border-soul-red'>
-          {option}
-        </button>
-      ))}
+      <div role="radiogroup" aria-labelledby={`exercise-${exercise.id}-prompt`}>
+        {options.map((option) => (
+          <button
+            key={option}
+            role="radio"
+            aria-checked={answer === option}
+            onClick={() => {
+              setAnswer(option);
+              onSubmitResult(option === exercise.correctAnswer, option);
+            }}
+            className='block w-full rounded-lg border-2 p-3 text-left hover:border-soul-red focus:outline-none focus:ring-2 focus:ring-soul-red'
+          >
+            {option}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

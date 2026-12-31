@@ -3,6 +3,7 @@ import type { Exercise, LearningItem, ReviewItem } from '../../types/lesson';
 import { TranslationProduction } from './exercises/TranslationProduction';
 import { ChoiceExercise } from './exercises/ChoiceExercise';
 import { SentenceBuilding } from './exercises/SentenceBuilding';
+import { SpeakingExercise } from './exercises/SpeakingExercise';
 
 interface ExerciseRunnerProps {
   item: Exercise | ReviewItem;
@@ -52,6 +53,17 @@ export function ExerciseRunner({
     return (
       <SentenceBuilding
         exercise={item}
+        onSubmitResult={onSubmitResult}
+        onAdvance={onAdvance}
+      />
+    );
+  }
+
+  if (item.type === 'speaking_repeat' || item.type === 'speaking_answer') {
+    return (
+      <SpeakingExercise
+        exercise={item}
+        items={items}
         onSubmitResult={onSubmitResult}
         onAdvance={onAdvance}
       />

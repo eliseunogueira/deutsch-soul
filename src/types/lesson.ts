@@ -44,7 +44,9 @@ export type ExerciseType =
   | 'context_matching'
   | 'sentence_building'
   | 'error_correction'
-  | 'recall';
+  | 'recall'
+  | 'speaking_repeat'
+  | 'speaking_answer';
 
 export interface BaseExercise {
   id: string;
@@ -73,10 +75,31 @@ export interface SentenceBuildingExercise extends BaseExercise {
   correctOrder: string[];
 }
 
+export interface SpeakingRepeatExercise extends BaseExercise {
+  type: 'speaking_repeat';
+  prompt: string;
+  targetText: string;
+  acceptableVariants?: string[];
+  audioItemId?: string;
+  skillTested: 'pronunciation';
+  relatedItemId: string;
+}
+
+export interface SpeakingAnswerExercise extends BaseExercise {
+  type: 'speaking_answer';
+  prompt: string;
+  expectedKeywords: string[];
+  acceptablePatterns?: string[];
+  skillTested: 'production';
+  relatedItemIds: string[];
+}
+
 export type Exercise =
   | RecognitionExercise
   | ProductionExercise
-  | SentenceBuildingExercise;
+  | SentenceBuildingExercise
+  | SpeakingRepeatExercise
+  | SpeakingAnswerExercise;
 
 export interface ReviewItem {
   id: string;

@@ -1,0 +1,210 @@
+{
+  "lessonId": "L05",
+  "phase": 1,
+  "title": "Die Zahlen 20-100 & Preise",
+  "objective": "Ao final desta lição, o aluno será capaz de entender e dizer números de 20 a 100, perguntar e dizer preços, e fazer compras básicas.",
+  "context": "Você está em uma padaria em Berlim. Quer comprar pão, café e perguntar os preços.",
+  "items": [
+    {
+      "id": "L05-01",
+      "category": "number_20",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "zwanzig",
+      "portuguese": "vinte",
+      "pronunciationApproximation": "tsvân-tsich",
+      "ipa": "/ˈtsvantsɪç/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Número 20. Base para 21-29.",
+      "vocabularyNotes": "",
+      "grammarNotes": "Números 21-99: unidade + 'und' + dezena (ex: einundzwanzig = 21).",
+      "usageNotes": ""
+    },
+    {
+      "id": "L05-02",
+      "category": "number_21",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "einundzwanzig",
+      "portuguese": "vinte e um",
+      "pronunciationApproximation": "ain-unt-tsvân-tsich",
+      "ipa": "/ˈaɪ̯nʊntˈtsvantsɪç/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "21. Padrão: 'ein' + 'und' + 'zwanzig'.",
+      "vocabularyNotes": "",
+      "grammarNotes": "Sempre: unidade + und + dezena. Sem espaços.",
+      "usageNotes": "22 = zweiundzwanzig, 23 = dreiundzwanzig, etc."
+    },
+    {
+      "id": "L05-03",
+      "category": "number_30",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "dreißig",
+      "portuguese": "trinta",
+      "pronunciationApproximation": "drai-sich",
+      "ipa": "/ˈdʁaɪ̯sɪç/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "30. Terminação '-ßig' para dezenas redondas.",
+      "vocabularyNotes": "",
+      "grammarNotes": "40 = vierzig, 50 = fünfzig, 60 = sechzig, 70 = siebzig, 80 = achtzig, 90 = neunzig.",
+      "usageNotes": "'sechzig' (não 'sechsig'), 'siebzig' (não 'siebenzig')."
+    },
+    {
+      "id": "L05-04",
+      "category": "number_100",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "hundert",
+      "portuguese": "cem",
+      "pronunciationApproximation": "hun-dert",
+      "ipa": "/ˈhʊndɐt/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "100.",
+      "vocabularyNotes": "",
+      "grammarNotes": "101 = hunderteins, 110 = hundertzehn.",
+      "usageNotes": ""
+    },
+    {
+      "id": "L05-05",
+      "category": "price_question",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Was kostet das?",
+      "portuguese": "Quanto custa isso?",
+      "pronunciationApproximation": "Vas kos-tet das?",
+      "ipa": "/vas ˈkɔstət das/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Perguntar preço de algo.",
+      "vocabularyNotes": "'kosten' = custar. 'das' = isso/isto (neutro).",
+      "grammarNotes": "Verbo 'kosten' regular: es kostet. Preço em euros: 'Das kostet 3 Euro.'",
+      "usageNotes": "Plural: 'Was kosten die Brötchen?'"
+    },
+    {
+      "id": "L05-06",
+      "category": "price_statement",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Das kostet drei Euro fünfzig.",
+      "portuguese": "Isso custa três euros e cinquenta.",
+      "pronunciationApproximation": "Das kos-tet drai eu-ro fünt-sich",
+      "ipa": "/das ˈkɔstət dʁaɪ ˈɔʏʁo ˈfʏnftsɪç/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Dizer preço com euros e centavos.",
+      "vocabularyNotes": "'Euro' não muda no plural. 'Cent' opcional.",
+      "grammarNotes": "Estrutura: [Artigo] + kostet + [número] + Euro + [número] (Cent).",
+      "usageNotes": "2,50 = 'zwei Euro fünfzig' ou 'zwei Euro fünfzig Cent'."
+    },
+    {
+      "id": "L05-07",
+      "category": "shopping_brötchen",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Ich hätte gern ein Brötchen.",
+      "portuguese": "Eu gostaria de um pãozinho.",
+      "pronunciationApproximation": "Ikh hê-te gern ain brêt-shen",
+      "ipa": "/ɪç ˈhɛtə ɡɛʁn aɪn ˈbʁøːtçən/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Pedir algo educadamente na padaria.",
+      "vocabularyNotes": "'hätte gern' = gostaria (Konjunktiv II de 'haben'). 'Brötchen' = pãozinho (neutro).",
+      "grammarNotes": "'Ich hätte gern' + acusativo. Padrão educado para pedidos.",
+      "usageNotes": "Mais formal que 'Ich will...'. Use em lojas, restaurantes."
+    },
+    {
+      "id": "L05-08",
+      "category": "shopping_coffee",
+      "skill": "vocabulary",
+      "register": "neutral",
+      "german": "Einen Kaffee, bitte.",
+      "portuguese": "Um café, por favor.",
+      "pronunciationApproximation": "Ai-nen kaf-fe, bi-te",
+      "ipa": "/ˈaɪ̯nən ˈkafe ˈbɪtə/",
+      "audio": { "tts": { "enabled": true, "lang": "de-DE", "rate": 0.85 } },
+      "context": "Pedir café. Acusativo masculino.",
+      "vocabularyNotes": "'Kaffee' = café (masculino). 'einen' = um (acusativo masc).",
+      "grammarNotes": "Omite 'Ich hätte gern' — forma elíptica comum no balcão.",
+      "usageNotes": "Sempre adicione 'bitte'."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "L05-EX01",
+      "type": "sentence_building",
+      "prompt": "Organize: 'Isso custa três euros.'",
+      "words": ["Das", "kostet", "drei", "Euro"],
+      "correctOrder": ["Das", "kostet", "drei", "Euro"],
+      "skillTested": "grammar",
+      "relatedItemId": "L05-06"
+    },
+    {
+      "id": "L05-EX02",
+      "type": "listening_recognition",
+      "prompt": "Ouça o número:",
+      "audioItemId": "L05-03",
+      "options": ["vinte", "trinta", "quarenta"],
+      "correctAnswer": "trinta",
+      "skillTested": "listening",
+      "relatedItemId": "L05-03"
+    },
+    {
+      "id": "L05-EX03",
+      "type": "speaking_repeat",
+      "prompt": "Repita o número em alemão:",
+      "targetText": "siebenundvierzig",
+      "audioItemId": "L05-02",
+      "skillTested": "pronunciation",
+      "relatedItemId": "L05-02"
+    },
+    {
+      "id": "L05-EX04",
+      "type": "context_matching",
+      "prompt": "Você quer pedir um pãozinho na padaria. O que diz?",
+      "options": ["Ich will ein Brötchen.", "Ich hätte gern ein Brötchen.", "Ein Brötchen, bitte."],
+      "correctAnswer": "Ich hätte gern ein Brötchen.",
+      "skillTested": "usage",
+      "relatedItemId": "L05-07"
+    },
+    {
+      "id": "L05-EX05",
+      "type": "speaking_answer",
+      "prompt": "Responda em alemão: 'Quanto custa o café?' (assuma 2 euros 50)",
+      "expectedKeywords": ["kostet", "zwei", "fünfzig", "euro"],
+      "acceptablePatterns": ["das kostet zwei euro fünfzig", "zwei euro fünfzig", "kostet zwei euro fünfzig"],
+      "skillTested": "production",
+      "relatedItemIds": ["L05-05", "L05-06"]
+    },
+    {
+      "id": "L05-EX06",
+      "type": "translation_production",
+      "prompt": "Como dizer '47' em alemão?",
+      "correctAnswer": "siebenundvierzig",
+      "acceptableAnswers": ["siebenundvierzig", "siebenundvierzig."],
+      "skillTested": "production",
+      "relatedItemId": "L05-02"
+    }
+  ],
+  "reviewItems": [
+    {
+      "id": "L05-R01",
+      "type": "active_recall",
+      "prompt": "Situação: O pão custa 1 euro 20. Como diz em alemão?",
+      "expectedAnswer": "Das kostet ein Euro zwanzig.",
+      "relatedItemId": "L05-06"
+    },
+    {
+      "id": "L05-R02",
+      "type": "active_recall",
+      "prompt": "Situação: Você quer pedir educadamente um café.",
+      "expectedAnswer": "Einen Kaffee, bitte. / Ich hätte gern einen Kaffee.",
+      "relatedItemId": "L05-08"
+    }
+  ],
+  "metadata": {
+    "estimatedDurationMinutes": 20,
+    "difficultyLevel": "A1_beginner",
+    "prerequisiteLessons": ["L04"],
+    "nextLessons": [],
+    "categories": ["number_20", "number_21", "number_30", "number_100", "price_question", "price_statement", "shopping_brötchen", "shopping_coffee"],
+    "skillsTrained": ["vocabulary", "listening", "production", "usage", "grammar", "pronunciation", "recall"]
+  }
+}

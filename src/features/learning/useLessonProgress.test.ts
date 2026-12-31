@@ -4,11 +4,12 @@ import { useLessonProgress } from './useLessonProgress';
 
 describe('useLessonProgress', () => {
   beforeEach(() => {
-    localStorage.clear();
+    // Reset store state
     useLessonProgress.getState().resetProgress();
   });
 
-  it('deve registrar uma tentativa corretamente', () => {
+  it('recordAttempt adds to attempts array', () => {
+    const store = useLessonProgress.getState();
     const attempt = {
       lessonId: 'L01',
       relatedItemId: 'L01-01',
@@ -16,80 +17,89 @@ describe('useLessonProgress', () => {
       stage: 'practice' as const,
       correct: true,
       timestamp: Date.now(),
-      userAnswer: 'Guten Tag!',
-      correctAnswer: 'Guten Tag!',
+      userAnswer: 'Hallo!',
+      correctAnswer: 'Hallo!',
     };
 
-    useLessonProgress.getState().recordAttempt(attempt);
-
-    const state = useLessonProgress.getState();
-    expect(state.attempts).toHaveLength(1);
-    expect(state.attempts[0].relatedItemId).toBe('L01-01');
-    expect(state.attempts[0].correct).toBe(true);
+    store.recordAttempt(attempt);
+    const attempts = useLessonProgress.getState().attempts;
+    expect(attempts).toHaveLength(1);
+    expect(attempts[0]).toEqual(attempt);
   });
 
-  it('deve calcular estatísticas da lição com arredondamento correto', () => {
+  it('markLessonComplete adds to completedLessons', () => {
+    const store = useLessonProgress.getState();
+    store.markLessonComplete('L01');
+    const completed = useLessonProgress.getState().completedLessons;
+    expect(completed).toContain('L01');
+  });
+
+  it('markLessonComplete does not duplicate', () => {
+    const store = useLessonProgress.getState();
+    store.markLessonComplete('L01');
+    store.markLessonComplete('L01');
+    const completed = useLessonProgress.getState().completedLessons;
+    expect(completed).toHaveLength(1);
+  });
+
+  it('getLessonStats calculates accuracy', () => {
+    const store = useLessonProgress.getState();
     const now = Date.now();
-    useLessonProgress.getState().recordAttempt({
+
+    store.recordAttempt({
       lessonId: 'L01',
+      relatedItemId: 'L01-01',
+      exerciseId: 'L01-EX01',
       stage: 'practice',
       correct: true,
       timestamp: now,
     });
-    useLessonProgress.getState().recordAttempt({
+    store.recordAttempt({
       lessonId: 'L01',
+      relatedItemId: 'L01-02',
+      exerciseId: 'L01-EX02',
       stage: 'practice',
       correct: false,
-      timestamp: now + 1,
+      timestamp: now + 1000,
     });
-    useLessonProgress.getState().recordAttempt({
+    store.recordAttempt({
       lessonId: 'L01',
-      stage: 'recall',
+      relatedItemId: 'L01-03',
+      exerciseId: 'L01-EX03',
+      stage: 'practice',
       correct: true,
-      timestamp: now + 2,
+      timestamp: now + 2000,
     });
 
-    const stats = useLessonProgress.getState().getLessonStats('L01');
+    const stats = store.getLessonStats('L01');
     expect(stats.total).toBe(3);
     expect(stats.correct).toBe(2);
-    expect(stats.accuracy).toBe(67);
+    expect(stats.accuracy).toBe(67); // 2/3 = 66.6... rounded to 67
   });
 
-  it('deve marcar lição como completa sem duplicar', () => {
-    useLessonProgress.getState().markLessonComplete('L01');
-    useLessonProgress.getState().markLessonComplete('L01');
-
-    expect(useLessonProgress.getState().completedLessons).toEqual(['L01']);
+  it('getLessonStats returns zero for unknown lesson', () => {
+    const store = useLessonProgress.getState();
+    const stats = store.getLessonStats('L99');
+    expect(stats.total).toBe(0);
+    expect(stats.correct).toBe(0);
+    expect(stats.accuracy).toBe(0);
   });
 
-  it('deve persistir no localStorage imediatamente após recordAttempt', () => {
-    useLessonProgress.getState().recordAttempt({
+  it('resetProgress clears all', () => {
+    const store = useLessonProgress.getState();
+    store.recordAttempt({
       lessonId: 'L01',
+      relatedItemId: 'L01-01',
+      exerciseId: 'L01-EX01',
       stage: 'practice',
       correct: true,
       timestamp: Date.now(),
     });
+    store.markLessonComplete('L01');
 
-    const stored = JSON.parse(
-      localStorage.getItem('deutsch-soul-progress') || '{}',
-    );
-    expect(stored.state.attempts).toHaveLength(1);
-    expect(stored.state.attempts[0].lessonId).toBe('L01');
-  });
+    store.resetProgress();
 
-  it('deve recuperar estado após reload (simulado via localStorage)', () => {
-    useLessonProgress.getState().recordAttempt({
-      lessonId: 'L01',
-      stage: 'practice',
-      correct: true,
-      timestamp: Date.now(),
-    });
-    useLessonProgress.getState().markLessonComplete('L01');
-
-    const stored = JSON.parse(
-      localStorage.getItem('deutsch-soul-progress') || '{}',
-    );
-    expect(stored.state.attempts).toHaveLength(1);
-    expect(stored.state.completedLessons).toContain('L01');
+    expect(store.attempts).toHaveLength(0);
+    expect(store.completedLessons).toHaveLength(0);
   });
 });

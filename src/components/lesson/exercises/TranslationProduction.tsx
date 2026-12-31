@@ -62,13 +62,15 @@ export function TranslationProduction({
 
   return (
     <div className='space-y-4'>
-      <p className='text-lg font-medium'>{exercise.prompt}</p>
+      <p className='text-lg font-medium' id={`exercise-${exercise.id}-prompt`}>{exercise.prompt}</p>
       <input
         type='text'
         value={input}
         onChange={(e) => setInput(e.target.value)}
         onKeyDown={(e) => e.key === 'Enter' && input.trim() && checkAnswer()}
         placeholder='Digite em alemão...'
+        aria-labelledby={`exercise-${exercise.id}-prompt`}
+        aria-describedby={submitted ? `${exercise.id}-result` : undefined}
         className='w-full rounded-md border px-4 py-3 text-base focus:border-soul-red focus:outline-none focus:ring-1 focus:ring-soul-red'
         autoFocus
       />

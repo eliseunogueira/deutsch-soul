@@ -6,7 +6,6 @@
 
 import { useState } from 'react';
 import type { ErrorCorrectionExercise as ErrorExercise, ErrorType } from '../types/exercises';
-import { useAudioPlayback } from '../hooks/useAudioPlayback';
 
 interface ErrorCorrectionExerciseProps {
   exercise: ErrorExercise;
@@ -102,7 +101,7 @@ export const ErrorCorrectionExercise: React.FC<ErrorCorrectionExerciseProps> = (
   const [selections, setSelections] = useState<Map<number, string>>(new Map());
   const [submitted, setSubmitted] = useState(false);
   const [showAnswer, setShowAnswer] = useState(false);
-  const { play, stop, isPlaying } = useAudioPlayback();
+  const [speaking, setSpeaking] = useState(false);
 
   const { parts } = getSentenceWithHighlights(exercise.sentence, exercise.errors);
 
@@ -134,11 +133,22 @@ export const ErrorCorrectionExercise: React.FC<ErrorCorrectionExerciseProps> = (
     return options.slice(0, 4);
   };
 
-  const handlePlay = async () => {
-    if (isPlaying) {
-      stop();
+  const handleSpeak = () => {
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
     }
-    await play(exercise.id);
+
+    const utterance = new SpeechSynthesisUtterance(exercise.sentence);
+    utterance.lang = 'de-DE';
+    utterance.rate = 0.9;
+
+    utterance.onstart = () => setSpeaking(true);
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
+
+    window.speechSynthesis.speak(utterance);
   };
 
   const handleSelect = (errorIndex: number, option: string) => {
@@ -172,7 +182,8 @@ export const ErrorCorrectionExercise: React.FC<ErrorCorrectionExerciseProps> = (
     setSelections(new Map());
     setSubmitted(false);
     setShowAnswer(false);
-    stop();
+    window.speechSynthesis.cancel();
+    setSpeaking(false);
   };
 
   const isCorrect = showAnswer && selections.size === exercise.errors.length &&
@@ -213,20 +224,20 @@ export const ErrorCorrectionExercise: React.FC<ErrorCorrectionExerciseProps> = (
             ))}
           </p>
 
-          {/* Audio Button */}
+          {/* Speech Button */}
           <button
-            onClick={handlePlay}
-            disabled={isPlaying}
+            onClick={handleSpeak}
+            disabled={speaking}
             className="w-12 h-12 mx-auto rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center hover:bg-blue-200 dark:hover:bg-blue-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            aria-label={isPlaying ? 'Parar reprodução' : 'Reproduzir áudio'}
+            aria-label={speaking ? 'Parar' : 'Ouvir frase'}
           >
             <span className="text-xl font-bold text-blue-600 dark:text-blue-400">
-              {isPlaying ? '❚❚' : '▶'}
+              {speaking ? '⏸' : '🔊'}
             </span>
           </button>
         </div>
         <p className="text-sm text-gray-600 dark:text-gray-300 text-center">
-          Áudio: {exercise.id}
+          Clique para ouvir a frase em alemão
         </p>
       </div>
 
@@ -314,7 +325,7 @@ export const ErrorCorrectionExercise: React.FC<ErrorCorrectionExerciseProps> = (
         <button
           onClick={handleReset}
           className="px-4 py-2 text-sm rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
-          disabled={isPlaying || submitted}
+          disabled={speaking || submitted}
         >
           Reiniciar
         </button>

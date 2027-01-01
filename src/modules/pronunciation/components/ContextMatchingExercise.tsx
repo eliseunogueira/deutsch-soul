@@ -5,7 +5,6 @@
 
 import { useState } from 'react';
 import type { ContextMatchingExercise as ContextExercise } from '../types/exercises';
-import { useAudioPlayback } from '../hooks/useAudioPlayback';
 
 interface ContextMatchingExerciseProps {
   exercise: ContextExercise;
@@ -23,15 +22,26 @@ export const ContextMatchingExercise: React.FC<ContextMatchingExerciseProps> = (
   const [selected, setSelected] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [showAnswer, setShowAnswer] = useState(false);
-  const { play, stop, isPlaying } = useAudioPlayback();
+  const [speaking, setSpeaking] = useState(false);
 
   const correctContextIdx = exercise.correctContextIndex;
 
-  const handlePlay = async () => {
-    if (isPlaying) {
-      stop();
+  const handleSpeak = () => {
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
     }
-    await play(exercise.id);
+
+    const utterance = new SpeechSynthesisUtterance(exercise.germanPhrase);
+    utterance.lang = 'de-DE';
+    utterance.rate = 0.9;
+
+    utterance.onstart = () => setSpeaking(true);
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
+
+    window.speechSynthesis.speak(utterance);
   };
 
   const handleSelect = (index: number) => {
@@ -77,18 +87,18 @@ export const ContextMatchingExercise: React.FC<ContextMatchingExerciseProps> = (
             {exercise.germanPhrase}
           </p>
           <button
-            onClick={handlePlay}
-            disabled={isPlaying}
+            onClick={handleSpeak}
+            disabled={speaking}
             className="w-12 h-12 mx-auto rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center hover:bg-blue-200 dark:hover:bg-blue-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            aria-label={isPlaying ? 'Parar reprodução' : 'Reproduzir áudio'}
+            aria-label={speaking ? 'Parar' : 'Ouvir frase'}
           >
             <span className="text-xl font-bold text-blue-600 dark:text-blue-400">
-              {isPlaying ? '❚❚' : '▶'}
+              {speaking ? '⏸' : '🔊'}
             </span>
           </button>
         </div>
         <p className="text-sm text-gray-600 dark:text-gray-300 text-center">
-          Áudio: {exercise.id}
+          Clique para ouvir a frase em alemão
         </p>
       </div>
 
@@ -162,7 +172,7 @@ export const ContextMatchingExercise: React.FC<ContextMatchingExerciseProps> = (
         <button
           onClick={handleReset}
           className="px-4 py-2 text-sm rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
-          disabled={isPlaying || submitted}
+          disabled={speaking || submitted}
         >
           Reiniciar
         </button>
@@ -177,7 +187,7 @@ export const ContextMatchingExercise: React.FC<ContextMatchingExerciseProps> = (
           ) : (
             <button
               onClick={handleCheck}
-              disabled={isPlaying}
+              disabled={speaking}
               className="px-6 py-2 rounded-full bg-green-500 text-white font-semibold hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               Verificar novamente

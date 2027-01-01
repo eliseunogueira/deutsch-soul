@@ -84,7 +84,7 @@ export default function App() {
       {/* Background gradient for premium feel */}
       <div className="fixed inset-0 -z-10 bg-gradient-to-br from-[var(--color-canvas)] via-white to-[var(--color-surface-elevated)] dark:from-[var(--color-canvas)] dark:via-[var(--color-surface)] dark:to-[var(--color-surface-elevated)]" />
 
-      <div className="mx-auto max-w-[600px] space-y-4 px-4">
+      <div className="w-full space-y-4 px-4">
         {/* Navigation - only show when not on home */}
         {route.section !== 'home' && (
           <nav className="sticky top-4 z-10 rounded-xl border-2 border-neutral-200/60 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-sm px-4 py-3 mb-6 shadow-sm">

@@ -3,7 +3,7 @@
  * Interactive phoneme pronunciation recording and analysis
  */
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import type { Phoneme } from '../types/phoneme';
 import { useAudioPlayback } from '../hooks/useAudioPlayback';
 import { useRecording } from '../hooks/useRecording';
@@ -226,14 +226,6 @@ export function RecordingExercise({ phoneme, onBack, onComplete }: RecordingExer
 
       // Release the blob URL
       URL.revokeObjectURL(playbackUrl);
-
-      const feedback = confidence > 0.85
-        ? 'Excelente! Sua pronúncia está muito próxima da original.'
-        : confidence > 0.7
-          ? 'Muito bom! Pequenos ajustes na articulação ajudariam.'
-          : confidence > 0.5
-            ? 'Preciso de mais prática. Tente focar no som específico.'
-            : 'Foi difícil perceber. Tente falar mais claro e com atenção ao detalhe.';
 
       const feedback = confidence > 0.85
         ? 'Excelente! Sua pronúncia está muito próxima da original.'

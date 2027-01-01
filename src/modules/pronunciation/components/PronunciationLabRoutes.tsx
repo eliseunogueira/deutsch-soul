@@ -10,12 +10,20 @@ import { PerceptionExercise } from './PerceptionExercise';
 import { RecordingPanel } from './RecordingPanel';
 import { ProgressDashboard } from './ProgressDashboard';
 import { RecordingExercise } from './RecordingExercise';
+import { ListeningRecognitionExercise } from './ListeningRecognitionExercise';
+import { TranslationProductionExercise } from './TranslationProductionExercise';
+import { ContextMatchingExercise } from './ContextMatchingExercise';
+import { ErrorCorrectionExercise } from './ErrorCorrectionExercise';
+import { RecallExercise } from './RecallExercise';
 import type { Phoneme } from '../types/phoneme';
+import type { ListeningExercise, ProductionExercise, ContextMatchingExercise, ErrorCorrectionExercise, RecallExercise } from '../types/exercises';
 import { usePronunciationProgress } from '../hooks/usePronunciationProgress';
 import { useAudioPlayback } from '../hooks/useAudioPlayback';
-import { PHONEMES, MINIMAL_PAIRS, generateABXTest } from '../index';
+import { PHONEMES, MINIMAL_PAIRS, generateABXTest, LISTENING_EXERCISES, PRODUCTION_EXERCISES, CONTEXT_EXERCISES, ERROR_CORRECTION_EXERCISES, RECALL_EXERCISES } from '../index';
 
 type PronunciationTab = 'home' | 'phonemes' | 'exercises' | 'record' | 'progress';
+
+type ExerciseSubType = 'listening' | 'translation' | 'context' | 'error-correction' | 'recall' | 'perception';
 
 interface PronunciationLabRoutesProps {
   activeTab?: PronunciationTab;
@@ -35,6 +43,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
 }) => {
   const [selectedPhoneme, setSelectedPhoneme] = useState<string | null>(null);
   const [selectedExercise, setSelectedExercise] = useState<string | null>(null);
+  const [selectedExerciseType, setSelectedExerciseType] = useState<ExerciseSubType | null>(null);
 
   const progress = usePronunciationProgress();
   const audio = useAudioPlayback();
@@ -50,6 +59,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
   const handleTabChange = (tab: PronunciationTab) => {
     setSelectedPhoneme(null);
     setSelectedExercise(null);
+    setSelectedExerciseType(null);
     onTabChange?.({ section: 'pronunciation', subsection: tab });
   };
 
@@ -102,15 +112,94 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
           <PhonemeDetailView phoneme={currentPhoneme} onBack={() => setSelectedPhoneme(null)} />
         )}
 
-        {activeTab === 'exercises' && selectedExercise ? (
-          <PerceptionExercise
-            test={generateABXTest(MINIMAL_PAIRS.find(p => p.id === selectedExercise)!)}
-            onComplete={(answer, correct) => {
-              console.log('Exercise completed:', answer, correct);
+        {activeTab === 'exercises' && selectedExerciseType && selectedExercise ? (
+          // Listening Recognition Exercises
+          selectedExerciseType === 'listening' && (
+            <ListeningRecognitionExercise
+              exercise={LISTENING_EXERCISES.find(e => e.id === selectedExercise)!}
+              onComplete={(answer, correct) => {
+                console.log('Listening exercise completed:', answer, correct);
+              }}
+            />
+          )
+        ) : activeTab === 'exercises' && selectedExerciseType && selectedExercise ? (
+          // Translation Production Exercises
+          selectedExerciseType === 'translation' && (
+            <TranslationProductionExercise
+              exercise={PRODUCTION_EXERCISES.find(e => e.id === selectedExercise)!}
+              onComplete={(answer, correct) => {
+                console.log('Translation exercise completed:', answer, correct);
+              }}
+            />
+          )
+        ) : activeTab === 'exercises' && selectedExerciseType && selectedExercise ? (
+          // Context Matching Exercises
+          selectedExerciseType === 'context' && (
+            <ContextMatchingExercise
+              exercise={CONTEXT_EXERCISES.find(e => e.id === selectedExercise)!}
+              onComplete={(selectedIndex, correct) => {
+                console.log('Context exercise completed:', selectedIndex, correct);
+              }}
+            />
+          )
+        ) : activeTab === 'exercises' && selectedExerciseType && selectedExercise ? (
+          // Error Correction Exercises
+          selectedExerciseType === 'error-correction' && (
+            <ErrorCorrectionExercise
+              exercise={ERROR_CORRECTION_EXERCISES.find(e => e.id === selectedExercise)!}
+              onComplete={(selections, correct) => {
+                console.log('Error correction exercise completed:', selections, correct);
+              }}
+            />
+          )
+        ) : activeTab === 'exercises' && selectedExerciseType && selectedExercise ? (
+          // Recall Exercises
+          selectedExerciseType === 'recall' && (
+            <RecallExercise
+              exercise={RECALL_EXERCISES.find(e => e.id === selectedExercise)!}
+              onComplete={(userInput, correct) => {
+                console.log('Recall exercise completed:', userInput, correct);
+              }}
+            />
+          )
+        ) : activeTab === 'exercises' && selectedExerciseType && !selectedExercise ? (
+          // Perception Exercises (ABX, Same/Diff, Odd One Out)
+          selectedExerciseType === 'perception' && (
+            <PerceptionExercise
+              test={generateABXTest(MINIMAL_PAIRS.find(p => p.id === selectedExercise)!)}
+              onComplete={(answer, correct) => {
+                console.log('Perception exercise completed:', answer, correct);
+              }}
+            />
+          )
+        ) : activeTab === 'exercises' ? (
+          // Exercise type selector
+          <ExerciseTypeSelector
+            onSelectType={(type) => {
+              setSelectedExerciseType(type);
+              // Select first exercise of that type
+              switch (type) {
+                case 'listening':
+                  setSelectedExercise(LISTENING_EXERCISES[0]?.id || null);
+                  break;
+                case 'translation':
+                  setSelectedExercise(PRODUCTION_EXERCISES[0]?.id || null);
+                  break;
+                case 'context':
+                  setSelectedExercise(CONTEXT_EXERCISES[0]?.id || null);
+                  break;
+                case 'error-correction':
+                  setSelectedExercise(ERROR_CORRECTION_EXERCISES[0]?.id || null);
+                  break;
+                case 'recall':
+                  setSelectedExercise(RECALL_EXERCISES[0]?.id || null);
+                  break;
+                case 'perception':
+                  setSelectedExercise(MINIMAL_PAIRS[0]?.id || null);
+                  break;
+              }
             }}
           />
-        ) : activeTab === 'exercises' ? (
-          <ExercisesGridView onExerciseSelect={setSelectedExercise} />
         ) : null}
 
         {activeTab === 'record' && selectedPhoneme && currentPhoneme ? (
@@ -267,6 +356,47 @@ function ExercisesGridView({ onExerciseSelect }: { onExerciseSelect: (id: string
             </div>
             <div className="text-sm text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)]">
               {pair.wordA.word} ↔ {pair.wordB.word}
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Exercise Type Selector
+interface ExerciseTypeSelectorProps {
+  onSelectType: (type: ExerciseSubType) => void;
+}
+
+const EXERCISE_TYPES: Array<{ id: ExerciseSubType; label: string; description: string; icon: string }> = [
+  { id: 'listening', label: 'Ouvir', description: 'Reconheça palavras ou frases', icon: '👂' },
+  { id: 'translation', label: 'Traduzir', description: 'Digite a tradução correta', icon: '📝' },
+  { id: 'context', label: 'Contexto', description: 'Associe à situação correta', icon: '🎭' },
+  { id: 'error-correction', label: 'Corrigir', description: 'Identifique e corrija erros', icon: '✏️' },
+  { id: 'recall', label: 'Recordar', description: 'Lembre-se com pistas', icon: '🧠' },
+  { id: 'perception', label: 'Percepção', description: 'Testes ABX e identificação', icon: '🎯' }
+];
+
+function ExerciseTypeSelector({ onSelectType }: ExerciseTypeSelectorProps) {
+  return (
+    <div className="space-y-4">
+      <h3 className="text-xl font-serif font-bold text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] mb-4">
+        Escolha o tipo de exercício
+      </h3>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {EXERCISE_TYPES.map((type) => (
+          <button
+            key={type.id}
+            onClick={() => onSelectType(type.id)}
+            className="w-full p-4 rounded-xl border-2 border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:shadow-md transition-all duration-150 text-left"
+          >
+            <div className="text-2xl mb-2">{type.icon}</div>
+            <div className="font-medium text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] mb-1">
+              {type.label}
+            </div>
+            <div className="text-sm text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)]">
+              {type.description}
             </div>
           </button>
         ))}

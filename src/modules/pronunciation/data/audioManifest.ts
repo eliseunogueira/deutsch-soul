@@ -317,6 +317,12 @@ export const AUDIO_MANIFEST: Record<string, AudioManifestEntry> = {
     phonemeId: 'consonant_tch',
     type: 'phoneme'
   },
+  'phoneme_vocalic_r': {
+    id: 'phoneme_vocalic_r',
+    description: 'Vocalic r (final r) - as in Vater',
+    phonemeId: 'consonant_r',
+    type: 'phoneme'
+  },
 
   // Example words
   'word_mann': {

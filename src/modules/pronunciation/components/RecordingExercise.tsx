@@ -3,9 +3,10 @@
  * Interactive phoneme pronunciation recording and analysis
  */
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import type { Phoneme } from '../types/phoneme';
 import { useAudioPlayback } from '../hooks/useAudioPlayback';
+import { useRecording } from '../hooks/useRecording';
 import { usePronunciationProgress } from '../hooks/usePronunciationProgress';
 
 interface RecordingExerciseProps {
@@ -14,34 +15,26 @@ interface RecordingExerciseProps {
   onBack?: () => void;
 }
 
-export function RecordingExercise({ phoneme, onComplete, onBack }: RecordingExerciseProps) {
-  const [isRecording, setIsRecording] = useState(false);
-  const [recordedAudio, setRecordedAudio] = useState<HTMLAudioElement | null>(null);
+export function RecordingExercise({ phoneme, onBack, onComplete }: RecordingExerciseProps) {
   const [analysisResult, setAnalysisResult] = useState<{
     score: number;
     confidence: number;
     feedback: string;
   } | null>(null);
-  const [recordingTime, setRecordingTime] = useState(0);
   const [showSuccess, setShowSuccess] = useState(false);
-
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<Blob[]>([]);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [recordingTime, setRecordingTime] = useState(0);
 
   const { play, stop: stopPlayback, isPlaying } = useAudioPlayback();
+  const recording = useRecording();
 
   // Cleanup on unmount
   useEffect(() => {
     return () => {
-      if (timerRef.current) {
-        clearInterval(timerRef.current);
-      }
-      if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
-        mediaRecorderRef.current.stop();
+      if (recording.isRecording) {
+        recording.stop();
       }
     };
-  }, []);
+  }, [recording.isRecording]);
 
   const handlePlayReference = async () => {
     if (isPlaying) {
@@ -58,71 +51,62 @@ export function RecordingExercise({ phoneme, onComplete, onBack }: RecordingExer
 
   const startRecording = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const mediaRecorder = new MediaRecorder(stream);
-      mediaRecorderRef.current = mediaRecorder;
-      chunksRef.current = [];
-
-      mediaRecorder.ondataavailable = (event) => {
-        chunksRef.current.push(event.data);
-      };
-
-      mediaRecorder.onstop = () => {
-        const blob = new Blob(chunksRef.current, { type: 'audio/webm' });
-        const audioUrl = URL.createObjectURL(blob);
-        const audio = new Audio(audioUrl);
-        setRecordedAudio(audio);
-        analyzePronunciation(blob);
-      };
-
-      mediaRecorder.start();
-      setIsRecording(true);
+      await recording.start();
       setRecordingTime(0);
       setAnalysisResult(null);
       setShowSuccess(false);
 
       // Start timer
-      timerRef.current = setInterval(() => {
+      const interval = setInterval(() => {
+        if (!recording.isRecording) {
+          clearInterval(interval);
+          return;
+        }
         setRecordingTime(prev => prev + 0.1);
       }, 100);
     } catch (error) {
       console.error('Error accessing microphone:', error);
-      alert('Preciso da permissão para usar o microfone');
     }
   };
 
-  const stopRecording = () => {
-    if (mediaRecorderRef.current && isRecording) {
-      mediaRecorderRef.current.stop();
-      setIsRecording(false);
-      if (timerRef.current) {
-        clearInterval(timerRef.current);
-        timerRef.current = null;
+  const stopRecording = async () => {
+    if (recording.isRecording) {
+      const result = await recording.stop();
+      if (result.success && result.blob) {
+        analyzePronunciation(result.blob);
       }
     }
   };
 
-  const analyzePronunciation = async (_blob: Blob) => {
-    // Simulate pronunciation analysis
-    // In a real implementation, this would use speech recognition or audio comparison
-    const confidence = Math.random() * 0.4 + 0.6; // 0.6 - 1.0
+  const analyzePronunciation = async (blob: Blob) => {
+    try {
+      // Use the recording hook to analyze pronunciation
+      const score = await recording.analyzePronunciation(phoneme.id);
 
-    const feedback = confidence > 0.85
-      ? 'Excelente! Sua pronúncia está muito próxima da original.'
-      : confidence > 0.7
-        ? 'Muito bom! Pequenos ajustes na articulação ajudariam.'
-        : confidence > 0.5
-          ? 'Preciso de mais prática. Tente focar no som específico.'
-          : 'Foi difícil perceber. Tente falar mais claro e com atenção ao detalhe.';
+      const feedback = score > 0.85
+        ? 'Excelente! Sua pronúncia está muito próxima da original.'
+        : score > 0.7
+          ? 'Muito bom! Pequenos ajustes na articulação ajudariam.'
+          : score > 0.5
+            ? 'Preciso de mais prática. Tente focar no som específico.'
+            : 'Foi difícil perceber. Tente falar mais claro e com atenção ao detalhe.';
 
-    setAnalysisResult({
-      score: Math.round(confidence * 100),
-      confidence,
-      feedback
-    });
+      setAnalysisResult({
+        score: Math.round(score * 100),
+        confidence: score,
+        feedback
+      });
 
-    setShowSuccess(true);
-    onComplete?.(Math.round(confidence * 100));
+      setShowSuccess(true);
+      onComplete?.(Math.round(score * 100));
+    } catch (error) {
+      console.error('Analysis error:', error);
+      setAnalysisResult({
+        score: 0,
+        confidence: 0,
+        feedback: 'Não foi possível analisar a pronúncia. Tente novamente.'
+      });
+    }
   };
 
   return (
@@ -167,10 +151,7 @@ export function RecordingExercise({ phoneme, onComplete, onBack }: RecordingExer
             {isPlaying ? 'Parar' : '▶ Ouvir referência'}
           </button>
           <button
-            onClick={() => {
-              // Replay
-              handlePlayReference();
-            }}
+            onClick={handlePlayReference}
             className="px-4 py-3 text-sm text-[var(--color-action)] hover:underline"
           >
             Repetir
@@ -186,7 +167,7 @@ export function RecordingExercise({ phoneme, onComplete, onBack }: RecordingExer
 
         <div className="text-center mb-6">
           <div className="text-sm text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)] mb-2">
-            {isRecording
+            {recording.isRecording
               ? `Gravando... ${recordingTime.toFixed(1)}s`
               : 'Clique no botão abaixo para gravar sua pronúncia do fonema'}
           </div>
@@ -194,33 +175,40 @@ export function RecordingExercise({ phoneme, onComplete, onBack }: RecordingExer
           {/* Recording Indicator */}
           <div className="flex items-center justify-center gap-3 mb-4">
             <button
-              onClick={isRecording ? stopRecording : startRecording}
+              onClick={recording.isRecording ? recording.stop : startRecording}
               className={`w-16 h-16 rounded-full flex items-center justify-center transition-all duration-200 ${
-                isRecording
+                recording.isRecording
                   ? 'bg-red-500 animate-pulse'
                   : 'bg-red-600 hover:scale-105'
               } text-white shadow-lg`}
             >
-              {isRecording ? '■' : '●'}
+              {recording.isRecording ? '■' : '●'}
             </button>
             <div className="text-sm">
               <span className="font-medium text-[var(--color-text-main)] dark:text-[var(--color-text-primary)]">
-                {isRecording ? 'Parar gravação' : 'Gravar'}
+                {recording.isRecording ? 'Parar gravação' : 'Gravar'}
               </span>
             </div>
           </div>
-        </div>
 
-        {/* Recorded Audio */}
-        {recordedAudio && !isRecording && (
-          <div className="mb-4">
-            <audio
-              controls
-              className="w-full rounded-lg"
-              src={recordedAudio.src}
-            />
-          </div>
-        )}
+          {/* Recorded Audio */}
+          {recording.audioURL && !recording.isRecording && (
+            <div className="mb-4">
+              <audio
+                controls
+                className="w-full rounded-lg"
+                src={recording.audioURL}
+              />
+            </div>
+          )}
+
+          {/* Recording Error */}
+          {recording.error && (
+            <div className="text-sm text-red-500 mb-2">
+              {recording.error}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Results */}
@@ -252,7 +240,7 @@ export function RecordingExercise({ phoneme, onComplete, onBack }: RecordingExer
           onClick={() => {
             setRecordingTime(0);
             setAnalysisResult(null);
-            setRecordedAudio(null);
+            recording.cancel();
           }}
           className="flex-1 px-4 py-3 rounded-xl border-2 border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-sm font-medium text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] hover:shadow-md transition-all duration-150"
         >

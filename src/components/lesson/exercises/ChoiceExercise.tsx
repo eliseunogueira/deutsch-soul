@@ -33,17 +33,23 @@ export function ChoiceExercise({
   }
 
   return (
-    <div className='space-y-3'>
-      <p className='text-lg font-serif font-medium text-neutral-800' id={`exercise-${exercise.id}-prompt`}>{exercise.prompt}</p>
+    <div className="space-y-4">
+      <p className="text-lg font-serif font-medium text-[var(--color-text-main)] dark:text-[var(--color-text-primary)]" id={`exercise-${exercise.id}-prompt`}>
+        {exercise.prompt}
+      </p>
+
       {audioItem && (
         <>
           <AudioButton item={audioItem} />
-          {/* Sem áudio não há como responder: pular não grava tentativa */}
-          <button onClick={onAdvance} className='text-xs underline text-[var(--color-action)] hover:text-[var(--color-brand)]'>
+          <button
+            onClick={onAdvance}
+            className="text-sm underline text-[var(--color-action)] hover:text-[var(--color-brand)] dark:text-[var(--color-brand-light)] dark:hover:text-[var(--color-brand)]"
+          >
             Não consigo ouvir, pular
           </button>
         </>
       )}
+
       <div role="radiogroup" aria-labelledby={`exercise-${exercise.id}-prompt`}>
         {options.map((option) => (
           <button
@@ -54,7 +60,7 @@ export function ChoiceExercise({
               setAnswer(option);
               onSubmitResult(option === exercise.correctAnswer, option);
             }}
-            className='block w-full rounded border border-neutral-300 bg-white p-3 text-left text-neutral-800 hover:border-[var(--color-brand)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]'
+            className="w-full rounded-lg border-2 border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-4 py-3 text-left text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] hover:border-[var(--color-brand)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-light)] transition-colors duration-150"
           >
             {option}
           </button>

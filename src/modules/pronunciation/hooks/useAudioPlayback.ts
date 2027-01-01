@@ -158,6 +158,8 @@ export function useAudioPlayback(): UseAudioPlaybackReturn {
   const setVoice = useCallback((voice: SpeechSynthesisVoice) => {
     setCurrentVoice(voice);
     setVoiceName(voice.name);
+    // Apply voice to the audio engine
+    (audioEngine as any).setVoice(voice);
   }, []);
 
   return {

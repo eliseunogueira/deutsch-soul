@@ -6,7 +6,6 @@
 
 import { useState } from 'react';
 import { PronunciationLabHome } from '../pages/PronunciationLabHome';
-import { PhonemeCard } from './PhonemeCard';
 import { PerceptionExercise } from './PerceptionExercise';
 import { RecordingPanel } from './RecordingPanel';
 import { ProgressDashboard } from './ProgressDashboard';
@@ -21,6 +20,13 @@ interface PronunciationLabRoutesProps {
   activeTab?: PronunciationTab;
   onTabChange?: (route: { section: 'pronunciation'; subsection: PronunciationTab }) => void;
 }
+
+const difficultyStyles: Record<string, string> = {
+  easy: 'bg-emerald-100 dark:bg-emerald-900 border-emerald-200 dark:border-emerald-800',
+  medium: 'bg-amber-100 dark:bg-amber-900 border-amber-200 dark:border-amber-800',
+  high: 'bg-orange-100 dark:bg-orange-900 border-orange-200 dark:border-orange-800',
+  critical: 'bg-red-100 dark:bg-red-900 border-red-200 dark:border-red-800',
+};
 
 export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
   activeTab = 'home',
@@ -46,10 +52,13 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
     onTabChange?.({ section: 'pronunciation', subsection: tab });
   };
 
+  // Get phoneme by ID
+  const currentPhoneme: Phoneme | undefined = PHONEMES.find((p) => p.id === selectedPhoneme);
+
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+    <div className="bg-white dark:bg-neutral-900 rounded-xl border-2 border-neutral-200 dark:border-neutral-800 shadow-lg overflow-hidden">
       {/* Tab Navigation */}
-      <div className="flex border-b border-gray-200 dark:border-gray-700">
+      <div className="flex border-b border-neutral-200 dark:border-neutral-800">
         {[
           { id: 'home', label: 'Início' },
           { id: 'phonemes', label: 'Fonemas' },
@@ -60,19 +69,22 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
           <button
             key={tab.id}
             onClick={() => handleTabChange(tab.id as PronunciationTab)}
-            className={`px-4 py-3 text-sm font-medium transition-colors ${
+            className={`px-4 py-3 text-sm font-medium transition-colors relative ${
               activeTab === tab.id
-                ? 'border-b-2 border-blue-500 text-blue-600 dark:text-blue-400'
-                : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+                ? 'border-b-2 border-[var(--color-brand)] text-[var(--color-brand)] dark:text-[var(--color-brand-light)]'
+                : 'text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)] hover:text-[var(--color-text-main)] dark:hover:text-[var(--color-text-primary)]'
             }`}
           >
             {tab.label}
+            {activeTab === tab.id && (
+              <div className="absolute bottom-0 left-0 w-full h-1 bg-[var(--color-brand)]"></div>
+            )}
           </button>
         ))}
       </div>
 
       {/* Tab Content */}
-      <div className="p-6 max-h-[600px] overflow-y-auto">
+      <div className="p-4 sm:p-6 max-h-[600px] overflow-y-auto">
         {activeTab === 'home' && (
           <PronunciationLabHome
             onSelectPhoneme={setSelectedPhoneme}
@@ -81,39 +93,12 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
           />
         )}
 
-        {activeTab === 'phonemes' && selectedPhoneme && (
-          <PhonemeCard
-            phoneme={PHONEMES.find(p => p.id === selectedPhoneme)!}
-          />
+        {activeTab === 'phonemes' && !selectedPhoneme && (
+          <PhonemeGridView onPhonemeSelect={setSelectedPhoneme} />
         )}
 
-        {activeTab === 'phonemes' && !selectedPhoneme && (
-          <div className="space-y-3">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
-              Fonemas para estudar
-            </h3>
-            {PHONEMES.slice(0, 12).map((phoneme) => (
-              <button
-                key={phoneme.id}
-                onClick={() => setSelectedPhoneme(phoneme.id)}
-                className="w-full p-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow text-left"
-              >
-                <div className="flex justify-between items-center">
-                  <div>
-                    <div className="font-medium text-gray-900 dark:text-gray-100">
-                      {phoneme.id.replace('phoneme_', '')}
-                    </div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">
-                      {phoneme.germanSpelling} {phoneme.ipa.replace(/\//g, '')}
-                    </div>
-                  </div>
-                  <span className="text-xs px-2 py-1 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-200">
-                    {phoneme.difficulty}
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
+        {activeTab === 'phonemes' && currentPhoneme && (
+          <PhonemeDetailView phoneme={currentPhoneme} onBack={() => setSelectedPhoneme(null)} />
         )}
 
         {activeTab === 'exercises' && selectedExercise ? (
@@ -124,25 +109,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
             }}
           />
         ) : activeTab === 'exercises' ? (
-          <div className="space-y-3">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
-              Exercícios de Percepção
-            </h3>
-            {MINIMAL_PAIRS.slice(0, 10).map((pair) => (
-              <button
-                key={pair.id}
-                onClick={() => setSelectedExercise(pair.id)}
-                className="w-full p-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow text-left"
-              >
-                <div className="font-medium text-gray-900 dark:text-gray-100 mb-1">
-                  {pair.title}
-                </div>
-                <div className="text-sm text-gray-500 dark:text-gray-400">
-                  {pair.wordA.word} ↔ {pair.wordB.word}
-                </div>
-              </button>
-            ))}
-          </div>
+          <ExercisesGridView onExerciseSelect={setSelectedExercise} />
         ) : null}
 
         {activeTab === 'record' && (
@@ -159,3 +126,139 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
     </div>
   );
 };
+
+// Phoneme GridView with all phonemes
+function PhonemeGridView({ onPhonemeSelect }: { onPhonemeSelect: (id: string) => void }) {
+  return (
+    <div className="space-y-3">
+      <h3 className="text-xl font-serif font-bold text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] mb-4">
+        Fonemas do Alemão ({phonemes.length} total)
+      </h3>
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+        {phonemes.map((phoneme) => (
+          <button
+            key={phoneme.id}
+            onClick={() => onPhonemeSelect(phoneme.id)}
+            className={`group relative rounded-xl border-2 p-3 text-left transition-all duration-200 hover:shadow-md ${difficultyStyles[phoneme.difficulty]}`}
+          >
+            <div className="flex justify-between items-start mb-2">
+              <h4 className="text-sm font-bold text-[var(--color-text-main)] dark:text-[var(--color-text-primary)]">
+                {phoneme.id.replace('phoneme_', '')}
+              </h4>
+              <span className="px-1.5 py-0.5 text-xs font-medium rounded-full">
+                {phoneme.difficulty}
+              </span>
+            </div>
+            <div className="text-center mb-1">
+              <div className="text-2xl font-mono font-bold text-[var(--color-brand)] dark:text-[var(--color-brand-light)]">
+                {phoneme.ipa.replace(/\//g, '')}
+              </div>
+            </div>
+            <div className="text-xs text-[var(--color-text-disabled)] dark:text-[var(--color-text-disabled)]">
+              {phoneme.germanSpelling || phoneme.examples[0]?.word}
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Phoneme Detail View
+function PhonemeDetailView({ phoneme, onBack }: { phoneme: Phoneme; onBack: () => void }) {
+  const { play, stop, isPlaying } = useAudioPlayback();
+
+  const handlePlay = async () => {
+    if (isPlaying) {
+      stop();
+    } else {
+      const audioId = phoneme.examples[0]?.audioId || `phoneme-${phoneme.id}`;
+      try {
+        await play(audioId);
+      } catch (error) {
+        console.error('Audio playback failed:', error);
+      }
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      <button
+        onClick={onBack}
+        className="text-sm text-[var(--color-action)] hover:underline"
+      >
+        ← Voltar aos fonemas
+      </button>
+
+      <div className="bg-white dark:bg-neutral-900 rounded-xl border-2 border-neutral-200 dark:border-neutral-800 p-5">
+        <h3 className="text-xl font-bold text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] mb-3">
+          {phoneme.id.replace('phoneme_', '')}
+        </h3>
+
+        <div className="text-center mb-4">
+          <div className="text-4xl font-mono font-bold text-[var(--color-brand)] dark:text-[var(--color-brand-light)] mb-2">
+            {phoneme.ipa.replace(/\//g, '')}
+          </div>
+          {phoneme.germanSpelling && phoneme.germanSpelling !== phoneme.ipa.replace(/\//g, '') && (
+            <div className="text-lg text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)]">
+              &quot;{phoneme.germanSpelling}&quot;
+            </div>
+          )}
+        </div>
+
+        <button
+          onClick={handlePlay}
+          className="w-full sm:w-auto flex items-center justify-center rounded-xl border-2 border-[var(--color-brand)] bg-white dark:bg-neutral-900 px-5 py-3 text-sm font-medium text-[var(--color-brand)] hover:bg-[var(--color-brand-light)] dark:hover:bg-[var(--color-brand-light)] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-light)]"
+        >
+          {isPlaying ? 'Parar' : '▶ Ouvir pronúncia'}
+        </button>
+
+        <div className="mt-4 pt-4 border-t border-neutral-200 dark:border-neutral-800">
+          <h4 className="text-sm font-medium text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] mb-2">
+            Exemplos:
+          </h4>
+          <div className="space-y-1">
+            {phoneme.examples.map((example, idx) => (
+              <div key={idx} className="flex justify-between text-sm">
+                <span className="font-medium">{example.word}</span>
+                <span className="text-[var(--color-text-disabled)] dark:text-[var(--color-text-disabled)]">
+                  &quot;{example.translation}&quot;
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Exercises Grid View
+function ExercisesGridView({ onExerciseSelect }: { onExerciseSelect: (id: string) => void }) {
+  return (
+    <div className="space-y-3">
+      <h3 className="text-xl font-serif font-bold text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] mb-4">
+        Exercícios de Percepção
+      </h3>
+      <div className="space-y-2">
+        {MINIMAL_PAIRS.slice(0, 10).map((pair) => (
+          <button
+            key={pair.id}
+            onClick={() => onExerciseSelect(pair.id)}
+            className="w-full p-3 rounded-xl border-2 border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:shadow-md transition-all duration-150 text-left"
+          >
+            <div className="font-medium text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] mb-1">
+              {pair.title}
+            </div>
+            <div className="text-sm text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)]">
+              {pair.wordA.word} ↔ {pair.wordB.word}
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Import phonemes for the grid (local reference)
+const phonemes = PHONEMES;

@@ -67,18 +67,33 @@ The application must grow alongside the learner, remaining practical, motivating
 - ✅ UI components: ItemCard, LessonScreen, ExerciseRunner, FeedbackPanel, various exercise components
 - ✅ Types: Complete lesson/item/exercise/review type definitions
 
+## Design System (Premium Apple-inspired)
+
+- **Dark mode**: Native dark mode as default experience
+- **Responsive**: Mobile-first (640px+) with desktop breakpoints
+- **Animations**: Smooth transitions (150ms ease-in-out)
+- **Typography**: Inter (sans), EB Garamond (serif), Fira Code (mono)
+- **Color Palette**: German-inspired green (#007A5E), Apple-like blue (#0A84FF)
+- **See**: `docs/DESIGN_SYSTEM.md` for full design tokens
+
 ## Project Structure
 ```
 src/
 ├── components/
-│   ├── lesson/          - LessonScreen, ItemCard, ExerciseRunner, exercises/
-│   ├── audio/           - VoiceSelector, AudioButton
-│   └── progress/        - ProgressDashboard
-├── data/lessons/        - L01.json, L02.json, index.ts
-├── features/learning/   - useLessonProgress, masteryCalculator
-├── store/               - voiceStore (zustand persist)
-├── types/lesson.ts      - Complete type definitions
-└── utils/               - audioPlayer, shuffle
+│   ├── ui/                   - Reusable UI components (Card, Button, Input)
+│   ├── lesson/               - Lesson components (ItemCard, LessonScreen, etc.)
+│   ├── audio/                - Audio components (VoiceSelector, AudioButton)
+│   └── progress/             - Progress components (ProgressDashboard)
+├── components/lesson/exercises/  - Exercise types
+├── pages/                    - Page components (Home)
+├── data/lessons/             - L01.json, L02.json, index.ts
+├── features/learning/        - useLessonProgress, masteryCalculator
+├── features/speech/          - Speech recognition engines
+├── modules/pronunciation/    - Pronunciation lab module
+├── store/                    - voiceStore (zustand persist)
+├── styles/                   - Design system utilities
+├── types/lesson.ts           - Complete type definitions
+└── utils/                    - audioPlayer, shuffle
 ```
 
 ## Available Scripts
@@ -107,9 +122,9 @@ src/
 ## Roadmap Phases (from DEVELOPMENT_ROADMAP.md)
 - **Phase 0**: Repository inspection and planning (completed)
 - **Phase 1**: Learning model and content structure (completed - L01, L02)
-- **Phase 2**: Minimum viable lesson experience (in progress)
-- **Phase 3**: Interactive exercises (next focus)
-- **Phase 4**: Progress and review (spaced repetition)
+- **Phase 2**: Minimum viable lesson experience (completed)
+- **Phase 3**: Interactive exercises (completed)
+- **Phase 4**: Progress and review (spaced repetition) (completed)
 - **Phase 5**: Curriculum expansion (L03+)
 - **Phase 6**: Polish and evaluation
 

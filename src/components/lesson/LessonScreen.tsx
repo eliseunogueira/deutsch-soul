@@ -91,16 +91,17 @@ export function LessonScreen({ lesson, onBack }: LessonScreenProps) {
   }
 
   const errorFallback = (
-    <div className='mx-auto max-w-[600px] space-y-6 p-4 text-center'>
-      <h1 className='text-2xl font-serif font-bold text-[var(--color-error)]'>
+    <div className="mx-auto max-w-[600px] space-y-6 p-6 text-center">
+      <h1 className="text-2xl font-serif font-bold text-[var(--color-error)]">
         Oops! Algo deu errado
       </h1>
-      <p className='text-base text-[var(--color-text-sub)]'>
+      <p className="text-base text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)]">
         Ocorreu um erro inesperado. Por favor, recarregue a página.
       </p>
       <button
         onClick={() => window.location.reload()}
-        className='inline-flex items-center justify-center rounded border border-[var(--color-error)] bg-[var(--color-error)] px-6 py-2 text-sm font-medium text-white hover:bg-[var(--color-error-light)]'>
+        className="inline-flex items-center justify-center rounded-lg border-2 border-[var(--color-error)] bg-[var(--color-error)] px-6 py-3 text-sm font-medium text-white hover:bg-[var(--color-error-dark)] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[var(--color-error-light)]"
+      >
         Recarregar página
       </button>
     </div>
@@ -115,14 +116,16 @@ export function LessonScreen({ lesson, onBack }: LessonScreenProps) {
   }
 
   return (
-    <section className='mx-auto max-w-[600px] space-y-4 p-4'>
-      {/* Header minimal - apenas título e contagem */}
-      <header className='border-b border-neutral-200/60 pb-3 mb-4'>
-        <div className='text-xs uppercase tracking-wider text-[var(--color-text-sub)] mb-1'>
+    <section className="mx-auto max-w-[600px] space-y-6 p-4 sm:p-6">
+      {/* Header premium */}
+      <header className="border-b border-neutral-200/60 dark:border-neutral-800 pb-4 mb-6">
+        <div className="text-xs uppercase tracking-wider text-[var(--color-text-disabled)] dark:text-[var(--color-text-disabled)] mb-2">
           {lesson.lessonId} · Fase {lesson.phase}
         </div>
-        <h1 className='text-xl font-serif font-bold text-neutral-900'>{lesson.title}</h1>
-        <div className='text-xs text-neutral-500 dark:text-neutral-400 mt-1'>
+        <h1 className="text-2xl font-serif font-bold text-[var(--color-text-main)] dark:text-[var(--color-text-primary)]">
+          {lesson.title}
+        </h1>
+        <div className="text-xs text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)] mt-2">
           {stage === 'presentation' && `Item ${itemIndex + 1} de ${lesson.items.length}`}
           {stage === 'practice' && `Prática ${exerciseIndex + 1} de ${lesson.exercises.length}`}
           {stage === 'recall' && `Revisão ${reviewIndex + 1} de ${lesson.reviewItems.length}`}

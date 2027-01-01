@@ -84,27 +84,29 @@ export function SentenceBuilding({
   }
 
   return (
-    <div className='space-y-4'>
-      <p className='text-lg font-medium' id={`exercise-${exercise.id}-prompt`}>{exercise.prompt}</p>
+    <div className="space-y-5">
+      <p className="text-lg font-serif font-medium text-[var(--color-text-main)] dark:text-[var(--color-text-primary)]" id={`exercise-${exercise.id}-prompt`}>
+        {exercise.prompt}
+      </p>
 
       {/* Área de construção */}
       <div
         role="list"
         aria-label="Palavras selecionadas"
-        className='min-h-[60px] rounded-lg border-2 border-dashed border-red-200 bg-red-50 p-3'
+        className="min-h-[70px] rounded-xl border-2 border-dashed border-amber-300 dark:border-amber-600 bg-amber-50 dark:bg-amber-900/20 p-4"
       >
         {selectedWords.length === 0 ? (
-          <p className='text-sm text-gray-400 italic'>
+          <p className="text-sm text-amber-700 dark:text-amber-300 italic">
             Clique nas palavras abaixo para construir a frase
           </p>
         ) : (
-          <div className='flex flex-wrap gap-2'>
+          <div className="flex flex-wrap gap-2">
             {selectedWords.map((token) => (
               <button
                 key={token.id}
                 role="listitem"
                 onClick={() => handleWordRemove(token)}
-                className='rounded-md bg-soul-red px-3 py-1.5 text-sm font-medium text-white hover:bg-soul-red-dark transition-colors focus:outline-none focus:ring-2 focus:ring-soul-red'
+                className="rounded-lg bg-[var(--color-brand)] px-3 py-1.5 text-sm font-medium text-white hover:bg-[var(--color-brand-dark)] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-light)]"
               >
                 {token.text}
               </button>
@@ -114,13 +116,13 @@ export function SentenceBuilding({
       </div>
 
       {/* Palavras disponíveis */}
-      <div role="list" aria-label="Palavras disponíveis" className='flex flex-wrap gap-2'>
+      <div role="list" aria-label="Palavras disponíveis" className="flex flex-wrap gap-2">
         {availableWords.map((token) => (
           <button
             key={token.id}
             role="listitem"
             onClick={() => handleWordClick(token)}
-            className='rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-soul-red'
+            className="rounded-lg border-2 border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 py-1.5 text-sm font-medium text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-light)]"
           >
             {token.text}
           </button>
@@ -128,17 +130,19 @@ export function SentenceBuilding({
       </div>
 
       {/* Ações */}
-      <div className='flex gap-2'>
+      <div className="flex gap-3">
         <button
           onClick={handleReset}
           disabled={selectedWords.length === 0}
-          className='flex-1 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-soul-red'>
+          className="flex-1 rounded-lg border-2 border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-4 py-2.5 text-sm font-medium text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-light)]"
+        >
           Recomeçar
         </button>
         <button
           onClick={checkAnswer}
           disabled={selectedWords.length === 0}
-          className='flex-1 rounded-md bg-soul-red px-4 py-2 text-sm font-medium text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-soul-red-dark transition-colors focus:outline-none focus:ring-2 focus:ring-soul-red'>
+          className="flex-1 rounded-lg bg-[var(--color-brand)] px-4 py-2.5 text-sm font-medium text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--color-brand-dark)] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-light)]"
+        >
           Verificar ordem
         </button>
       </div>

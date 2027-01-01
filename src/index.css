@@ -1,24 +1,72 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #F8F6F2;
+  /* ==================== CANVAS & SURFACES ==================== */
+  --color-canvas: #F5F5F7;
   --color-surface: #FFFFFF;
-  --color-text-main: #1A1D1A;
-  --color-text-sub: #5C5F5C;
-  --color-brand: #3A5A40;
-  --color-brand-light: #E8EFE9;
-  --color-action: #2B5875;
-  --color-action-light: #EBF1F5;
-  --color-error: #B8332A;
-  --color-error-light: #F9EBEA;
-  /* Gender colors for German articles */
-  --color-masculine: #3B82F6;
-  --color-feminine: #EC4899;
-  --color-neuter: #10B981;
-  --color-plural: #F59E0B;
+  --color-surface-elevated: #FAFAFA;
 
-  --font-serif: "EB Garamond", Georgia, serif;
+  /* ==================== TEXT ==================== */
+  --color-text-main: #1C1C1E;
+  --color-text-secondary: #6E6E73;
+  --color-text-disabled: #C7C7CC;
+
+  /* ==================== BRAND (German-inspired) ==================== */
+  --color-brand: #007A5E;
+  --color-brand-light: #E6F4F1;
+  --color-brand-dark: #00624A;
+  --color-brand-subtle: #E8F2FF;
+
+  /* ==================== ACTIONS ==================== */
+  --color-action: #0A84FF;
+  --color-action-light: #E8F2FF;
+  --color-action-dark: #0A78E8;
+
+  /* ==================== FEEDBACK STATES ==================== */
+  --color-success: #34C759;
+  --color-success-light: #E6FFEC;
+  --color-success-dark: #2ACC4A;
+
+  --color-warning: #FF9500;
+  --color-warning-light: #FFF4E5;
+  --color-warning-dark: #FFB347;
+
+  --color-error: #FF3B30;
+  --color-error-light: #FFEAEA;
+  --color-error-dark: #FF5F57;
+
+  /* ==================== GENDER COLORS ==================== */
+  --color-masculine: #0A84FF;
+  --color-feminine: #FF5D62;
+  --color-neuter: #34C759;
+  --color-plural: #FF9500;
+
+  /* ==================== BORDERS ==================== */
+  --color-border: #D1D1D6;
+  --color-border-subtle: #E5E5EA;
+
+  /* ==================== SHADOWS ==================== */
+  --shadow-sm: 0px 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0px 4px 6px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0px 8px 16px rgba(0, 0, 0, 0.10);
+  --shadow-xl: 0px 12px 24px rgba(0, 0, 0, 0.12);
+
+  /* ==================== TYPOGRAPHY ==================== */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "EB Garamond", Georgia, serif;
+  --font-mono: "Fira Code", "SF Mono", Menlo, monospace;
+
+  /* ==================== TRANSITIONS ==================== */
+  --transition-fast: 150ms ease-in-out;
+  --transition-normal: 250ms ease-in-out;
+  --transition-slow: 350ms ease-in-out;
+
+  /* ==================== RADIUS ==================== */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
 }
 
 @layer base {
@@ -26,16 +74,45 @@
     background-color: var(--color-canvas);
     color: var(--color-text-main);
     font-family: var(--font-sans);
-    @apply antialiased selection:bg-brand-light selection:text-brand;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, .font-serif {
+  h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-text-main);
   }
+
+  h1 { font-size: 2.25rem; }
+  h2 { font-size: 1.875rem; }
+  h3 { font-size: 1.5rem; }
+  h4 { font-size: 1.25rem; }
+  h5 { font-size: 1rem; }
+  h6 { font-size: 0.875rem; }
+
+  /* Selection styling */
+  @apply antialiased;
 }
 
 @layer utilities {
-  /* Gender styling classes for German articles */
+  /* ==================== ANIMATIONS ==================== */
+  .transition-smooth {
+    transition: all var(--transition-normal);
+  }
+
+  .transition-fast {
+    transition: all var(--transition-fast);
+  }
+
+  .transition-slow {
+    transition: all var(--transition-slow);
+  }
+
+  /* ==================== GENDER STYLING ==================== */
   .gender-masculine {
     @apply text-blue-600 dark:text-blue-400 font-medium;
   }
@@ -66,5 +143,45 @@
 
   .gender-plural-bg {
     @apply bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800;
+  }
+
+  /* ==================== DARK MODE ==================== */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-canvas: #1C1C1E;
+      --color-surface: #2C2C2E;
+      --color-surface-elevated: #3A3A3C;
+      --color-text-main: #FAFAFA;
+      --color-text-secondary: #A1A1A6;
+      --color-text-disabled: #6E6E73;
+      --color-border: #3A3A3C;
+      --color-border-subtle: #4A4A4C;
+    }
+  }
+
+  /* ==================== COMPONENT STYLES ==================== */
+
+  /* Premium card style */
+  .card-premium {
+    @apply rounded-xl border bg-white shadow-sm dark:bg-neutral-900 dark:shadow-md transition-shadow duration-200 hover:shadow-md dark:hover:shadow-lg;
+  }
+
+  /* Subtle border for dark mode */
+  .border-subtle {
+    @apply border border-neutral-200 dark:border-neutral-800;
+  }
+
+  /* Accent text */
+  .text-brand {
+    @apply text-[var(--color-brand)] dark:text-[var(--color-brand-light)];
+  }
+
+  .text-brand-hover:hover {
+    @apply text-[var(--color-brand-dark)] dark:text-[var(--color-brand)];
+  }
+
+  /* ==================== IPA / MONOSPACE ==================== */
+  .ipa-font {
+    font-family: var(--font-mono);
   }
 }

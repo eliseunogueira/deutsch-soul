@@ -55,29 +55,39 @@ export function TranslationProduction({
         isCorrect={lastResult}
         userAnswer={input}
         onRetry={handleRetry}
-        onAdvance={onAdvance} // Apenas navega, NÃO altera o resultado já registrado
+        onAdvance={onAdvance}
       />
     );
   }
 
   return (
-    <div className='space-y-4'>
-      <p className='text-lg font-medium' id={`exercise-${exercise.id}-prompt`}>{exercise.prompt}</p>
-      <input
-        type='text'
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-        onKeyDown={(e) => e.key === 'Enter' && input.trim() && checkAnswer()}
-        placeholder='Digite em alemão...'
-        aria-labelledby={`exercise-${exercise.id}-prompt`}
-        aria-describedby={submitted ? `${exercise.id}-result` : undefined}
-        className='w-full rounded-md border px-4 py-3 text-base focus:border-soul-red focus:outline-none focus:ring-1 focus:ring-soul-red'
-        autoFocus
-      />
+    <div className="space-y-4">
+      <p className="text-lg font-serif font-medium text-[var(--color-text-main)] dark:text-[var(--color-text-primary)]" id={`exercise-${exercise.id}-prompt`}>
+        {exercise.prompt}
+      </p>
+
+      <div className="relative">
+        <input
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && input.trim() && checkAnswer()}
+          placeholder="Digite em alemão..."
+          aria-labelledby={`exercise-${exercise.id}-prompt`}
+          aria-describedby={submitted ? `${exercise.id}-result` : undefined}
+          className="w-full rounded-lg border-2 border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-4 py-3 text-base text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] dark:placeholder:text-[var(--color-text-disabled)] focus:border-[var(--color-brand)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-light)] transition-colors duration-150"
+          autoFocus
+        />
+        <div className="absolute inset-y-0 right-0 flex items-center pr-3">
+          <span className="text-sm text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)]">DE</span>
+        </div>
+      </div>
+
       <button
         onClick={checkAnswer}
         disabled={!input.trim()}
-        className='w-full rounded-md bg-soul-red px-4 py-3 text-sm font-medium text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-soul-red-dark transition-colors'>
+        className="w-full rounded-lg bg-[var(--color-brand)] px-4 py-3 text-sm font-medium text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--color-brand-dark)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand)]"
+      >
         Verificar resposta
       </button>
     </div>

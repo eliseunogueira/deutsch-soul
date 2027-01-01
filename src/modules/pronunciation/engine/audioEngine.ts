@@ -32,14 +32,107 @@ export interface AudioManifestEntry {
   type: 'phoneme' | 'minimal-pair' | 'example-word';
 }
 
+// Store phoneme text for TTS fallback
+const phonemeTexts: Record<string, string> = {
+  // Vowels
+  'phoneme_a_short': 'ah',
+  'phoneme_a_long': 'ah',
+  'phoneme_e_short': 'eh',
+  'phoneme_e_long': 'eh',
+  'phoneme_i_short': 'i',
+  'phoneme_i_long': 'i',
+  'phoneme_o_short': 'oh',
+  'phoneme_o_long': 'oh',
+  'phoneme_u_short': 'oo',
+  'phoneme_u_long': 'oo',
+  // Umlauts
+  'phoneme_oe_short': 'ö',
+  'phoneme_oe_long': 'ö',
+  'phoneme_y_short': 'ü',
+  'phoneme_y_long': 'ü',
+  // Consonants
+  'phoneme_p': 'p',
+  'phoneme_b': 'b',
+  'phoneme_t': 't',
+  'phoneme_d': 'd',
+  'phoneme_k': 'k',
+  'phoneme_g': 'g',
+  'phoneme_f': 'f',
+  'phoneme_v': 'v',
+  'phoneme_s': 's',
+  'phoneme_z': 'z',
+  'phoneme_sh': 'ʃ',
+  'phoneme_sch': 'ç',
+  'phoneme_ch_ich': 'ç',
+  'phoneme_ch_ach': 'x',
+  'phoneme_pf': 'pf',
+  'phoneme_ts': 'ts',
+  'phoneme_ds': 'ds',
+  'phoneme_l': 'l',
+  'phoneme_n': 'n',
+  'phoneme_m': 'm',
+  'phoneme_r': 'ʁ',
+  'phoneme_ng': 'ŋ',
+};
+
+// Store example words for natural pronunciation (instead of IPA phonemes)
+const phonemeExampleWords: Record<string, string> = {
+  // Vowels
+  'phoneme_a_short': 'Mann',
+  'phoneme_a_long': 'Vater',
+  'phoneme_e_short': 'Bett',
+  'phoneme_e_long': 'See',
+  'phoneme_i_short': 'Mitte',
+  'phoneme_i_long': 'wir',
+  'phoneme_o_short': 'Gott',
+  'phoneme_o_long': 'Boot',
+  'phoneme_u_short': 'Mutter',
+  'phoneme_u_long': 'Tuch',
+  // Umlauts
+  'phoneme_oe_short': 'öffnen',
+  'phoneme_oe_long': 'schön',
+  'phoneme_y_short': 'müde',
+  'phoneme_y_long': 'Tür',
+  // Consonants
+  'phoneme_p': 'Pferd',
+  'phoneme_b': 'Bett',
+  'phoneme_t': 'Tag',
+  'phoneme_d': 'Da',
+  'phoneme_k': 'Kind',
+  'phoneme_g': 'gut',
+  'phoneme_f': 'Fisch',
+  'phoneme_v': 'Wasser',
+  'phoneme_s': 'Haus',
+  'phoneme_z': 'Sonne',
+  'phoneme_sh': 'Schule',
+  'phoneme_sch': 'ich',
+  'phoneme_ch_ich': 'ich',
+  'phoneme_ch_ach': 'Buch',
+  'phoneme_pf': 'Pferd',
+  'phoneme_ts': 'Zeitschrift',
+  'phoneme_ds': 'Mädchen',
+  'phoneme_l': 'Lager',
+  'phoneme_n': 'Nase',
+  'phoneme_m': 'Mann',
+  'phoneme_r': 'rot',
+  'phoneme_ng': 'Angst',
+};
+
 export class PronunciationAudioEngine implements AudioPlayer {
   private currentAudio: HTMLAudioElement | null = null;
   private volume: number = 1.0;
+  private selectedVoice: SpeechSynthesisVoice | null = null;
   private audioCache: Map<string, HTMLAudioElement> = new Map();
   private audioManifest: Record<string, AudioManifestEntry>;
+  private currentUtterance: SpeechSynthesisUtterance | null = null;
 
   constructor(audioManifest: Record<string, AudioManifestEntry>) {
     this.audioManifest = audioManifest;
+  }
+
+  // Method to set voice externally
+  setVoice(voice: SpeechSynthesisVoice | null) {
+    this.selectedVoice = voice;
   }
 
   async play(audioId: string): Promise<void> {
@@ -67,6 +160,10 @@ export class PronunciationAudioEngine implements AudioPlayer {
       this.currentAudio.currentTime = 0;
       this.currentAudio = null;
     }
+    if (this.currentUtterance) {
+      window.speechSynthesis.cancel();
+      this.currentUtterance = null;
+    }
   }
 
   isPlaying(): boolean {
@@ -81,8 +178,10 @@ export class PronunciationAudioEngine implements AudioPlayer {
   }
 
   async getDuration(audioId: string): Promise<number> {
-    const audio = await this.getOrCreateAudio(audioId);
-    return audio.duration;
+    // TTS audio duration is estimated
+    const manifestEntry = this.audioManifest[audioId];
+    if (!manifestEntry) return 1;
+    return 1; // Default duration for TTS
   }
 
   async preload(audioId: string): Promise<void> {
@@ -102,12 +201,48 @@ export class PronunciationAudioEngine implements AudioPlayer {
     }
 
     const audio = new Audio();
-    // Use URL if available, otherwise fall back to generating TTS
-    audio.src = manifestEntry.url || '';
-    audio.preload = 'auto';
+
+    // Use URL if available
+    if (manifestEntry.url) {
+      audio.src = manifestEntry.url;
+      audio.preload = 'auto';
+    } else {
+      // Fallback to TTS synthesis using Web Speech API
+      audio.src = await this.generateTTS(audioId);
+    }
 
     this.audioCache.set(audioId, audio);
     return audio;
+  }
+
+  private async generateTTS(audioId: string): Promise<string> {
+    return new Promise((resolve, reject) => {
+      if (!('speechSynthesis' in window)) {
+        // Fall back to data URL with empty audio
+        resolve('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAA=');
+        return;
+      }
+
+      // Use the word example as pronunciation reference (more natural than IPA phonemes alone)
+      const phonemeText = phonemeExampleWords[audioId] || audioId.replace('phoneme_', '');
+      const utterance = new SpeechSynthesisUtterance(phonemeText);
+      utterance.lang = 'de-DE';
+
+      // Apply selected voice if available
+      if (this.selectedVoice) {
+        utterance.voice = this.selectedVoice;
+      }
+
+      utterance.onend = () => resolve('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAA=');
+      utterance.onerror = (e) => {
+        console.error('TTS error:', e);
+        // Still resolve with empty audio to prevent errors
+        resolve('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAA=');
+      };
+
+      this.currentUtterance = utterance;
+      window.speechSynthesis.speak(utterance);
+    });
   }
 }
 

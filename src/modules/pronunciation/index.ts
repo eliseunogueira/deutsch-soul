@@ -7,7 +7,7 @@
 // Types
 export type { Phoneme, PhonemeCategory, DifficultyLevel, Articulation, PhonemeExample } from './types/phoneme';
 export { type MinimalPairSet } from './data/minimalPairs';
-export type { ExerciseType, PerceptionExerciseType, ListeningExercise, ProductionExercise, ABXTest, SameDiffTest, OddOneOutTest, PerceptionTest } from './types/exercises';
+export type { ExerciseType, PerceptionExerciseType, ListeningExercise, ProductionExercise, ContextMatchingExercise, ErrorCorrectionExercise, RecallExercise, ABXTest, SameDiffTest, OddOneOutTest, PerceptionTest } from './types/exercises';
 export type { PhonemeProgress, UnitProgress, SpacedRepetitionState, ReviewGrade, MasteryScore, AudioComparisonResult } from './types/progress';
 export type { AudioManifestEntry } from './engine/audioEngine';
 
@@ -16,6 +16,18 @@ export { PHONEMES } from './data/phonemes';
 export { MINIMAL_PAIRS } from './data/minimalPairs';
 export { UNITS } from './data/units';
 export { AUDIO_MANIFEST } from './data/audioManifest';
+export {
+  LISTENING_EXERCISES,
+  PRODUCTION_EXERCISES,
+  CONTEXT_EXERCISES,
+  ERROR_CORRECTION_EXERCISES,
+  RECALL_EXERCISES,
+  getListeningExercises,
+  getProductionExercises,
+  getContextExercises,
+  getErrorCorrectionExercises,
+  getRecallExercises
+} from './data/exercises';
 
 // Engine
 export { sm2, mapToSM2Grade, calculateMastery, isReadyForReview, getItemsDue, recommendReviewCount } from './engine/spacedRepetition';

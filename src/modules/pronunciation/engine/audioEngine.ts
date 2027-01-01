@@ -214,42 +214,27 @@ export class PronunciationAudioEngine implements AudioPlayer {
       audio.src = manifestEntry.url;
       audio.preload = 'auto';
     } else {
-      // Fallback to TTS synthesis using Web Speech API
-      audio.src = await this.generateTTS(audioId);
+      // No URL available - speak via Web Speech API and use silent audio
+      const phonemeText = phonemeExampleWords[audioId] || audioId.replace('phoneme_', '');
+      this.speakText(phonemeText);
+      // Silent audio placeholder
+      audio.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAA=';
     }
 
     this.audioCache.set(audioId, audio);
     return audio;
   }
 
-  private async generateTTS(audioId: string): Promise<string> {
-    return new Promise((resolve, reject) => {
-      if (!('speechSynthesis' in window)) {
-        // Fall back to data URL with empty audio
-        resolve('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAA=');
-        return;
-      }
+  // Speak text directly via Web Speech API (used when no audio URL is available)
+  speakText(text: string): void {
+    if (!('speechSynthesis' in window)) return;
 
-      // Use the word example as pronunciation reference (more natural than IPA phonemes alone)
-      const phonemeText = phonemeExampleWords[audioId] || audioId.replace('phoneme_', '');
-      const utterance = new SpeechSynthesisUtterance(phonemeText);
-      utterance.lang = 'de-DE';
-
-      // Apply selected voice if available
-      if (this.selectedVoice) {
-        utterance.voice = this.selectedVoice;
-      }
-
-      utterance.onend = () => resolve('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAA=');
-      utterance.onerror = (e) => {
-        console.error('TTS error:', e);
-        // Still resolve with empty audio to prevent errors
-        resolve('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAA=');
-      };
-
-      this.currentUtterance = utterance;
-      window.speechSynthesis.speak(utterance);
-    });
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'de-DE';
+    if (this.selectedVoice) {
+      utterance.voice = this.selectedVoice;
+    }
+    window.speechSynthesis.speak(utterance);
   }
 }
 

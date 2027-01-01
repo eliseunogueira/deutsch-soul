@@ -124,16 +124,17 @@ export class PronunciationRecordingEngine {
   }
 
   cancel(): void {
+    // Clear any pending chunks that haven't been processed yet
+    this.audioChunks = [];
+
     if (this.mediaRecorder && this.state.isRecording) {
       this.mediaRecorder.stop();
+      // Don't clear audioBlob/audioURL - they're set by processRecording() in onstop
     }
+
     this.state = {
-      isRecording: false,
-      audioBlob: null,
-      audioURL: null,
-      duration: 0,
-      error: null,
-      mimeType: this.state.mimeType
+      ...this.state,
+      isRecording: false
     };
   }
 

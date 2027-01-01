@@ -103,10 +103,13 @@ export function RecordingExercise({ phoneme, onBack, onComplete }: RecordingExer
 
   const startRecording = async () => {
     try {
-      await recording.start();
+      // Reset previous recording state immediately
+      recording.reset();
       setRecordingTime(0);
       setAnalysisResult(null);
       setShowSuccess(false);
+
+      await recording.start();
 
       // Start timer
       const interval = setInterval(() => {

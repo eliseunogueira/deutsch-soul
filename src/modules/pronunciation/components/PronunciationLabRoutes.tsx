@@ -66,6 +66,25 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
   // Get phoneme by ID
   const currentPhoneme: Phoneme | undefined = PHONEMES.find((p) => p.id === selectedPhoneme);
 
+  // Função auxiliar para obter próximo exercício de um tipo
+  const getNextExercise = (type: ExerciseSubType, currentId: string | null): string | null => {
+    const exercises: Record<ExerciseSubType, string[]> = {
+      listening: LISTENING_EXERCISES.map(e => e.id),
+      translation: PRODUCTION_EXERCISES.map(e => e.id),
+      context: CONTEXT_EXERCISES.map(e => e.id),
+      'error-correction': ERROR_CORRECTION_EXERCISES.map(e => e.id),
+      recall: RECALL_EXERCISES.map(e => e.id),
+      perception: MINIMAL_PAIRS.map(p => p.id)
+    };
+
+    const list = exercises[type];
+    if (!list || !currentId) return list[0] || null;
+
+    const currentIndex = list.indexOf(currentId);
+    const nextIndex = (currentIndex + 1) % list.length;
+    return list[nextIndex];
+  };
+
   return (
     <div className="bg-white dark:bg-neutral-900 rounded-xl border-2 border-neutral-200 dark:border-neutral-800 shadow-lg overflow-hidden">
       {/* Tab Navigation */}
@@ -119,6 +138,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
               onComplete={(answer, correct) => {
                 console.log('Listening exercise completed:', answer, correct);
               }}
+              onNext={() => setSelectedExercise(getNextExercise('listening', selectedExercise))}
             />
           ) : selectedExerciseType === 'translation' && selectedExercise ? (
             <TranslationProductionExercise
@@ -126,6 +146,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
               onComplete={(answer, correct) => {
                 console.log('Translation exercise completed:', answer, correct);
               }}
+              onNext={() => setSelectedExercise(getNextExercise('translation', selectedExercise))}
             />
           ) : selectedExerciseType === 'context' && selectedExercise ? (
             <ContextMatchingExercise
@@ -133,6 +154,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
               onComplete={(selectedIndex, correct) => {
                 console.log('Context exercise completed:', selectedIndex, correct);
               }}
+              onNext={() => setSelectedExercise(getNextExercise('context', selectedExercise))}
             />
           ) : selectedExerciseType === 'error-correction' && selectedExercise ? (
             <ErrorCorrectionExercise
@@ -140,6 +162,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
               onComplete={(selections, correct) => {
                 console.log('Error correction exercise completed:', selections, correct);
               }}
+              onNext={() => setSelectedExercise(getNextExercise('error-correction', selectedExercise))}
             />
           ) : selectedExerciseType === 'recall' && selectedExercise ? (
             <RecallExercise
@@ -147,6 +170,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
               onComplete={(userInput, correct) => {
                 console.log('Recall exercise completed:', userInput, correct);
               }}
+              onNext={() => setSelectedExercise(getNextExercise('recall', selectedExercise))}
             />
           ) : selectedExerciseType === 'perception' && selectedExercise ? (
             <PerceptionExercise
@@ -154,6 +178,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
               onComplete={(answer, correct) => {
                 console.log('Perception exercise completed:', answer, correct);
               }}
+              onNext={() => setSelectedExercise(getNextExercise('perception', selectedExercise))}
             />
           ) : (
             <ExerciseTypeSelector

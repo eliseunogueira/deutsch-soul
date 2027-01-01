@@ -13,12 +13,14 @@ interface PerceptionExerciseProps {
   test: PerceptionTest;
   onComplete: (answer: string | number, correct: boolean) => void;
   showExplanation?: boolean;
+  onNext?: () => void;
 }
 
 export const PerceptionExercise: React.FC<PerceptionExerciseProps> = ({
   test,
   onComplete,
-  showExplanation = true
+  showExplanation = true,
+  onNext
 }) => {
   const [selected, setSelected] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);

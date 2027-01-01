@@ -10,6 +10,7 @@ interface RecallExerciseProps {
   exercise: RecallExerciseData;
   onComplete: (userInput: string, correct: boolean) => void;
   showExplanation?: boolean;
+  onNext?: () => void;
 }
 
 /**
@@ -75,7 +76,8 @@ function calculateSimilarity(userInput: string, expectedAnswer: string): number 
 export const RecallExercise: React.FC<RecallExerciseProps> = ({
   exercise,
   onComplete,
-  showExplanation = true
+  showExplanation = true,
+  onNext
 }) => {
   const [userInput, setUserInput] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -258,13 +260,31 @@ export const RecallExercise: React.FC<RecallExerciseProps> = ({
         >
           Reiniciar
         </button>
-        <button
-          onClick={handleCheck}
-          disabled={!userInput.trim() || submitted}
-          className="px-6 py-2 rounded-full bg-green-500 text-white font-semibold hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-        >
-          Verificar
-        </button>
+        {submitted ? (
+          onNext ? (
+            <button
+              onClick={onNext}
+              className="px-6 py-2 rounded-full bg-blue-500 text-white font-semibold hover:bg-blue-600 transition-colors"
+            >
+              Próximo
+            </button>
+          ) : (
+            <button
+              onClick={() => setShowAnswer(true)}
+              className="px-6 py-2 rounded-full bg-green-500 text-white font-semibold hover:bg-green-600 transition-colors"
+            >
+              Verificar novamente
+            </button>
+          )
+        ) : (
+          <button
+            onClick={handleCheck}
+            disabled={!userInput.trim()}
+            className="px-6 py-2 rounded-full bg-green-500 text-white font-semibold hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          >
+            Verificar
+          </button>
+        )}
       </div>
     </div>
   );

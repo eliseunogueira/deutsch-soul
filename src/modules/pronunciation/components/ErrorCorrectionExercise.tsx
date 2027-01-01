@@ -12,6 +12,7 @@ interface ErrorCorrectionExerciseProps {
   exercise: ErrorExercise;
   onComplete: (selections: Map<number, string>, correct: boolean) => void;
   showExplanation?: boolean;
+  onNext?: () => void;
 }
 
 // Helper function to find the word at a given position in a sentence
@@ -95,7 +96,8 @@ function getSentenceWithHighlights(
 export const ErrorCorrectionExercise: React.FC<ErrorCorrectionExerciseProps> = ({
   exercise,
   onComplete,
-  showExplanation = true
+  showExplanation = true,
+  onNext
 }) => {
   const [selections, setSelections] = useState<Map<number, string>>(new Map());
   const [submitted, setSubmitted] = useState(false);
@@ -312,17 +314,36 @@ export const ErrorCorrectionExercise: React.FC<ErrorCorrectionExerciseProps> = (
         <button
           onClick={handleReset}
           className="px-4 py-2 text-sm rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
-          disabled={isPlaying}
+          disabled={isPlaying || submitted}
         >
           Reiniciar
         </button>
-        <button
-          onClick={handleCheck}
-          disabled={selections.size === 0 || submitted}
-          className="px-6 py-2 rounded-full bg-green-500 text-white font-semibold hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-        >
-          Verificar
-        </button>
+        {submitted ? (
+          onNext ? (
+            <button
+              onClick={onNext}
+              className="px-6 py-2 rounded-full bg-blue-500 text-white font-semibold hover:bg-blue-600 transition-colors"
+            >
+              Próximo
+            </button>
+          ) : (
+            <button
+              onClick={handleCheck}
+              disabled={selections.size === 0}
+              className="px-6 py-2 rounded-full bg-green-500 text-white font-semibold hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              Verificar novamente
+            </button>
+          )
+        ) : (
+          <button
+            onClick={handleCheck}
+            disabled={selections.size === 0}
+            className="px-6 py-2 rounded-full bg-green-500 text-white font-semibold hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          >
+            Verificar
+          </button>
+        )}
       </div>
     </div>
   );

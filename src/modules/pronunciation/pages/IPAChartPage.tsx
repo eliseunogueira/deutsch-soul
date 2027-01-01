@@ -38,7 +38,7 @@ export function IPAChartPage({ onBack, onSelectPhoneme }: IPAChartPageProps) {
   };
 
   return (
-    <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8">
+    <main className="w-full px-4 sm:px-6 py-8">
       {/* Header with Voice Selector */}
       <header className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>

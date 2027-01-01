@@ -84,7 +84,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
       </div>
 
       {/* Tab Content */}
-      <div className="p-4 sm:p-6 lg:p-8 max-w-full overflow-y-auto">
+      <div className="p-4 sm:p-6 lg:p-8 w-full overflow-y-auto">
         {activeTab === 'home' && (
           <PronunciationLabHome
             onSelectPhoneme={setSelectedPhoneme}

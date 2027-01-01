@@ -123,6 +123,13 @@ const phonemeExampleWords: Record<string, string> = {
   'phoneme_oy': 'neu',
   'phoneme_ei': 'nein',
   'phoneme_vocalic_r': 'Vater',
+  // Additional phonemes from examples
+  'phoneme_h': 'Haus',
+  'phoneme_k_final': 'Tag',
+  'phoneme_p_final': 'ab',
+  'phoneme_s_voiced': 'Sonne',
+  'phoneme_t_final': 'Rad',
+  'phoneme_tch': 'Deutsch',
 };
 
 export class PronunciationAudioEngine implements AudioPlayer {

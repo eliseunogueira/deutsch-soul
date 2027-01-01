@@ -280,6 +280,44 @@ export const AUDIO_MANIFEST: Record<string, AudioManifestEntry> = {
     type: 'phoneme'
   },
 
+  // Additional phonemes from examples
+  'phoneme_h': {
+    id: 'phoneme_h',
+    description: 'Glottal fricative /h/ - as in Haus',
+    phonemeId: 'consonant_h',
+    type: 'phoneme'
+  },
+  'phoneme_k_final': {
+    id: 'phoneme_k_final',
+    description: 'Final /k/ (devoiced from g) - as in Tag',
+    phonemeId: 'consonant_k_final',
+    type: 'phoneme'
+  },
+  'phoneme_p_final': {
+    id: 'phoneme_p_final',
+    description: 'Final /p/ (devoiced from b) - as in ab',
+    phonemeId: 'consonant_p_final',
+    type: 'phoneme'
+  },
+  'phoneme_s_voiced': {
+    id: 'phoneme_s_voiced',
+    description: 'Voiced sibilant /z/ - as in Sonne',
+    phonemeId: 'consonant_s_voiced',
+    type: 'phoneme'
+  },
+  'phoneme_t_final': {
+    id: 'phoneme_t_final',
+    description: 'Final /t/ (devoiced from d) - as in Rad',
+    phonemeId: 'consonant_t_final',
+    type: 'phoneme'
+  },
+  'phoneme_tch': {
+    id: 'phoneme_tch',
+    description: 'Affricate /tʃ/ - as in Deutsch',
+    phonemeId: 'consonant_tch',
+    type: 'phoneme'
+  },
+
   // Example words
   'word_mann': {
     id: 'word_mann',

@@ -57,8 +57,8 @@ export function PronunciationVoiceSelector({ className = '', showLabel = true }:
         className="w-full rounded-md border border-gray-300 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-800 dark:text-gray-200 focus:border-blue-500 focus:outline-none"
       >
         <option value="">Automática (melhor disponível)</option>
-        {germanVoices.map((voice) => (
-          <option key={voice.name} value={voice.name}>
+        {germanVoices.map((voice, index) => (
+          <option key={index} value={voice.name}>
             {voice.name}
           </option>
         ))}

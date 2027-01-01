@@ -28,18 +28,34 @@ interface UseAudioPlaybackReturn {
 
 const audioEngine = new PronunciationAudioEngine(AUDIO_MANIFEST);
 
+// Local storage key for persisting voice selection
+const VOICE_STORAGE_KEY = 'deutsch-soul-selected-voice';
+
 export function useAudioPlayback(): UseAudioPlaybackReturn {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentAudioId, setCurrentAudioId] = useState<string | null>(null);
   const [volume, setVolumeState] = useState(1);
   const [currentVoice, setCurrentVoice] = useState<SpeechSynthesisVoice | null>(null);
   const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [voiceName, setVoiceName] = useState<string | undefined>(undefined);
+  const [voiceName, setVoiceName] = useState<string | undefined>(() => {
+    // Initialize from localStorage on first render
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem(VOICE_STORAGE_KEY) || undefined;
+    }
+    return undefined;
+  });
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
 
   const playbackRef = useRef<HTMLAudioElement | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // Persist voiceName to localStorage
+  useEffect(() => {
+    if (voiceName !== undefined) {
+      localStorage.setItem(VOICE_STORAGE_KEY, voiceName);
+    }
+  }, [voiceName]);
 
   useEffect(() => {
     // Initialize voices on mount
@@ -60,6 +76,10 @@ export function useAudioPlayback(): UseAudioPlaybackReturn {
       const germanVoice = findGermanVoice(voices);
       if (germanVoice) {
         setCurrentVoice(germanVoice);
+        // If no voiceName was set, auto-select German voice
+        if (!voiceName) {
+          setVoiceName(germanVoice.name);
+        }
       }
     }
   };

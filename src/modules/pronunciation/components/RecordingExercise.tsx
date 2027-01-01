@@ -103,11 +103,17 @@ export function RecordingExercise({ phoneme, onBack, onComplete }: RecordingExer
 
   const startRecording = async () => {
     try {
-      // Reset previous recording state immediately
-      recording.reset();
       setRecordingTime(0);
       setAnalysisResult(null);
       setShowSuccess(false);
+
+      // Stop any ongoing recording first
+      if (recording.isRecording) {
+        await recording.stop();
+      }
+
+      // Reset the audio state to clear previous recordings
+      recording.cancel();
 
       await recording.start();
 

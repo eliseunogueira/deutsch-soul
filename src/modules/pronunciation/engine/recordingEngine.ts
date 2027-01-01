@@ -100,10 +100,24 @@ export class PronunciationRecordingEngine {
       this.mediaRecorder.onstop = () => {
         try {
           this.processRecording();
+
+          // Resolve the stop promise with the actual state
+          if (this.stopResolve) {
+            const wasError = this.state.error !== null;
+            this.stopResolve({
+              success: !wasError,
+              blob: this.state.audioBlob ?? undefined,
+              url: this.state.audioURL ?? undefined,
+              duration: this.state.duration,
+              error: wasError ? this.state.error : undefined
+            });
+            this.stopResolve = null;
+            this.stopReject = null;
+          }
         } catch (error) {
           console.error('Error processing recording:', error);
-        } finally {
-          // Always resolve the stop promise
+
+          // Resolve the stop promise with error
           if (this.stopResolve) {
             this.stopResolve({
               success: false,
@@ -119,6 +133,7 @@ export class PronunciationRecordingEngine {
           stream.getTracks().forEach(track => track.stop());
         }
         this.stream = null;
+        this.mediaRecorder = null;
       };
 
       this.mediaRecorder.start();
@@ -186,21 +201,22 @@ export class PronunciationRecordingEngine {
   }
 
   cancel(): void {
-    // Clear any pending chunks that haven't been processed yet
+    // Clear any pending chunks that haven't been captured yet
     this.audioChunks = [];
 
-    // Clean up previous audio URL if exists
+    // Clear the resolve functions since we're cancelling
+    this.stopResolve = null;
+    this.stopReject = null;
+
+    if (this.mediaRecorder && this.state.isRecording) {
+      this.mediaRecorder.stop();
+      // The onstop handler will process the recording and update state
+    }
+
+    // Clean up previous audio URL to prevent memory leaks
     if (this.state.audioURL) {
       URL.revokeObjectURL(this.state.audioURL);
     }
-
-    if (this.mediaRecorder && this.state.isRecording) {
-      // Clear the resolve functions since we're cancelling
-      this.stopResolve = null;
-      this.stopReject = null;
-      this.mediaRecorder.stop();
-    }
-
     this.state = {
       ...this.state,
       isRecording: false,
@@ -209,6 +225,7 @@ export class PronunciationRecordingEngine {
       duration: 0,
       error: null
     };
+
     this.stream?.getTracks().forEach(track => track.stop());
     this.stream = null;
   }

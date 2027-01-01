@@ -91,6 +91,18 @@ The RecordingExercise component has been updated with real pronunciation analysi
 
 ---
 
+## Security Fixes
+
+During code review, 5 security issues were identified and fixed:
+
+1. **Race Condition / Promise Leak** - Added `stopResolve`/`stopReject` pattern with concurrent operation prevention
+2. **Resource Leak / Promise Not Resolved** - `processRecording()` now properly resolves/rejects in error paths
+3. **Race Condition / Inconsistent State Capture** - Store `stream` as class property, wrap processing in try-catch
+4. **Resource Leak: ObjectURL not Revoked** - Revoke previous `audioURL` on cancel, clean up in error paths
+5. **Unvalidated MIME Type Injection** - Validate MIME type with `MediaRecorder.isTypeSupported()` before use
+
+---
+
 ## Post-Completion Actions
 
 - [x] Run full TypeScript compilation to verify no type errors

@@ -110,9 +110,10 @@ export function RecordingExercise({ phoneme, onBack, onComplete }: RecordingExer
       // Stop any ongoing recording first
       if (recording.isRecording) {
         await recording.stop();
+        return; // Let stop handle the state update
       }
 
-      // Reset the audio state to clear previous recordings
+      // Only clear previous recording if starting fresh (not stopping)
       recording.cancel();
 
       await recording.start();
@@ -132,9 +133,13 @@ export function RecordingExercise({ phoneme, onBack, onComplete }: RecordingExer
 
   const stopRecording = async () => {
     if (recording.isRecording) {
+      console.log('[RecordingExercise] Stopping recording...');
       const result = await recording.stop();
+      console.log('[RecordingExercise] Stop result:', result);
       if (result.success && result.blob) {
         analyzePronunciation(result.blob);
+      } else {
+        console.error('[RecordingExercise] Stop failed:', result.error);
       }
     }
   };

@@ -38,19 +38,26 @@ export interface ProductionExercise {
   feedback: string;
 }
 
+export interface ContextOption {
+  id: string;
+  text: string;
+}
+
 export interface ContextMatchingExercise {
   id: string;
   germanPhrase: string;
-  contexts: string[];
-  correctContextId: string;
+  contexts: ContextOption[];
+  correctContextIndex: number;
 }
+
+export type ErrorType = 'grammar' | 'vocabulary' | 'pronunciation' | 'syntax' | 'spelling';
 
 export interface ErrorCorrectionExercise {
   id: string;
   sentence: string;
   errors: Array<{
     position: number;
-    type: string;
+    type: ErrorType;
     correction: string;
   }>;
 }

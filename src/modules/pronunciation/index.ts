@@ -7,7 +7,7 @@
 // Types
 export type { Phoneme, PhonemeCategory, DifficultyLevel, Articulation, PhonemeExample } from './types/phoneme';
 export { type MinimalPairSet } from './data/minimalPairs';
-export type { ExerciseType, PerceptionExerciseType, ListeningExercise, ProductionExercise, ContextMatchingExercise, ErrorCorrectionExercise, RecallExercise, ABXTest, SameDiffTest, OddOneOutTest, PerceptionTest } from './types/exercises';
+export type { ExerciseType, PerceptionExerciseType, ListeningExercise, ProductionExercise, ContextMatchingExercise, ContextOption, ErrorCorrectionExercise, RecallExercise, ABXTest, SameDiffTest, OddOneOutTest, PerceptionTest, ErrorType } from './types/exercises';
 export type { PhonemeProgress, UnitProgress, SpacedRepetitionState, ReviewGrade, MasteryScore, AudioComparisonResult } from './types/progress';
 export type { AudioManifestEntry } from './engine/audioEngine';
 

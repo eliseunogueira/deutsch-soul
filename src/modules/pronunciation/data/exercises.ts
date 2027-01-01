@@ -8,7 +8,8 @@ import type {
   ProductionExercise,
   ContextMatchingExercise,
   ErrorCorrectionExercise,
-  RecallExercise
+  RecallExercise,
+  ContextOption
 } from '../types/exercises';
 
 // ============================================================================
@@ -144,56 +145,56 @@ export const CONTEXT_EXERCISES: ContextMatchingExercise[] = [
     id: 'context-001',
     germanPhrase: 'Ich trinke Wasser.',
     contexts: [
-      'Pedir bebida em um restaurante',
-      'Descrever uma bebida preferida',
-      'Comprar água mineral',
-      'Falar sobre hidratação'
+      { id: 'context-drink-water', text: 'Pedir bebida em um restaurante' },
+      { id: 'context-describe-drink', text: 'Descrever uma bebida preferida' },
+      { id: 'context-buy-water', text: 'Comprar água mineral' },
+      { id: 'context-hydration', text: 'Falar sobre hidratação' }
     ],
-    correctContextId: 'context-drink-water'
+    correctContextIndex: 0
   },
   {
     id: 'context-002',
     germanPhrase: 'Wo ist die Bahnstation?',
     contexts: [
-      'Perguntar sobre horário de trens',
-      'Localizar a estação de trem',
-      'Comprar ingressos de trem',
-      'Descrever a viagem de trem'
+      { id: 'context-train-schedule', text: 'Perguntar sobre horário de trens' },
+      { id: 'context-find-station', text: 'Localizar a estação de trem' },
+      { id: 'context-buy-tickets', text: 'Comprar ingressos de trem' },
+      { id: 'context-describe-travel', text: 'Descrever a viagem de trem' }
     ],
-    correctContextId: 'context-find-station'
+    correctContextIndex: 1
   },
   {
     id: 'context-003',
     germanPhrase: 'Ich habe Hunger.',
     contexts: [
-      'Pedir comida em um restaurante',
-      'Descrever um prato',
-      'Indicar alergias alimentares',
-      'Falar sobre dietas'
+      { id: 'context-order-food', text: 'Pedir comida em um restaurante' },
+      { id: 'context-describe-dish', text: 'Descrever um prato' },
+      { id: 'context-allergies', text: 'Indicar alergias alimentares' },
+      { id: 'context-diets', text: 'Falar sobre dietas' }
     ],
-    correctContextId: 'context-food'
+    correctContextIndex: 0
   },
   {
     id: 'context-004',
     germanPhrase: 'Können Sie das sprechen?',
     contexts: [
-      'Verificar fluência em alemão',
-      'Perguntar sobre profissão',
-      'Solicitar tradução',
-      'Testar conhecimento de língua'
+      { id: 'context-fluency-check', text: 'Verificar fluência em alemão' },
+      { id: 'context-ask-profession', text: 'Perguntar sobre profissão' },
+      { id: 'context-request-translation', text: 'Solicitar tradução' },
+      { id: 'context-language-test', text: 'Testar conhecimento de língua' }
     ],
-    correctContextId: 'language-test'
+    correctContextIndex: 3
   },
   {
     id: 'context-005',
     germanPhrase: 'Der Kaffee ist heiß.',
     contexts: [
-      'Descrever temperatura da bebida',
-      'Pedir mais café',
-      'Indicar que o café está frio',
-      'Falar sobre preferências de café'
+      { id: 'context-temp-description', text: 'Descrever temperatura da bebida' },
+      { id: 'context-order-more-coffee', text: 'Pedir mais café' },
+      { id: 'context-cold-indication', text: 'Indicar que o café está frio' },
+      { id: 'context-coffee-preferences', text: 'Falar sobre preferências de café' }
     ],
-    correctContextId: 'temperature-description'
+    correctContextIndex: 0
   }
 ];
 
@@ -204,34 +205,44 @@ export const CONTEXT_EXERCISES: ContextMatchingExercise[] = [
 export const ERROR_CORRECTION_EXERCISES: ErrorCorrectionExercise[] = [
   {
     id: 'error-001',
-    sentence: 'Ich gehe heute in die Schule.',
+    sentence: 'ich geht heute in die schule.',
     errors: [
       {
-        position: 5,
-        type: 'grammatical',
-        correction: 'Ich gehe HEUTE nicht in die Schule.' // Example correction
+        position: 0, // "ich" should be capitalized "Ich"
+        type: 'grammar',
+        correction: 'Ich'
+      },
+      {
+        position: 4, // "geht" should be "gehe" (proper conjugation for ich)
+        type: 'grammar',
+        correction: 'gehe'
+      },
+      {
+        position: 24, // "schule" should be capitalized "Schule"
+        type: 'grammar',
+        correction: 'Schule'
       }
     ]
   },
   {
     id: 'error-002',
-    sentence: 'Er hat viele Bücher auf dem Tisch.',
+    sentence: 'Er sind nicht müde aber zu müde.',
     errors: [
       {
-        position: 2,
-        type: 'pronunciation',
-        correction: 'Er hat viele BÜCHER auf dem Tisch.'
+        position: 3, // "sind" should be "hat" (wrong conjugation)
+        type: 'grammar',
+        correction: 'hat'
       }
     ]
   },
   {
     id: 'error-003',
-    sentence: 'Wir essen um 12 Uhr zum Mittagessen.',
+    sentence: 'Wir geht gestern nach Berlin.',
     errors: [
       {
-        position: 4,
-        type: 'vocabulary',
-        correction: 'Wir essen UM 12 UHR zum Mittagessen.'
+        position: 4, // "geht" should be "ging" (past tense)
+        type: 'grammar',
+        correction: 'ging'
       }
     ]
   }

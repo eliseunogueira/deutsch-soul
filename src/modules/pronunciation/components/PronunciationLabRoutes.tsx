@@ -174,15 +174,16 @@ function PhonemeDetailView({ phoneme, onBack }: { phoneme: Phoneme; onBack: () =
   const { play, stop, isPlaying } = useAudioPlayback();
 
   const handlePlay = async () => {
-    if (isPlaying) {
-      stop();
-    } else {
-      const audioId = phoneme.examples[0]?.audioId || `phoneme-${phoneme.id}`;
-      try {
-        await play(audioId);
-      } catch (error) {
-        console.error('Audio playback failed:', error);
+    const audioId = phoneme.examples[0]?.audioId || `phoneme-${phoneme.id}`;
+    try {
+      if (isPlaying) {
+        stop();
+        // Wait a moment for speechSynthesis to reset
+        await new Promise(resolve => setTimeout(resolve, 100));
       }
+      await play(audioId);
+    } catch (error) {
+      console.error('Audio playback failed:', error);
     }
   };
 

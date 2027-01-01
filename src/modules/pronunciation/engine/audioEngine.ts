@@ -236,6 +236,9 @@ export class PronunciationAudioEngine implements AudioPlayer {
   speakText(text: string): void {
     if (!('speechSynthesis' in window)) return;
 
+    // Cancel any currently speaking/synthesis to ensure fresh playback
+    window.speechSynthesis.cancel();
+
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'de-DE';
     if (this.selectedVoice) {

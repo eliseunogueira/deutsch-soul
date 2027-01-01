@@ -89,7 +89,7 @@ export function useAudioPlayback(): UseAudioPlaybackReturn {
 
     try {
       await audioEngine.play(audioId);
-      setIsPlaying(true);
+      // Para TTS, isPlaying não é verdadeiro pois não há <audio> real
       setCurrentAudioId(audioId);
 
       // Update duration
@@ -98,11 +98,6 @@ export function useAudioPlayback(): UseAudioPlaybackReturn {
         const loadedDuration = await audioEngine.getDuration(audioId).catch(() => 0);
         setDuration(loadedDuration);
       }
-
-      // Start time tracking
-      timerRef.current = setInterval(() => {
-        setCurrentTime(prev => prev + 0.1);
-      }, 100);
     } catch (error) {
       console.error('Error playing audio:', error);
     }

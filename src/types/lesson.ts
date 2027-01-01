@@ -21,6 +21,8 @@ export interface AudioConfig {
   };
 }
 
+export type GermanGender = 'masculine' | 'feminine' | 'neuter' | 'plural';
+
 export interface LearningItem {
   id: string;
   category: string;
@@ -35,6 +37,7 @@ export interface LearningItem {
   vocabularyNotes?: string;
   grammarNotes?: string;
   usageNotes?: string;
+  genderStyle?: GermanGender; // Optional: der/die/das styling indicator
 }
 
 // Exercícios com schema flexível mas tipado

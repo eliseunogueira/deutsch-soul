@@ -1,5 +1,6 @@
 import type { LearningItem } from '../../types/lesson';
 import { AudioButton } from './AudioButton';
+import { GenderBadge } from './GenderBadge';
 
 export function ItemCard({ item }: { item: LearningItem }) {
   const notes = [
@@ -9,8 +10,20 @@ export function ItemCard({ item }: { item: LearningItem }) {
     ['Uso', item.usageNotes],
   ];
 
+  const hasGender = item.genderStyle !== undefined;
+
   return (
-    <article className='space-y-3 rounded border border-neutral-200/60 bg-white p-5 shadow-sm'>
+    <article className={`space-y-3 rounded border bg-white p-5 shadow-sm ${
+      hasGender ? 'border-transparent' : 'border-neutral-200/60'
+    }`}>
+      {hasGender && (
+        <GenderBadge
+          gender={item.genderStyle}
+          showLabel={true}
+          showTranslation={true}
+          className="mb-2"
+        />
+      )}
       <p lang='de' className='text-2xl font-serif font-bold text-neutral-900' id={`item-${item.id}-german`}>{item.german}</p>
       <p className='text-lg text-neutral-800' id={`item-${item.id}-portuguese`}>{item.portuguese}</p>
       <p className='text-sm text-[var(--color-text-sub)]' id={`item-${item.id}-pronunciation`}>

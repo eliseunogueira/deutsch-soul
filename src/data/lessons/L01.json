@@ -18,7 +18,8 @@
       "context": "Usado ao chegar em lojas, escritórios ou ao conhecer alguém pela primeira vez durante o dia. É educado e neutro.",
       "vocabularyNotes": "'Gut' = bom. 'Tag' = dia.",
       "grammarNotes": "Expressão fixa de saudação. O '-en' em 'Guten' é uma relíquia histórica da declinação do adjetivo. Não tente aplicar essa regra a outros adjetivos neste estágio.",
-      "usageNotes": "Não use 'Guten Tag' à noite. Para a noite, use 'Guten Abend'."
+      "usageNotes": "Não use 'Guten Tag' à noite. Para a noite, use 'Guten Abend'.",
+      "genderStyle": "neuter"
     },
     {
       "id": "L01-02",

@@ -1,0 +1,189 @@
+/**
+ * useAudioPlayback Hook
+ * Manages audio playback state and controls
+ */
+
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { PronunciationAudioEngine, synthesizeSpeech, getAvailableVoices, findGermanVoice } from '../engine/audioEngine';
+import { AUDIO_MANIFEST } from '../data/audioManifest';
+
+interface UseAudioPlaybackReturn {
+  isPlaying: boolean;
+  currentAudioId: string | null;
+  play: (audioId: string) => Promise<void>;
+  stop: () => void;
+  pause: () => void;
+  resume: () => void;
+  setVolume: (volume: number) => void;
+  volume: number;
+  speak: (text: string, lang?: string) => Promise<void>;
+  currentVoice: SpeechSynthesisVoice | null;
+  availableVoices: SpeechSynthesisVoice[];
+  setVoice: (voice: SpeechSynthesisVoice) => void;
+  duration: number;
+  currentTime: number;
+}
+
+const audioEngine = new PronunciationAudioEngine(AUDIO_MANIFEST);
+
+export function useAudioPlayback(): UseAudioPlaybackReturn {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentAudioId, setCurrentAudioId] = useState<string | null>(null);
+  const [volume, setVolumeState] = useState(1);
+  const [currentVoice, setCurrentVoice] = useState<SpeechSynthesisVoice | null>(null);
+  const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [duration, setDuration] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+
+  const playbackRef = useRef<HTMLAudioElement | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    // Initialize voices on mount
+    initVoices();
+
+    return () => {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+      }
+      audioEngine.stop();
+    };
+  }, []);
+
+  const initVoices = async () => {
+    if ('speechSynthesis' in window) {
+      const voices = await getAvailableVoices();
+      setAvailableVoices(voices);
+      const germanVoice = findGermanVoice(voices);
+      if (germanVoice) {
+        setCurrentVoice(germanVoice);
+      }
+    }
+  };
+
+  const play = useCallback(async (audioId: string) => {
+    stop(); // Stop any current playback
+
+    try {
+      await audioEngine.play(audioId);
+      setIsPlaying(true);
+      setCurrentAudioId(audioId);
+
+      // Update duration
+      const audio = playbackRef.current;
+      if (audio) {
+        const loadedDuration = await audioEngine.getDuration(audioId).catch(() => 0);
+        setDuration(loadedDuration);
+      }
+
+      // Start time tracking
+      timerRef.current = setInterval(() => {
+        setCurrentTime(prev => prev + 0.1);
+      }, 100);
+    } catch (error) {
+      console.error('Error playing audio:', error);
+    }
+  }, []);
+
+  const stop = useCallback(() => {
+    audioEngine.stop();
+    setIsPlaying(false);
+    setCurrentAudioId(null);
+    setCurrentTime(0);
+
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
+
+  const pause = useCallback(() => {
+    if (isPlaying && playbackRef.current) {
+      playbackRef.current.pause();
+      setIsPlaying(false);
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+      }
+    }
+  }, [isPlaying]);
+
+  const resume = useCallback(() => {
+    if (currentAudioId && playbackRef.current) {
+      playbackRef.current.play();
+      setIsPlaying(true);
+      timerRef.current = setInterval(() => {
+        setCurrentTime(prev => prev + 0.1);
+      }, 100);
+    }
+  }, [currentAudioId]);
+
+  const setVolume = useCallback((newVolume: number) => {
+    const clamped = Math.max(0, Math.min(1, newVolume));
+    setVolumeState(clamped);
+    audioEngine.setVolume(clamped);
+  }, []);
+
+  const speak = useCallback(async (text: string, lang: string = 'de-DE') => {
+    try {
+      const voice = currentVoice || undefined;
+      await synthesizeSpeech(text, lang, 1.0, 1.0, volume);
+    } catch (error) {
+      console.error('Error speaking:', error);
+    }
+  }, [currentVoice, volume]);
+
+  const setVoice = useCallback((voice: SpeechSynthesisVoice) => {
+    setCurrentVoice(voice);
+  }, []);
+
+  return {
+    isPlaying,
+    currentAudioId,
+    play,
+    stop,
+    pause,
+    resume,
+    setVolume,
+    volume,
+    speak,
+    currentVoice,
+    availableVoices,
+    setVoice,
+    duration,
+    currentTime
+  };
+}
+
+/**
+ * Hook for managing speech synthesis voices
+ */
+export function useSpeechVoices() {
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [selectedVoice, setSelectedVoice] = useState<SpeechSynthesisVoice | null>(null);
+
+  useEffect(() => {
+    if ('speechSynthesis' in window) {
+      const loadVoices = () => {
+        const availableVoices = window.speechSynthesis.getVoices();
+        setVoices(availableVoices);
+
+        // Auto-select German voice if available
+        const germanVoice = availableVoices.find(v =>
+          v.lang.startsWith('de') && v.name.toLowerCase().includes('german')
+        ) || availableVoices.find(v => v.lang === 'de-DE');
+
+        if (germanVoice) {
+          setSelectedVoice(germanVoice);
+        }
+      };
+
+      loadVoices();
+
+      if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+    }
+  }, []);
+
+  return { voices, selectedVoice, setSelectedVoice };
+}

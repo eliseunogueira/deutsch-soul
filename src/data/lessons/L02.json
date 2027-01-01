@@ -147,7 +147,8 @@
       "context": "Anna diz sua profissão. Forma feminina.",
       "vocabularyNotes": "'Studentin' = estudante universitária (feminino).",
       "grammarNotes": "Profissões em alemão vêm SEM artigo: 'Ich bin Studentin', NUNCA 'Ich bin eine Studentin'.",
-      "usageNotes": "A terminação '-in' marca o feminino em profissões. Masculino: 'Student'."
+      "usageNotes": "A terminação '-in' marca o feminino em profissões. Masculino: 'Student'.",
+      "genderStyle": "feminine"
     },
     {
       "id": "L02-08",
@@ -168,7 +169,8 @@
       "context": "Forma masculina da mesma profissão.",
       "vocabularyNotes": "'Student' = estudante universitário (masculino).",
       "grammarNotes": "Mesma regra: sem artigo. 'Ich bin Student', não 'Ich bin ein Student'.",
-      "usageNotes": "Outros exemplos: 'Lehrer' / 'Lehrerin', 'Arzt' / 'Ärztin', 'Ingenieur' / 'Ingenieurin'."
+      "usageNotes": "Outros exemplos: 'Lehrer' / 'Lehrerin', 'Arzt' / 'Ärztin', 'Ingenieur' / 'Ingenieurin'.",
+      "genderStyle": "masculine"
     },
     {
       "id": "L02-09",

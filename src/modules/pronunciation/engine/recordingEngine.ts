@@ -40,6 +40,7 @@ export class PronunciationRecordingEngine {
     error: null,
     mimeType: 'audio/webm'
   };
+  private stopResolve: ((result: RecordingResult) => void) | null = null;
 
   constructor(options: RecordingOptions = {}) {
     this.state.mimeType = options.mimeType ?? this.getDefaultMimeType();
@@ -81,6 +82,16 @@ export class PronunciationRecordingEngine {
 
       this.mediaRecorder.onstop = () => {
         this.processRecording();
+        // Resolve the stop promise if waiting
+        if (this.stopResolve) {
+          this.stopResolve({
+            success: true,
+            blob: this.state.audioBlob ?? undefined,
+            url: this.state.audioURL ?? undefined,
+            duration: this.state.duration
+          });
+          this.stopResolve = null;
+        }
         // Stop all tracks to release microphone
         stream.getTracks().forEach(track => track.stop());
       };
@@ -113,14 +124,10 @@ export class PronunciationRecordingEngine {
       };
     }
 
-    this.mediaRecorder.stop();
-
-    return {
-      success: true,
-      blob: this.state.audioBlob ?? undefined,
-      url: this.state.audioURL ?? undefined,
-      duration: this.state.duration
-    };
+    return new Promise((resolve) => {
+      this.stopResolve = resolve;
+      this.mediaRecorder!.stop();
+    });
   }
 
   cancel(): void {
@@ -136,6 +143,7 @@ export class PronunciationRecordingEngine {
       ...this.state,
       isRecording: false
     };
+    this.stopResolve = null;
   }
 
   getState(): RecordingState {

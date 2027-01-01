@@ -30,7 +30,6 @@ export function RecordingExercise({ phoneme, onComplete, onBack }: RecordingExer
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const { play, stop: stopPlayback, isPlaying } = useAudioPlayback();
-  const progress = usePronunciationProgress();
 
   // Cleanup on unmount
   useEffect(() => {
@@ -103,7 +102,7 @@ export function RecordingExercise({ phoneme, onComplete, onBack }: RecordingExer
     }
   };
 
-  const analyzePronunciation = async (blob: Blob) => {
+  const analyzePronunciation = async (_blob: Blob) => {
     // Simulate pronunciation analysis
     // In a real implementation, this would use speech recognition or audio comparison
     const confidence = Math.random() * 0.4 + 0.6; // 0.6 - 1.0

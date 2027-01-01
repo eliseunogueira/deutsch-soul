@@ -9,6 +9,7 @@ import { PronunciationLabHome } from '../pages/PronunciationLabHome';
 import { PerceptionExercise } from './PerceptionExercise';
 import { RecordingPanel } from './RecordingPanel';
 import { ProgressDashboard } from './ProgressDashboard';
+import { RecordingExercise } from './RecordingExercise';
 import type { Phoneme } from '../types/phoneme';
 import { usePronunciationProgress } from '../hooks/usePronunciationProgress';
 import { useAudioPlayback } from '../hooks/useAudioPlayback';
@@ -112,9 +113,17 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
           <ExercisesGridView onExerciseSelect={setSelectedExercise} />
         ) : null}
 
-        {activeTab === 'record' && (
-          <RecordingPanel />
-        )}
+        {activeTab === 'record' && selectedPhoneme && currentPhoneme ? (
+          <RecordingExercise
+            phoneme={currentPhoneme}
+            onBack={() => setSelectedPhoneme(null)}
+            onComplete={(score) => {
+              console.log('Recording complete, score:', score);
+            }}
+          />
+        ) : activeTab === 'record' ? (
+          <PhonemeGridView onPhonemeSelect={setSelectedPhoneme} />
+        ) : null}
 
         {activeTab === 'progress' && (
           <ProgressDashboard

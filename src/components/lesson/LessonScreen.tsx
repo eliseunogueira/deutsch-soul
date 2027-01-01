@@ -100,7 +100,7 @@ export function LessonScreen({ lesson, onBack }: LessonScreenProps) {
       </p>
       <button
         onClick={() => window.location.reload()}
-        className='inline-flex items-center justify-center rounded border border-[var(--color-error)] bg-[var(--color-error)] px-6 py-2 text-sm font-medium text-white hover:bg-[var(--color-error-dark)]'>
+        className='inline-flex items-center justify-center rounded border border-[var(--color-error)] bg-[var(--color-error)] px-6 py-2 text-sm font-medium text-white hover:bg-[var(--color-error-light)]'>
         Recarregar página
       </button>
     </div>
@@ -116,41 +116,31 @@ export function LessonScreen({ lesson, onBack }: LessonScreenProps) {
 
   return (
     <section className='mx-auto max-w-[600px] space-y-4 p-4'>
-      <header className='space-y-2 border-b border-neutral-200/60 pb-3'>
-        <div className='flex justify-between items-start text-xs uppercase tracking-wider text-[var(--color-text-sub)]'>
-          <div>
-            <span>{lesson.lessonId} · Fase {lesson.phase}</span>
-            {onBack && (
-              <button
-                onClick={onBack}
-                className='text-[var(--color-action)] hover:underline mt-1 inline-block'>
-                ← Voltar
-              </button>
-            )}
-          </div>
-          <span>
-            {stage === 'presentation' &&
-              `Item ${itemIndex + 1} de ${lesson.items.length}`}
-            {stage === 'practice' &&
-              `Prática ${exerciseIndex + 1} de ${lesson.exercises.length}`}
-            {stage === 'recall' &&
-              `Revisão ${reviewIndex + 1} de ${lesson.reviewItems.length}`}
-          </span>
+      {/* Header minimal - apenas título e contagem */}
+      <header className='border-b border-neutral-200/60 pb-3 mb-4'>
+        <div className='text-xs uppercase tracking-wider text-[var(--color-text-sub)] mb-1'>
+          {lesson.lessonId} · Fase {lesson.phase}
         </div>
         <h1 className='text-xl font-serif font-bold text-neutral-900'>{lesson.title}</h1>
+        <div className='text-xs text-neutral-500 dark:text-neutral-400 mt-1'>
+          {stage === 'presentation' && `Item ${itemIndex + 1} de ${lesson.items.length}`}
+          {stage === 'practice' && `Prática ${exerciseIndex + 1} de ${lesson.exercises.length}`}
+          {stage === 'recall' && `Revisão ${reviewIndex + 1} de ${lesson.reviewItems.length}`}
+        </div>
       </header>
 
-      {stage === 'presentation' && currentItem && (
+      {stage === 'presentation' && currentItem ? (
         <ErrorBoundary fallback={errorFallback}>
           <PresentationStage
             lesson={lesson}
             itemIndex={itemIndex}
             onNext={goToNextItem}
+            onBack={onBack}
           />
         </ErrorBoundary>
-      )}
+      ) : null}
 
-      {stage === 'practice' && currentExercise && (
+      {stage === 'practice' && currentExercise ? (
         <ErrorBoundary fallback={errorFallback}>
           <PracticeStage
             lesson={lesson}
@@ -159,9 +149,9 @@ export function LessonScreen({ lesson, onBack }: LessonScreenProps) {
             onAdvance={handleExerciseAdvance}
           />
         </ErrorBoundary>
-      )}
+      ) : null}
 
-      {stage === 'recall' && currentReview && (
+      {stage === 'recall' && currentReview ? (
         <ErrorBoundary fallback={errorFallback}>
           <RecallStage
             lesson={lesson}
@@ -170,7 +160,7 @@ export function LessonScreen({ lesson, onBack }: LessonScreenProps) {
             onAdvance={handleReviewAdvance}
           />
         </ErrorBoundary>
-      )}
+      ) : null}
     </section>
   );
 }

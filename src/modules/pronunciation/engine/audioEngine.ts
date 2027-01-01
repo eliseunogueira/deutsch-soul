@@ -116,6 +116,13 @@ const phonemeExampleWords: Record<string, string> = {
   'phoneme_m': 'Mann',
   'phoneme_r': 'rot',
   'phoneme_ng': 'Angst',
+  // Extra phoneme IDs used in example words (from phonemes.ts examples)
+  'phoneme_schwa': 'bitte',
+  'phoneme_ai': 'mein',
+  'phoneme_au': 'Haus',
+  'phoneme_oy': 'neu',
+  'phoneme_ei': 'nein',
+  'phoneme_vocalic_r': 'Vater',
 };
 
 export class PronunciationAudioEngine implements AudioPlayer {

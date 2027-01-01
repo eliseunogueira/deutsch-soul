@@ -273,6 +273,12 @@ export const AUDIO_MANIFEST: Record<string, AudioManifestEntry> = {
     phonemeId: 'consonant_ng',
     type: 'phoneme'
   },
+  'phoneme_schwa': {
+    id: 'phoneme_schwa',
+    description: 'Schwa /ə/ - as in bitte',
+    phonemeId: 'vowel_schwa',
+    type: 'phoneme'
+  },
 
   // Example words
   'word_mann': {

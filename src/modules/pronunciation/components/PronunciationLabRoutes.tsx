@@ -155,7 +155,7 @@ function PhonemeGridView({ onPhonemeSelect }: { onPhonemeSelect: (id: string) =>
               </span>
             </div>
             <div className="text-center mb-1">
-              <div className="text-1.5xl sm:text-2xl font-mono font-bold text-[var(--color-brand)] dark:text-[var(--color-brand-light)]">
+              <div className="text-xl sm:text-2xl font-mono font-bold text-[var(--color-brand)] dark:text-[var(--color-brand-light)]">
                 {phoneme.ipa.replace(/\//g, '')}
               </div>
             </div>

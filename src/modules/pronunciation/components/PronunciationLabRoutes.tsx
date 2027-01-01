@@ -112,95 +112,78 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
           <PhonemeDetailView phoneme={currentPhoneme} onBack={() => setSelectedPhoneme(null)} />
         )}
 
-        {activeTab === 'exercises' && selectedExerciseType && selectedExercise ? (
-          // Listening Recognition Exercises
-          selectedExerciseType === 'listening' && (
+        {activeTab === 'exercises' && (
+          selectedExerciseType === 'listening' && selectedExercise ? (
             <ListeningRecognitionExercise
               exercise={LISTENING_EXERCISES.find(e => e.id === selectedExercise)!}
               onComplete={(answer, correct) => {
                 console.log('Listening exercise completed:', answer, correct);
               }}
             />
-          )
-        ) : activeTab === 'exercises' && selectedExerciseType && selectedExercise ? (
-          // Translation Production Exercises
-          selectedExerciseType === 'translation' && (
+          ) : selectedExerciseType === 'translation' && selectedExercise ? (
             <TranslationProductionExercise
               exercise={PRODUCTION_EXERCISES.find(e => e.id === selectedExercise)!}
               onComplete={(answer, correct) => {
                 console.log('Translation exercise completed:', answer, correct);
               }}
             />
-          )
-        ) : activeTab === 'exercises' && selectedExerciseType && selectedExercise ? (
-          // Context Matching Exercises
-          selectedExerciseType === 'context' && (
+          ) : selectedExerciseType === 'context' && selectedExercise ? (
             <ContextMatchingExercise
               exercise={CONTEXT_EXERCISES.find(e => e.id === selectedExercise)!}
               onComplete={(selectedIndex, correct) => {
                 console.log('Context exercise completed:', selectedIndex, correct);
               }}
             />
-          )
-        ) : activeTab === 'exercises' && selectedExerciseType && selectedExercise ? (
-          // Error Correction Exercises
-          selectedExerciseType === 'error-correction' && (
+          ) : selectedExerciseType === 'error-correction' && selectedExercise ? (
             <ErrorCorrectionExercise
               exercise={ERROR_CORRECTION_EXERCISES.find(e => e.id === selectedExercise)!}
               onComplete={(selections, correct) => {
                 console.log('Error correction exercise completed:', selections, correct);
               }}
             />
-          )
-        ) : activeTab === 'exercises' && selectedExerciseType && selectedExercise ? (
-          // Recall Exercises
-          selectedExerciseType === 'recall' && (
+          ) : selectedExerciseType === 'recall' && selectedExercise ? (
             <RecallExercise
               exercise={RECALL_EXERCISES.find(e => e.id === selectedExercise)!}
               onComplete={(userInput, correct) => {
                 console.log('Recall exercise completed:', userInput, correct);
               }}
             />
-          )
-        ) : activeTab === 'exercises' && selectedExerciseType && !selectedExercise ? (
-          // Perception Exercises (ABX, Same/Diff, Odd One Out)
-          selectedExerciseType === 'perception' && (
+          ) : selectedExerciseType === 'perception' && selectedExercise ? (
             <PerceptionExercise
               test={generateABXTest(MINIMAL_PAIRS.find(p => p.id === selectedExercise)!)}
               onComplete={(answer, correct) => {
                 console.log('Perception exercise completed:', answer, correct);
               }}
             />
+          ) : (
+            <ExerciseTypeSelector
+              onSelectType={(type) => {
+                setSelectedExerciseType(type);
+                // Select first exercise of that type
+                switch (type) {
+                  case 'listening':
+                    setSelectedExercise(LISTENING_EXERCISES[0]?.id || null);
+                    break;
+                  case 'translation':
+                    setSelectedExercise(PRODUCTION_EXERCISES[0]?.id || null);
+                    break;
+                  case 'context':
+                    setSelectedExercise(CONTEXT_EXERCISES[0]?.id || null);
+                    break;
+                  case 'error-correction':
+                    setSelectedExercise(ERROR_CORRECTION_EXERCISES[0]?.id || null);
+                    break;
+                  case 'recall':
+                    setSelectedExercise(RECALL_EXERCISES[0]?.id || null);
+                    break;
+                  case 'perception':
+                    setSelectedExercise(MINIMAL_PAIRS[0]?.id || null);
+                    break;
+                }
+              }}
+            />
           )
-        ) : activeTab === 'exercises' ? (
-          // Exercise type selector
-          <ExerciseTypeSelector
-            onSelectType={(type) => {
-              setSelectedExerciseType(type);
-              // Select first exercise of that type
-              switch (type) {
-                case 'listening':
-                  setSelectedExercise(LISTENING_EXERCISES[0]?.id || null);
-                  break;
-                case 'translation':
-                  setSelectedExercise(PRODUCTION_EXERCISES[0]?.id || null);
-                  break;
-                case 'context':
-                  setSelectedExercise(CONTEXT_EXERCISES[0]?.id || null);
-                  break;
-                case 'error-correction':
-                  setSelectedExercise(ERROR_CORRECTION_EXERCISES[0]?.id || null);
-                  break;
-                case 'recall':
-                  setSelectedExercise(RECALL_EXERCISES[0]?.id || null);
-                  break;
-                case 'perception':
-                  setSelectedExercise(MINIMAL_PAIRS[0]?.id || null);
-                  break;
-              }
-            }}
-          />
-        ) : null}
+        )}
 
         {activeTab === 'record' && selectedPhoneme && currentPhoneme ? (
           <RecordingExercise

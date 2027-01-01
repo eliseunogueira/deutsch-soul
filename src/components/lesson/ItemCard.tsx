@@ -52,16 +52,11 @@ export function ItemCard({ item }: { item: LearningItem }) {
           </code>
         </div>
 
-        {/* IPA expandido */}
-        <details className="border-t border-neutral-200/60 dark:border-neutral-800 pt-3">
-          <summary className="text-sm font-medium cursor-pointer underline text-[var(--color-brand)] hover:text-[var(--color-brand-dark)] dark:text-[var(--color-brand-light)] dark:hover:text-[var(--color-brand)]">
-            Ver áudio e IPA
-          </summary>
-          <div className="mt-2">
-            <div className="font-mono text-sm text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)] mb-2">{item.ipa}</div>
-            <AudioButton item={item} />
-          </div>
-        </details>
+        {/* IPA com botão de áudio visível */}
+        <div className="border-t border-neutral-200/60 dark:border-neutral-800 pt-3 mb-3">
+          <div className="font-mono text-sm text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)] mb-2">{item.ipa}</div>
+          <AudioButton item={item} />
+        </div>
 
         {/* Notas adicionais */}
         {notes.map(([label, text]) => {

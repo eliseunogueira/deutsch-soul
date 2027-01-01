@@ -1,14 +1,36 @@
 /**
  * TranslationProductionExercise Component
- * User types translation of German text they hear
+ * User hears and produces German pronunciation
  */
 
 import { useState } from 'react';
-import type { ProductionExercise } from '../types/exercises';
-import { useAudioPlayback } from '../hooks/useAudioPlayback';
+
+// Map phoneme IDs to German example words for pronunciation practice
+const phonemeToWord: Record<string, string> = {
+  'phoneme_a_short': 'Mann',
+  'phoneme_a_long': 'Vater',
+  'phoneme_e_short': 'Bett',
+  'phoneme_e_long': 'See',
+  'phoneme_i_short': 'Mitte',
+  'phoneme_i_long': 'wir',
+  'phoneme_o_short': 'Gott',
+  'phoneme_o_long': 'Boot',
+  'phoneme_u_short': 'Mutter',
+  'phoneme_u_long': 'Tuch',
+  'phoneme_oe_short': 'öffnen',
+  'phoneme_oe_long': 'schön',
+  'phoneme_y_short': 'müde',
+  'phoneme_y_long': 'Tür',
+  'phoneme_au': 'Haus',
+};
 
 interface TranslationProductionExerciseProps {
-  exercise: ProductionExercise;
+  exercise: {
+    id: string;
+    prompt: string;
+    expectedPhoneme: string;
+    feedback: string;
+  };
   onComplete: (answer: string, correct: boolean) => void;
   showExplanation?: boolean;
   onNext?: () => void;
@@ -66,15 +88,28 @@ export const TranslationProductionExercise: React.FC<TranslationProductionExerci
   const [userInput, setUserInput] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [showAnswer, setShowAnswer] = useState(false);
-  const { play, stop, isPlaying } = useAudioPlayback();
+  const [speaking, setSpeaking] = useState(false);
 
-  const audioId = 'translationAudio_' + exercise.id;
+  // Get the German word to pronounce for this exercise
+  const germanWord = phonemeToWord[exercise.expectedPhoneme] || exercise.prompt;
 
-  const handlePlay = async () => {
-    if (isPlaying) {
-      stop();
+  const handleSpeak = () => {
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
     }
-    await play(audioId);
+
+    // First speak the prompt/question in Portuguese
+    const utterance = new SpeechSynthesisUtterance(germanWord);
+    utterance.lang = 'de-DE';
+    utterance.rate = 0.9;
+
+    utterance.onstart = () => setSpeaking(true);
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
+
+    window.speechSynthesis.speak(utterance);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -88,7 +123,7 @@ export const TranslationProductionExercise: React.FC<TranslationProductionExerci
       setSubmitted(true);
       setShowAnswer(true);
 
-      const isCorrect = isAnswerCorrect(userInput, exercise.expectedPhoneme);
+      const isCorrect = isAnswerCorrect(userInput, germanWord);
       onComplete(userInput, isCorrect);
     }
   };
@@ -97,10 +132,13 @@ export const TranslationProductionExercise: React.FC<TranslationProductionExerci
     setUserInput('');
     setSubmitted(false);
     setShowAnswer(false);
-    stop();
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+    }
   };
 
-  const correctAnswer = exercise.expectedPhoneme;
+  const correctAnswer = germanWord;
 
   const isCorrect = showAnswer && submitted && isAnswerCorrect(userInput, correctAnswer);
 
@@ -116,32 +154,27 @@ export const TranslationProductionExercise: React.FC<TranslationProductionExerci
         </p>
       </div>
 
-      {/* Audio Player Section */}
+      {/* German Word Display */}
       <div className="text-center mb-6">
-        <button
-          onClick={handlePlay}
-          disabled={isPlaying}
-          className="w-20 h-20 mx-auto mb-2 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center hover:bg-blue-200 dark:hover:bg-blue-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          aria-label={isPlaying ? 'Parar reprodução' : 'Reproduzir áudio'}
-        >
-          <span className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-            {isPlaying ? '❚❚' : '▶'}
-          </span>
-        </button>
-        <div>
-          <p className="text-sm text-gray-600 dark:text-gray-300">Clique para ouvir</p>
-          <p className="text-xs text-gray-500 dark:text-gray-400">Áudio: {exercise.id}</p>
-        </div>
-      </div>
-
-      {/* German Text Display (shown after listening) */}
-      {showAnswer && (
-        <div className="mb-6 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg text-center">
-          <p className="text-lg font-medium text-gray-800 dark:text-gray-100">
-            {exercise.prompt}
+        <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg mb-4">
+          <p className="text-2xl font-medium text-gray-800 dark:text-gray-100 mb-2">
+            {showAnswer ? germanWord : 'Clique para ouvir a palavra'}
           </p>
+          <button
+            onClick={handleSpeak}
+            disabled={speaking}
+            className="w-12 h-12 mx-auto rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center hover:bg-blue-200 dark:hover:bg-blue-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            aria-label={speaking ? 'Parar' : 'Ouvir palavra'}
+          >
+            <span className="text-xl font-bold text-blue-600 dark:text-blue-400">
+              {speaking ? '⏸' : '🔊'}
+            </span>
+          </button>
         </div>
-      )}
+        <p className="text-sm text-gray-600 dark:text-gray-300 text-center">
+          {exercise.prompt}
+        </p>
+      </div>
 
       {/* Text Input */}
       <div className="mb-6">
@@ -153,7 +186,7 @@ export const TranslationProductionExercise: React.FC<TranslationProductionExerci
           id="translation-input"
           value={userInput}
           onChange={handleInputChange}
-          placeholder="Digite a tradução aqui..."
+          placeholder={showAnswer ? correctAnswer : 'Digite a palavra em alemão...'}
           disabled={submitted}
           className={`w-full p-3 rounded-lg border-2 transition-colors ${
             submitted
@@ -202,7 +235,7 @@ export const TranslationProductionExercise: React.FC<TranslationProductionExerci
         <button
           onClick={handleReset}
           className="px-4 py-2 text-sm rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
-          disabled={isPlaying || submitted}
+          disabled={speaking || submitted}
         >
           Reiniciar
         </button>
@@ -217,7 +250,7 @@ export const TranslationProductionExercise: React.FC<TranslationProductionExerci
           ) : (
             <button
               onClick={handleCheck}
-              disabled={isPlaying}
+              disabled={speaking}
               className="px-6 py-2 rounded-full bg-green-500 text-white font-semibold hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               Verificar novamente
@@ -226,7 +259,7 @@ export const TranslationProductionExercise: React.FC<TranslationProductionExerci
         ) : (
           <button
             onClick={handleCheck}
-            disabled={!userInput.trim()}
+            disabled={!userInput.trim() || speaking}
             className="px-6 py-2 rounded-full bg-green-500 text-white font-semibold hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             Verificar

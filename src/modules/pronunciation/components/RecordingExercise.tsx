@@ -197,7 +197,7 @@ export function RecordingExercise({ phoneme, onBack, onComplete }: RecordingExer
       let confidence = 0;
 
       await new Promise<void>((resolve) => {
-        recognition.onresult = (event: SpeechRecognitionEvent) => {
+        recognition.onresult = (event: any) => {
           let bestMatch = '';
           let bestConfidence = 0;
 

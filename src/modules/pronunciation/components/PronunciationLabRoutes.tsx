@@ -16,7 +16,7 @@ import { ContextMatchingExercise } from './ContextMatchingExercise';
 import { ErrorCorrectionExercise } from './ErrorCorrectionExercise';
 import { RecallExercise } from './RecallExercise';
 import type { Phoneme } from '../types/phoneme';
-import type { ListeningExercise, ProductionExercise, ContextMatchingExercise, ErrorCorrectionExercise, RecallExercise } from '../types/exercises';
+import type { ListeningExercise, ProductionExercise } from '../types/exercises';
 import { usePronunciationProgress } from '../hooks/usePronunciationProgress';
 import { useAudioPlayback } from '../hooks/useAudioPlayback';
 import { PHONEMES, MINIMAL_PAIRS, generateABXTest, LISTENING_EXERCISES, PRODUCTION_EXERCISES, CONTEXT_EXERCISES, ERROR_CORRECTION_EXERCISES, RECALL_EXERCISES } from '../index';

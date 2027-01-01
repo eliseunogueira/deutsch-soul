@@ -3,19 +3,6 @@
  * International Phonetic Alphabet (IPA) representation for German phonetics
  */
 
-// Speech Recognition API types (for browsers that support it)
-declare global {
-  interface SpeechRecognitionEvent extends Event {
-    results: SpeechRecognitionResultList;
-    error?: SpeechRecognitionErrorEvent;
-  }
-
-  interface SpeechRecognitionErrorEvent extends Event {
-    error: 'no-speech' | 'aborted' | 'audio-capture' | 'network' | 'not-allowed' | 'language-not-supported' | 'audio-unavailable';
-    message: string;
-  }
-}
-
 export type PhonemeCategory = 'vowel' | 'diphthong' | 'consonant';
 
 export type DifficultyLevel = 'easy' | 'medium' | 'high' | 'critical';

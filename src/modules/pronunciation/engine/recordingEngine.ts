@@ -109,7 +109,7 @@ export class PronunciationRecordingEngine {
               blob: this.state.audioBlob ?? undefined,
               url: this.state.audioURL ?? undefined,
               duration: this.state.duration,
-              error: wasError ? this.state.error : undefined
+              error: wasError ? this.state.error! : undefined
             });
             this.stopResolve = null;
             this.stopReject = null;

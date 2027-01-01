@@ -869,7 +869,7 @@ export const PHONEMES: Phoneme[] = [
     },
     examples: [
       { word: 'Fisch', ipa: '[fɪʃ]', translation: 'peixe', audioId: 'phoneme_f' },
-      { word: 'Vater', ipa: '[ˈfaːtɐ]', translation: 'pai', audioId: 'phoneme_f_initial' },
+      { word: 'Vater', ipa: '[ˈfaːtɐ]', translation: 'pai', audioId: 'phoneme_f' },
       { word: 'Lauf', ipa: '[laʊ̯f]', translation: 'corrida', audioId: 'phoneme_f' }
     ],
     minimalPairSets: ['MP-23'],
@@ -900,7 +900,7 @@ export const PHONEMES: Phoneme[] = [
       ]
     },
     examples: [
-      { word: 'Vater', ipa: '[ˈfaːtɐ]', translation: 'pai', audioId: 'phoneme_f_initial' },
+      { word: 'Vater', ipa: '[ˈfaːtɐ]', translation: 'pai', audioId: 'phoneme_v' },
       { word: 'Wasser', ipa: '[ˈvasɐ]', translation: 'água', audioId: 'phoneme_v' },
       { word: 'Lauf', ipa: '[laʊ̯f]', translation: 'corrida', audioId: 'phoneme_f' }
     ],
@@ -1485,7 +1485,7 @@ export const PHONEMES: Phoneme[] = [
 
   // Vowel allophones for word-final position
   {
-    id: 'vowel_f_initial',
+    id: 'consonant_f_initial',
     ipa: '/[f]/',
     category: 'consonant',
     subcategory: 'fricative',
@@ -1504,7 +1504,7 @@ export const PHONEMES: Phoneme[] = [
       ]
     },
     examples: [
-      { word: 'Vater', ipa: '[ˈfaːtɐ]', translation: 'pai', audioId: 'phoneme_f_initial' },
+      { word: 'Vater', ipa: '[ˈfaːtɐ]', translation: 'pai', audioId: 'phoneme_f' },
       { word: 'Wasser', ipa: '[ˈvasɐ]', translation: 'água', audioId: 'phoneme_v' },
       { word: 'Fisch', ipa: '[fɪʃ]', translation: 'peixe', audioId: 'phoneme_f' }
     ],

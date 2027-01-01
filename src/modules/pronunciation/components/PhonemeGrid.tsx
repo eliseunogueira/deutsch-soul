@@ -54,12 +54,12 @@ export function PhonemeGrid({ onSelectPhoneme, showDetails = false, onSelectVoic
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Back Button */}
       {onBack && (
         <button
           onClick={onBack}
-          className="text-sm text-[var(--color-action)] hover:underline"
+          className="text-sm text-[var(--color-action)] hover:underline inline-flex items-center gap-1"
         >
           ← Voltar
         </button>
@@ -73,7 +73,7 @@ export function PhonemeGrid({ onSelectPhoneme, showDetails = false, onSelectVoic
           </label>
           <select
             onChange={handleVoiceSelect}
-            className="w-full sm:w-48 rounded-xl border-2 border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 py-2 text-sm text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] focus:border-[var(--color-brand)] focus:outline-none"
+            className="w-full sm:w-auto rounded-xl border-2 border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 py-2 text-sm text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] focus:border-[var(--color-brand)] focus:outline-none"
           >
             <option value="">Automática</option>
             {voices.map((voice, i) => (
@@ -89,12 +89,12 @@ export function PhonemeGrid({ onSelectPhoneme, showDetails = false, onSelectVoic
           Fonemas do Alemão ({allPhonemes.length} total)
         </h3>
         <p className="text-sm text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)]">
-          Clique em qualquer fonema para ouvir a pronúncia e ver exemplos
+          Clique em qualquer fonema para ouvir a pronúncia
         </p>
       </div>
 
       {/* Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-3 sm:gap-4">
         {allPhonemes.map((phoneme) => (
           <PhonemeItemCard
             key={phoneme.id}
@@ -118,24 +118,24 @@ function PhonemeItemCard({ phoneme, onClick }: PhonemeItemCardProps) {
   return (
     <button
       onClick={onClick}
-      className={`group relative rounded-xl border-2 p-3 text-left transition-all duration-200 hover:shadow-md ${styleClass}`}
+      className={`group relative rounded-xl border-2 p-2.5 sm:p-3 text-left transition-all duration-200 hover:shadow-md w-full ${styleClass}`}
     >
-      <div className="flex justify-between items-start mb-2">
-        <h4 className="text-sm font-bold text-[var(--color-text-main)] dark:text-[var(--color-text-primary)]">
+      <div className="flex justify-between items-start mb-1.5">
+        <h4 className="text-xs sm:text-sm font-bold text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] leading-tight">
           {phoneme.id.replace('phoneme_', '')}
         </h4>
-        <span className="px-1.5 py-0.5 text-xs font-medium rounded-full">
+        <span className="px-1 py-0.5 text-xs font-medium rounded-full whitespace-nowrap">
           {phoneme.difficulty}
         </span>
       </div>
 
       <div className="text-center mb-1">
-        <div className="text-2xl font-mono font-bold text-[var(--color-brand)] dark:text-[var(--color-brand-light)]">
+        <div className="text-xl sm:text-2xl font-mono font-bold text-[var(--color-brand)] dark:text-[var(--color-brand-light)]">
           {phoneme.ipa.replace(/\//g, '')}
         </div>
       </div>
 
-      <div className="text-xs text-[var(--color-text-disabled)] dark:text-[var(--color-text-disabled)]">
+      <div className="text-xs text-[var(--color-text-disabled)] dark:text-[var(--color-text-disabled)] truncate">
         {phoneme.germanSpelling || phoneme.examples[0]?.word}
       </div>
     </button>

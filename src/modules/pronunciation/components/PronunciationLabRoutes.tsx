@@ -84,7 +84,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
       </div>
 
       {/* Tab Content */}
-      <div className="p-4 sm:p-6 max-h-[600px] overflow-y-auto">
+      <div className="p-4 sm:p-6 lg:p-8 max-w-full overflow-y-auto">
         {activeTab === 'home' && (
           <PronunciationLabHome
             onSelectPhoneme={setSelectedPhoneme}
@@ -130,31 +130,36 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
 // Phoneme GridView with all phonemes
 function PhonemeGridView({ onPhonemeSelect }: { onPhonemeSelect: (id: string) => void }) {
   return (
-    <div className="space-y-3">
-      <h3 className="text-xl font-serif font-bold text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] mb-4">
-        Fonemas do Alemão ({phonemes.length} total)
-      </h3>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+    <div className="space-y-4 sm:space-y-6">
+      <div>
+        <h3 className="text-xl font-serif font-bold text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] mb-2">
+          Fonemas do Alemão ({phonemes.length} total)
+        </h3>
+        <p className="text-sm text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)]">
+          Clique em qualquer fonema para ouvir a pronúncia
+        </p>
+      </div>
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-3 sm:gap-4">
         {phonemes.map((phoneme) => (
           <button
             key={phoneme.id}
             onClick={() => onPhonemeSelect(phoneme.id)}
-            className={`group relative rounded-xl border-2 p-3 text-left transition-all duration-200 hover:shadow-md ${difficultyStyles[phoneme.difficulty]}`}
+            className={`group relative rounded-xl border-2 p-2.5 sm:p-3 text-left transition-all duration-200 hover:shadow-md w-full ${difficultyStyles[phoneme.difficulty]}`}
           >
-            <div className="flex justify-between items-start mb-2">
-              <h4 className="text-sm font-bold text-[var(--color-text-main)] dark:text-[var(--color-text-primary)]">
+            <div className="flex justify-between items-start mb-1.5">
+              <h4 className="text-xs sm:text-sm font-bold text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] leading-tight">
                 {phoneme.id.replace('phoneme_', '')}
               </h4>
-              <span className="px-1.5 py-0.5 text-xs font-medium rounded-full">
+              <span className="px-1 py-0.5 text-xs font-medium rounded-full whitespace-nowrap">
                 {phoneme.difficulty}
               </span>
             </div>
             <div className="text-center mb-1">
-              <div className="text-2xl font-mono font-bold text-[var(--color-brand)] dark:text-[var(--color-brand-light)]">
+              <div className="text-1.5xl sm:text-2xl font-mono font-bold text-[var(--color-brand)] dark:text-[var(--color-brand-light)]">
                 {phoneme.ipa.replace(/\//g, '')}
               </div>
             </div>
-            <div className="text-xs text-[var(--color-text-disabled)] dark:text-[var(--color-text-disabled)]">
+            <div className="text-xs text-[var(--color-text-disabled)] dark:text-[var(--color-text-disabled)] truncate">
               {phoneme.germanSpelling || phoneme.examples[0]?.word}
             </div>
           </button>
@@ -182,25 +187,25 @@ function PhonemeDetailView({ phoneme, onBack }: { phoneme: Phoneme; onBack: () =
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 sm:space-y-6">
       <button
         onClick={onBack}
-        className="text-sm text-[var(--color-action)] hover:underline"
+        className="text-sm text-[var(--color-action)] hover:underline inline-flex items-center gap-1"
       >
         ← Voltar aos fonemas
       </button>
 
-      <div className="bg-white dark:bg-neutral-900 rounded-xl border-2 border-neutral-200 dark:border-neutral-800 p-5">
-        <h3 className="text-xl font-bold text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] mb-3">
+      <div className="bg-white dark:bg-neutral-900 rounded-xl border-2 border-neutral-200 dark:border-neutral-800 p-4 sm:p-6 lg:p-8">
+        <h3 className="text-lg sm:text-xl font-bold text-[var(--color-text-main)] dark:text-[var(--color-text-primary)] mb-3">
           {phoneme.id.replace('phoneme_', '')}
         </h3>
 
         <div className="text-center mb-4">
-          <div className="text-4xl font-mono font-bold text-[var(--color-brand)] dark:text-[var(--color-brand-light)] mb-2">
+          <div className="text-3xl sm:text-4xl md:text-5xl font-mono font-bold text-[var(--color-brand)] dark:text-[var(--color-brand-light)] mb-2">
             {phoneme.ipa.replace(/\//g, '')}
           </div>
           {phoneme.germanSpelling && phoneme.germanSpelling !== phoneme.ipa.replace(/\//g, '') && (
-            <div className="text-lg text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)]">
+            <div className="text-base sm:text-lg text-[var(--color-text-secondary)] dark:text-[var(--color-text-disabled)]">
               &quot;{phoneme.germanSpelling}&quot;
             </div>
           )}
@@ -208,7 +213,7 @@ function PhonemeDetailView({ phoneme, onBack }: { phoneme: Phoneme; onBack: () =
 
         <button
           onClick={handlePlay}
-          className="w-full sm:w-auto flex items-center justify-center rounded-xl border-2 border-[var(--color-brand)] bg-white dark:bg-neutral-900 px-5 py-3 text-sm font-medium text-[var(--color-brand)] hover:bg-[var(--color-brand-light)] dark:hover:bg-[var(--color-brand-light)] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-light)]"
+          className="w-full sm:w-auto flex items-center justify-center rounded-xl border-2 border-[var(--color-brand)] bg-white dark:bg-neutral-900 px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-[var(--color-brand)] hover:bg-[var(--color-brand-light)] dark:hover:bg-[var(--color-brand-light)] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-light)]"
         >
           {isPlaying ? 'Parar' : '▶ Ouvir pronúncia'}
         </button>

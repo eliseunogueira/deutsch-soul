@@ -32,6 +32,7 @@ export class PronunciationRecordingEngine {
   private audioChunks: Blob[] = [];
   private startTime: number = 0;
   private currentDuration: number = 0;
+  private stream: MediaStream | null = null;
   private state: RecordingState = {
     isRecording: false,
     audioBlob: null,
@@ -41,9 +42,19 @@ export class PronunciationRecordingEngine {
     mimeType: 'audio/webm'
   };
   private stopResolve: ((result: RecordingResult) => void) | null = null;
+  private stopReject: ((error: Error) => void) | null = null;
 
   constructor(options: RecordingOptions = {}) {
-    this.state.mimeType = options.mimeType ?? this.getDefaultMimeType();
+    // Validate MIME type if provided
+    if (options.mimeType && MediaRecorder.isTypeSupported(options.mimeType)) {
+      this.state.mimeType = options.mimeType;
+    } else if (options.mimeType) {
+      console.warn(`Unsupported MIME type '${options.mimeType}', falling back to default`);
+      // Use default that was computed by getDefaultMimeType()
+      this.state.mimeType = this.getDefaultMimeType();
+    } else {
+      this.state.mimeType = options.mimeType ?? this.getDefaultMimeType();
+    }
   }
 
   async start(options: RecordingOptions = {}): Promise<void> {
@@ -52,8 +63,11 @@ export class PronunciationRecordingEngine {
         throw new Error('Already recording');
       }
 
-      // Set MIME type
+      // Set and validate MIME type
       if (options.mimeType) {
+        if (!MediaRecorder.isTypeSupported(options.mimeType)) {
+          throw new Error(`MIME type '${options.mimeType}' is not supported`);
+        }
         this.state.mimeType = options.mimeType;
       }
 
@@ -64,6 +78,9 @@ export class PronunciationRecordingEngine {
           noiseSuppression: options.noiseSuppression ?? true
         }
       });
+
+      // Store stream reference for cleanup
+      this.stream = stream;
 
       // Create MediaRecorder
       this.mediaRecorder = new MediaRecorder(stream, {
@@ -81,19 +98,27 @@ export class PronunciationRecordingEngine {
       };
 
       this.mediaRecorder.onstop = () => {
-        this.processRecording();
-        // Resolve the stop promise if waiting
-        if (this.stopResolve) {
-          this.stopResolve({
-            success: true,
-            blob: this.state.audioBlob ?? undefined,
-            url: this.state.audioURL ?? undefined,
-            duration: this.state.duration
-          });
-          this.stopResolve = null;
+        try {
+          this.processRecording();
+        } catch (error) {
+          console.error('Error processing recording:', error);
+        } finally {
+          // Always resolve the stop promise
+          if (this.stopResolve) {
+            this.stopResolve({
+              success: false,
+              error: error instanceof Error ? error.message : 'Failed to process recording'
+            });
+            this.stopResolve = null;
+            this.stopReject = null;
+          }
         }
+
         // Stop all tracks to release microphone
-        stream.getTracks().forEach(track => track.stop());
+        if (stream) {
+          stream.getTracks().forEach(track => track.stop());
+        }
+        this.stream = null;
       };
 
       this.mediaRecorder.start();
@@ -107,6 +132,10 @@ export class PronunciationRecordingEngine {
       this.startDurationTimer();
 
     } catch (error) {
+      // Clean up any partial state on error
+      this.stopResolve = null;
+      this.stopReject = null;
+
       this.state = {
         ...this.state,
         isRecording: false,
@@ -124,9 +153,35 @@ export class PronunciationRecordingEngine {
       };
     }
 
-    return new Promise((resolve) => {
+    // Prevent concurrent stop operations
+    if (this.stopResolve || this.stopReject) {
+      return new Promise((resolve) => {
+        // Give a short wait before resolving with error
+        setTimeout(() => {
+          resolve({ success: false, error: 'Stop operation already in progress' });
+        }, 100);
+      });
+    }
+
+    return new Promise((resolve, reject) => {
       this.stopResolve = resolve;
+      this.stopReject = reject;
+
+      // Set timeout to prevent promise leak
+      const timeout = setTimeout(() => {
+        reject(new Error('Recording stop timeout'));
+        this.stopResolve = null;
+        this.stopReject = null;
+      }, 5000);
+
       this.mediaRecorder!.stop();
+
+      // Clear timeout when promise resolves
+      const originalResolve = resolve;
+      this.stopResolve = (result) => {
+        clearTimeout(timeout);
+        originalResolve(result);
+      };
     });
   }
 
@@ -134,16 +189,28 @@ export class PronunciationRecordingEngine {
     // Clear any pending chunks that haven't been processed yet
     this.audioChunks = [];
 
+    // Clean up previous audio URL if exists
+    if (this.state.audioURL) {
+      URL.revokeObjectURL(this.state.audioURL);
+    }
+
     if (this.mediaRecorder && this.state.isRecording) {
+      // Clear the resolve functions since we're cancelling
+      this.stopResolve = null;
+      this.stopReject = null;
       this.mediaRecorder.stop();
-      // Don't clear audioBlob/audioURL - they're set by processRecording() in onstop
     }
 
     this.state = {
       ...this.state,
-      isRecording: false
+      isRecording: false,
+      audioBlob: null,
+      audioURL: null,
+      duration: 0,
+      error: null
     };
-    this.stopResolve = null;
+    this.stream?.getTracks().forEach(track => track.stop());
+    this.stream = null;
   }
 
   getState(): RecordingState {
@@ -184,23 +251,33 @@ export class PronunciationRecordingEngine {
       return;
     }
 
-    const blob = new Blob(this.audioChunks, { type: this.state.mimeType });
-    const url = URL.createObjectURL(blob);
+    try {
+      const blob = new Blob(this.audioChunks, { type: this.state.mimeType });
+      const url = URL.createObjectURL(blob);
 
-    this.state = {
-      isRecording: false,
-      audioBlob: blob,
-      audioURL: url,
-      duration: this.currentDuration,
-      error: null,
-      mimeType: this.state.mimeType
-    };
+      this.state = {
+        isRecording: false,
+        audioBlob: blob,
+        audioURL: url,
+        duration: this.currentDuration,
+        error: null,
+        mimeType: this.state.mimeType
+      };
+    } catch (error) {
+      this.state = {
+        ...this.state,
+        isRecording: false,
+        error: 'Failed to process audio data'
+      };
+    }
   }
 
   release(): void {
+    // Clean up audio URL
     if (this.state.audioURL) {
       URL.revokeObjectURL(this.state.audioURL);
     }
+
     this.state = {
       isRecording: false,
       audioBlob: null,
@@ -209,6 +286,10 @@ export class PronunciationRecordingEngine {
       error: null,
       mimeType: this.state.mimeType
     };
+
+    // Clean up pending stop resolution
+    this.stopResolve = null;
+    this.stopReject = null;
   }
 
   async transcribe(audioBlob: Blob): Promise<string> {

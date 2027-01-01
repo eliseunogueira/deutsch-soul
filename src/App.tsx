@@ -182,7 +182,11 @@ export default function App() {
         )}
 
         {route.section === 'lessons' && (
-          <LessonScreen key={lesson.lessonId} lesson={lesson} />
+          <LessonScreen
+            key={lesson.lessonId}
+            lesson={lesson}
+            onBack={() => navigateTo({ section: 'home' })}
+          />
         )}
 
         {route.section === 'progress' && (

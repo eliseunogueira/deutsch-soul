@@ -13,9 +13,10 @@ type LessonStage = 'presentation' | 'practice' | 'recall' | 'complete';
 
 interface LessonScreenProps {
   lesson: Lesson;
+  onBack?: () => void;
 }
 
-export function LessonScreen({ lesson }: LessonScreenProps) {
+export function LessonScreen({ lesson, onBack }: LessonScreenProps) {
   const [stage, setStage] = useState<LessonStage>('presentation');
   const [itemIndex, setItemIndex] = useState(0);
   const [exerciseIndex, setExerciseIndex] = useState(0);
@@ -108,7 +109,7 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
   if (stage === 'complete') {
     return (
       <ErrorBoundary fallback={errorFallback}>
-        <CompleteStage lesson={lesson} onRestart={() => window.location.reload()} />
+        <CompleteStage lesson={lesson} onRestart={() => window.location.reload()} onBack={onBack} />
       </ErrorBoundary>
     );
   }
@@ -116,10 +117,17 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
   return (
     <section className='mx-auto max-w-[600px] space-y-4 p-4'>
       <header className='space-y-2 border-b border-neutral-200/60 pb-3'>
-        <div className='flex justify-between text-xs uppercase tracking-wider text-[var(--color-text-sub)]'>
-          <span>
-            {lesson.lessonId} · Fase {lesson.phase}
-          </span>
+        <div className='flex justify-between items-start text-xs uppercase tracking-wider text-[var(--color-text-sub)]'>
+          <div>
+            <span>{lesson.lessonId} · Fase {lesson.phase}</span>
+            {onBack && (
+              <button
+                onClick={onBack}
+                className='text-[var(--color-action)] hover:underline mt-1 inline-block'>
+                ← Voltar
+              </button>
+            )}
+          </div>
           <span>
             {stage === 'presentation' &&
               `Item ${itemIndex + 1} de ${lesson.items.length}`}

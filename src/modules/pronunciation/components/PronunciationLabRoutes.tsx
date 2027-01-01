@@ -134,6 +134,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
         {activeTab === 'exercises' && (
           selectedExerciseType === 'listening' && selectedExercise ? (
             <ListeningRecognitionExercise
+              key={selectedExercise}
               exercise={LISTENING_EXERCISES.find(e => e.id === selectedExercise)!}
               onComplete={(answer, correct) => {
                 console.log('Listening exercise completed:', answer, correct);
@@ -142,6 +143,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
             />
           ) : selectedExerciseType === 'translation' && selectedExercise ? (
             <TranslationProductionExercise
+              key={selectedExercise}
               exercise={PRODUCTION_EXERCISES.find(e => e.id === selectedExercise)!}
               onComplete={(answer, correct) => {
                 console.log('Translation exercise completed:', answer, correct);
@@ -150,6 +152,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
             />
           ) : selectedExerciseType === 'context' && selectedExercise ? (
             <ContextMatchingExercise
+              key={selectedExercise}
               exercise={CONTEXT_EXERCISES.find(e => e.id === selectedExercise)!}
               onComplete={(selectedIndex, correct) => {
                 console.log('Context exercise completed:', selectedIndex, correct);
@@ -158,6 +161,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
             />
           ) : selectedExerciseType === 'error-correction' && selectedExercise ? (
             <ErrorCorrectionExercise
+              key={selectedExercise}
               exercise={ERROR_CORRECTION_EXERCISES.find(e => e.id === selectedExercise)!}
               onComplete={(selections, correct) => {
                 console.log('Error correction exercise completed:', selections, correct);
@@ -166,6 +170,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
             />
           ) : selectedExerciseType === 'recall' && selectedExercise ? (
             <RecallExercise
+              key={selectedExercise}
               exercise={RECALL_EXERCISES.find(e => e.id === selectedExercise)!}
               onComplete={(userInput, correct) => {
                 console.log('Recall exercise completed:', userInput, correct);
@@ -174,6 +179,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
             />
           ) : selectedExerciseType === 'perception' && selectedExercise ? (
             <PerceptionExercise
+              key={selectedExercise}
               test={generateABXTest(MINIMAL_PAIRS.find(p => p.id === selectedExercise)!)}
               onComplete={(answer, correct) => {
                 console.log('Perception exercise completed:', answer, correct);

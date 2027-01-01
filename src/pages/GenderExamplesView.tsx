@@ -5,7 +5,7 @@
 
 import { GenderExamplesPage } from '../components/lesson/GenderExamplesPage';
 import { ItemCard } from '../components/lesson/ItemCard';
-import { LessonScreen } from '../components/lesson/LessonScreen';
+import { PronunciationVoiceSelector } from '../modules/pronunciation/components/VoiceSelector';
 import { lessons } from '../data/lessons';
 
 export default function GenderExamplesView() {
@@ -23,6 +23,11 @@ export default function GenderExamplesView() {
           Guia de Gênero Gramatical
         </p>
       </header>
+
+      {/* Voice Selector */}
+      <div className="mx-auto max-w-[600px] px-4 mb-6">
+        <PronunciationVoiceSelector showLabel={true} />
+      </div>
 
       {/* Main content */}
       <div className="mx-auto max-w-[600px] px-4">

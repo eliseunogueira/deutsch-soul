@@ -22,6 +22,8 @@ interface UseAudioPlaybackReturn {
   setVoice: (voice: SpeechSynthesisVoice) => void;
   duration: number;
   currentTime: number;
+  voiceName: string | undefined;
+  setVoiceName: (name: string | undefined) => void;
 }
 
 const audioEngine = new PronunciationAudioEngine(AUDIO_MANIFEST);
@@ -32,6 +34,7 @@ export function useAudioPlayback(): UseAudioPlaybackReturn {
   const [volume, setVolumeState] = useState(1);
   const [currentVoice, setCurrentVoice] = useState<SpeechSynthesisVoice | null>(null);
   const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [voiceName, setVoiceName] = useState<string | undefined>(undefined);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
 
@@ -134,6 +137,7 @@ export function useAudioPlayback(): UseAudioPlaybackReturn {
 
   const setVoice = useCallback((voice: SpeechSynthesisVoice) => {
     setCurrentVoice(voice);
+    setVoiceName(voice.name);
   }, []);
 
   return {
@@ -150,7 +154,9 @@ export function useAudioPlayback(): UseAudioPlaybackReturn {
     availableVoices,
     setVoice,
     duration,
-    currentTime
+    currentTime,
+    voiceName,
+    setVoiceName
   };
 }
 

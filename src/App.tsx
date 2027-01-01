@@ -5,16 +5,17 @@ import { ProgressDashboard } from './components/progress/ProgressDashboard';
 import { PronunciationLabRoutes } from './modules/pronunciation/components/PronunciationLabRoutes';
 import { lessons } from './data/lessons';
 import { audioPlayer } from './utils/audioPlayer';
+import { Home } from './pages/Home';
 
 // Hash-based routing for GitHub Pages
 type Route = {
-  section: 'lessons' | 'progress' | 'pronunciation';
+  section: 'home' | 'lessons' | 'progress' | 'pronunciation';
   subsection?: 'home' | 'phonemes' | 'exercises' | 'record' | 'progress' | 'units' | 'lessons' | 'phoneme' | 'lesson' | 'review';
   id?: string;
 };
 
 export default function App() {
-  const [route, setRoute] = useState<Route>({ section: 'lessons' });
+  const [route, setRoute] = useState<Route>({ section: 'home' });
   const [lessonId, setLessonId] = useState(lessons[0].lessonId);
   const lesson = lessons.find((l) => l.lessonId === lessonId) ?? lessons[0];
 
@@ -22,6 +23,12 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.slice(1); // Remove #
+
+      if (hash === '' || hash === '/') {
+        setRoute({ section: 'home' });
+        return;
+      }
+
       if (hash.startsWith('/')) {
         const path = hash.slice(1); // Remove leading /
         const segments = path.split('/').filter(Boolean);
@@ -44,14 +51,35 @@ export default function App() {
   }, []);
 
   const navigateTo = (newRoute: Route) => {
-    const path = newRoute.section === 'lessons'
-      ? '/#/lessons'
-      : newRoute.section === 'progress'
-      ? '/#/progress'
-      : `/#/pronunciation/${newRoute.subsection || 'home'}`;
+    let path = '';
+
+    switch (newRoute.section) {
+      case 'home':
+        path = '/#/';
+        break;
+      case 'lessons':
+        path = '/#/lessons';
+        break;
+      case 'progress':
+        path = '/#/progress';
+        break;
+      case 'pronunciation':
+        path = `/#/pronunciation/${newRoute.subsection || 'home'}`;
+        break;
+      default:
+        path = '/#/';
+    }
 
     window.location.hash = path;
     setRoute(newRoute);
+  };
+
+  // Handler for selecting a lesson
+  const handleLessonSelect = (id?: string) => {
+    if (id) {
+      setLessonId(id);
+    }
+    navigateTo({ section: 'lessons' });
   };
 
   return (
@@ -65,55 +93,58 @@ export default function App() {
         </p>
       </header>
       <div className='mx-auto max-w-[600px] space-y-4 px-4'>
-        <nav className='flex items-center justify-between gap-3 pb-3 border-b border-neutral-200/60'>
-          {route.section === 'lessons' && (
-            <>
-              <select
-                aria-label='Lição'
-                value={lesson.lessonId}
-                onChange={(e) => {
-                  audioPlayer.stop();
-                  setLessonId(e.target.value);
-                }}
-                className='min-w-0 rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm text-neutral-800 shadow-sm focus:border-emerald-700 focus:outline-none'>
-                {lessons.map((l) => (
-                  <option key={l.lessonId} value={l.lessonId}>
-                    {l.lessonId} · {l.title}
-                  </option>
-                ))}
-              </select>
-              <button
-                onClick={() => navigateTo({ section: 'progress' })}
-                className='shrink-0 text-sm font-medium text-[var(--color-action)] hover:underline'>
-                Ver progresso
-              </button>
-            </>
-          )}
+        {/* Navigation - only show when not on home */}
+        {route.section !== 'home' && (
+          <nav className='flex items-center justify-between gap-3 pb-3 border-b border-neutral-200/60'>
+            {route.section === 'lessons' && (
+              <>
+                <select
+                  aria-label='Lição'
+                  value={lesson.lessonId}
+                  onChange={(e) => {
+                    audioPlayer.stop();
+                    setLessonId(e.target.value);
+                  }}
+                  className='min-w-0 rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm text-neutral-800 shadow-sm focus:border-emerald-700 focus:outline-none'>
+                  {lessons.map((l) => (
+                    <option key={l.lessonId} value={l.lessonId}>
+                      {l.lessonId} · {l.title}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  onClick={() => navigateTo({ section: 'progress' })}
+                  className='shrink-0 text-sm font-medium text-[var(--color-action)] hover:underline'>
+                  Ver progresso
+                </button>
+              </>
+            )}
 
-          {route.section === 'progress' && (
-            <>
-              <span className='text-sm text-neutral-600 dark:text-neutral-300'>Progresso</span>
-              <button
-                onClick={() => navigateTo({ section: 'lessons' })}
-                className='shrink-0 text-sm font-medium text-[var(--color-action)] hover:underline'>
-                ← Voltar à lição
-              </button>
-            </>
-          )}
+            {route.section === 'progress' && (
+              <>
+                <span className='text-sm text-neutral-600 dark:text-neutral-300'>Progresso</span>
+                <button
+                  onClick={() => navigateTo({ section: 'home' })}
+                  className='shrink-0 text-sm font-medium text-[var(--color-action)] hover:underline'>
+                  ← Início
+                </button>
+              </>
+            )}
 
-          {route.section === 'pronunciation' && (
-            <>
-              <span className='text-sm text-neutral-600 dark:text-neutral-300'>
-                Laboratório de Pronúncia
-              </span>
-              <button
-                onClick={() => navigateTo({ section: 'lessons' })}
-                className='shrink-0 text-sm font-medium text-[var(--color-action)] hover:underline'>
-                ← Voltar
-              </button>
-            </>
-          )}
-        </nav>
+            {route.section === 'pronunciation' && (
+              <>
+                <span className='text-sm text-neutral-600 dark:text-neutral-300'>
+                  Laboratório de Pronúncia
+                </span>
+                <button
+                  onClick={() => navigateTo({ section: 'home' })}
+                  className='shrink-0 text-sm font-medium text-[var(--color-action)] hover:underline'>
+                  ← Início
+                </button>
+              </>
+            )}
+          </nav>
+        )}
 
         {/* Pronunciation Navigation */}
         {route.section === 'pronunciation' && (
@@ -132,8 +163,7 @@ export default function App() {
                   route.subsection === item.id
                     ? 'bg-blue-500 text-white border-blue-500'
                     : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-900'
-                }`}
-              >
+                }`}>
                 {item.label}
               </button>
             ))}
@@ -142,6 +172,15 @@ export default function App() {
       </div>
 
       <div className='mx-auto max-w-[600px] px-4'>
+        {/* Show Home page when on home route */}
+        {route.section === 'home' && (
+          <Home
+            onSelectLesson={handleLessonSelect}
+            onShowProgress={() => navigateTo({ section: 'progress' })}
+            onShowPronunciationLab={() => navigateTo({ section: 'pronunciation', subsection: 'home' })}
+          />
+        )}
+
         {route.section === 'lessons' && (
           <LessonScreen key={lesson.lessonId} lesson={lesson} />
         )}

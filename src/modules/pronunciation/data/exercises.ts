@@ -108,7 +108,7 @@ export const PRODUCTION_EXERCISES: ProductionExercise[] = [
     id: 'produce-001',
     prompt: 'Como se pronuncia "homem" em alemão?',
     expectedPhoneme: 'phoneme_a_short',
-    feedback: 'Excelente! O "a" curto é [an].'
+    feedback: 'Excelente! O "a" curto em "Mann" é [man].'
   },
   {
     id: 'produce-002',
@@ -176,14 +176,14 @@ export const CONTEXT_EXERCISES: ContextMatchingExercise[] = [
   },
   {
     id: 'context-004',
-    germanPhrase: 'Können Sie das sprechen?',
+    germanPhrase: 'Sprechen Sie Deutsch?',
     contexts: [
-      { id: 'context-fluency-check', text: 'Verificar fluência em alemão' },
+      { id: 'context-ask-name', text: 'Perguntar o nome de alguém' },
       { id: 'context-ask-profession', text: 'Perguntar sobre profissão' },
-      { id: 'context-request-translation', text: 'Solicitar tradução' },
-      { id: 'context-language-test', text: 'Testar conhecimento de língua' }
+      { id: 'context-language-check', text: 'Verificar se alguém fala alemão' },
+      { id: 'context-location', text: 'Perguntar a localização' }
     ],
-    correctContextIndex: 3
+    correctContextIndex: 2
   },
   {
     id: 'context-005',
@@ -226,25 +226,13 @@ export const ERROR_CORRECTION_EXERCISES: ErrorCorrectionExercise[] = [
   },
   {
     id: 'error-002',
-    sentence: 'Er sind nicht müde aber zu müde.',
-    errors: [
-      {
-        position: 3, // "sind" should be "hat" (wrong conjugation)
-        type: 'grammar',
-        correction: 'hat'
-      }
-    ]
+    sentence: 'Er ist sehr müde.',
+    errors: []
   },
   {
     id: 'error-003',
-    sentence: 'Wir geht gestern nach Berlin.',
-    errors: [
-      {
-        position: 4, // "geht" should be "ging" (past tense)
-        type: 'grammar',
-        correction: 'ging'
-      }
-    ]
+    sentence: 'Wir gingen gestern nach Berlin.',
+    errors: []
   }
 ];
 

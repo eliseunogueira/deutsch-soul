@@ -1,11 +1,11 @@
 /**
- * TranslationProductionExercise Component
- * User hears and produces German pronunciation
+ * WrittenProductionExercise Component
+ * User hears or reads a prompt and writes/produces the correct German spelling/translation
  */
 
 import { useState } from 'react';
 
-// Map phoneme IDs to German example words for pronunciation practice
+// Map phoneme IDs to German example words for practice
 const phonemeToWord: Record<string, string> = {
   'phoneme_a_short': 'Mann',
   'phoneme_a_long': 'Vater',
@@ -16,7 +16,7 @@ const phonemeToWord: Record<string, string> = {
   'phoneme_o_short': 'Gott',
   'phoneme_o_long': 'Boot',
   'phoneme_u_short': 'Mutter',
-  'phoneme_u_long': 'Tuch',
+  'phoneme_u_long': 'Kuh',
   'phoneme_oe_short': 'öffnen',
   'phoneme_oe_long': 'schön',
   'phoneme_y_short': 'müde',
@@ -24,7 +24,7 @@ const phonemeToWord: Record<string, string> = {
   'phoneme_au': 'Haus',
 };
 
-interface TranslationProductionExerciseProps {
+interface WrittenProductionExerciseProps {
   exercise: {
     id: string;
     prompt: string;
@@ -47,39 +47,24 @@ function normalizeText(text: string): string {
 }
 
 /**
- * Verifica se a resposta do usuário está correta com tolerância para:
- * - Diferenças de maiúsculas/minúsculas
- * - Acentos e diacríticos
- * - Pequenas variações de espaçamento
+ * Verifica se a resposta do usuário está correta
  */
 function isAnswerCorrect(userInput: string, expectedAnswer: string): boolean {
   const normalizedUser = normalizeText(userInput.trim());
   const normalizedExpected = normalizeText(expectedAnswer.trim());
 
-  // Match exato após normalização
   if (normalizedUser === normalizedExpected) {
     return true;
   }
 
-  // Permitir variações de espaçamento múltiplo
   if (normalizedUser.replace(/\s+/g, ' ') === normalizedExpected.replace(/\s+/g, ' ')) {
-    return true;
-  }
-
-  // Permitir trocas de acentos
-  const userWithoutAccents = normalizedUser.replace(/[ãõáéíóúàèìòù]/g, match => ({
-    'ã': 'a', 'õ': 'o', 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u',
-    'à': 'a', 'è': 'e', 'ì': 'i', 'ò': 'o', 'ù': 'u'
-  }[match] || match));
-
-  if (userWithoutAccents === normalizedExpected) {
     return true;
   }
 
   return false;
 }
 
-export const TranslationProductionExercise: React.FC<TranslationProductionExerciseProps> = ({
+export const WrittenProductionExercise: React.FC<WrittenProductionExerciseProps> = ({
   exercise,
   onComplete,
   showExplanation = true,
@@ -90,7 +75,6 @@ export const TranslationProductionExercise: React.FC<TranslationProductionExerci
   const [showAnswer, setShowAnswer] = useState(false);
   const [speaking, setSpeaking] = useState(false);
 
-  // Get the German word to pronounce for this exercise
   const germanWord = phonemeToWord[exercise.expectedPhoneme] || exercise.prompt;
 
   const handleSpeak = () => {
@@ -100,7 +84,6 @@ export const TranslationProductionExercise: React.FC<TranslationProductionExerci
       return;
     }
 
-    // First speak the prompt/question in Portuguese
     const utterance = new SpeechSynthesisUtterance(germanWord);
     utterance.lang = 'de-DE';
     utterance.rate = 0.9;
@@ -139,7 +122,6 @@ export const TranslationProductionExercise: React.FC<TranslationProductionExerci
   };
 
   const correctAnswer = germanWord;
-
   const isCorrect = showAnswer && submitted && isAnswerCorrect(userInput, correctAnswer);
 
   return (
@@ -147,10 +129,10 @@ export const TranslationProductionExercise: React.FC<TranslationProductionExerci
       {/* Header */}
       <div className="text-center mb-6">
         <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">
-          Produza a tradução
+          Produção Escrita (Ortografia)
         </h3>
         <p className="text-gray-600 dark:text-gray-300">
-          Ouça e escreva a tradução correta para o alemão
+          Ouça o som e digite a palavra alemã correspondente corretamente
         </p>
       </div>
 

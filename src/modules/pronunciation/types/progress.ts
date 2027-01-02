@@ -28,8 +28,11 @@ export interface UnitProgress extends LessonReview {
   lessonCount: number;
   completedLessons: number;
   averageMastery: number;
-  phonemesMastered: number[];
+  phonemesMastered: string[];
   unitsUnlocked: string[];
+  dueItems?: string[];
+  mastered?: boolean;
+  completion?: number;
 }
 
 export interface MasteryScore {

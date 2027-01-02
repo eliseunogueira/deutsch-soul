@@ -49,6 +49,7 @@ export function useAudioPlayback(): UseAudioPlaybackReturn {
 
   const playbackRef = useRef<HTMLAudioElement | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const isSpeakingRef = useRef(false);
 
   // Persist voiceName to localStorage
   useEffect(() => {
@@ -60,14 +61,7 @@ export function useAudioPlayback(): UseAudioPlaybackReturn {
   useEffect(() => {
     // Initialize voices on mount
     initVoices();
-
-    return () => {
-      if (timerRef.current) {
-        clearInterval(timerRef.current);
-      }
-      audioEngine.stop();
-    };
-  }, []);
+  }, []); // Simplified - speechSynthesis events are handled in audioEngine
 
   const initVoices = async () => {
     if ('speechSynthesis' in window) {
@@ -85,19 +79,26 @@ export function useAudioPlayback(): UseAudioPlaybackReturn {
   };
 
   const play = useCallback(async (audioId: string) => {
-    stop(); // Stop any current playback
+    // Stop any current playback and cancel speech
+    audioEngine.stop();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
 
     try {
       await audioEngine.play(audioId);
-      // Para TTS, isPlaying não é verdadeiro pois não há <audio> real
       setCurrentAudioId(audioId);
 
+      // For TTS, isPlaying will be updated by speechSynthesis events
+      // Start a timer to check if still playing
+      const checkInterval = setInterval(() => {
+        setIsPlaying(window.speechSynthesis.speaking);
+      }, 100);
+      timerRef.current = checkInterval;
+
       // Update duration
-      const audio = playbackRef.current;
-      if (audio) {
-        const loadedDuration = await audioEngine.getDuration(audioId).catch(() => 0);
-        setDuration(loadedDuration);
-      }
+      const loadedDuration = await audioEngine.getDuration(audioId).catch(() => 0);
+      setDuration(loadedDuration);
     } catch (error) {
       console.error('Error playing audio:', error);
     }
@@ -105,6 +106,9 @@ export function useAudioPlayback(): UseAudioPlaybackReturn {
 
   const stop = useCallback(() => {
     audioEngine.stop();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
     setIsPlaying(false);
     setCurrentAudioId(null);
     setCurrentTime(0);

@@ -151,17 +151,38 @@ export class PronunciationAudioEngine implements AudioPlayer {
 
   async play(audioId: string): Promise<void> {
     try {
-      const audio = await this.getOrCreateAudio(audioId);
+      const manifestEntry = this.audioManifest[audioId];
 
-      // Stop any currently playing audio
-      if (this.currentAudio && this.currentAudio !== audio) {
-        this.currentAudio.pause();
-        this.currentAudio.currentTime = 0;
+      // Check if ID exists in manifest at all
+      if (!manifestEntry) {
+        throw new Error(`Audio ID not found in manifest: ${audioId}`);
       }
 
-      this.currentAudio = audio;
-      audio.volume = this.volume;
-      await audio.play();
+      // Check if we have a URL for audio playback
+      if (manifestEntry.url) {
+        // Use cached audio if available, otherwise create new
+        let audio = this.audioCache.get(audioId);
+        if (!audio) {
+          audio = new Audio();
+          audio.src = manifestEntry.url;
+          audio.preload = 'auto';
+          this.audioCache.set(audioId, audio);
+        }
+
+        // Stop any currently playing audio
+        if (this.currentAudio && this.currentAudio !== audio) {
+          this.currentAudio.pause();
+          this.currentAudio.currentTime = 0;
+        }
+
+        this.currentAudio = audio;
+        audio.volume = this.volume;
+        await audio.play();
+      } else {
+        // Use Web Speech API for TTS (no URL available)
+        const phonemeText = phonemeExampleWords[audioId] || audioId.replace('phoneme_', '');
+        this.speakText(phonemeText);
+      }
     } catch (error) {
       console.error(`Error playing audio ${audioId}:`, error);
       throw new Error(`Unable to play audio: ${audioId}`);
@@ -181,7 +202,11 @@ export class PronunciationAudioEngine implements AudioPlayer {
   }
 
   isPlaying(): boolean {
-    return this.currentAudio !== null && !this.currentAudio.paused;
+    // For TTS, check if speechSynthesis is speaking
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      return window.speechSynthesis.speaking;
+    }
+    return false;
   }
 
   setVolume(volume: number): void {
@@ -210,24 +235,17 @@ export class PronunciationAudioEngine implements AudioPlayer {
 
     // Get URL from manifest
     const manifestEntry = this.audioManifest[audioId];
-    if (!manifestEntry) {
-      throw new Error(`Audio ID not found in manifest: ${audioId}`);
+    if (!manifestEntry || !manifestEntry.url) {
+      // For TTS, return a silent audio placeholder (won't actually play)
+      const silentAudio = new Audio();
+      silentAudio.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAA=';
+      this.audioCache.set(audioId, silentAudio);
+      return silentAudio;
     }
 
     const audio = new Audio();
-
-    // Use URL if available
-    if (manifestEntry.url) {
-      audio.src = manifestEntry.url;
-      audio.preload = 'auto';
-    } else {
-      // No URL available - speak via Web Speech API and use silent audio
-      const phonemeText = phonemeExampleWords[audioId] || audioId.replace('phoneme_', '');
-      this.speakText(phonemeText);
-      // Silent audio placeholder
-      audio.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAA=';
-    }
-
+    audio.src = manifestEntry.url;
+    audio.preload = 'auto';
     this.audioCache.set(audioId, audio);
     return audio;
   }
@@ -245,6 +263,7 @@ export class PronunciationAudioEngine implements AudioPlayer {
       utterance.voice = this.selectedVoice;
     }
     window.speechSynthesis.speak(utterance);
+    this.currentUtterance = utterance;
   }
 }
 

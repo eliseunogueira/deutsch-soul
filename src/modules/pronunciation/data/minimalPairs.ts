@@ -63,10 +63,10 @@ export const MINIMAL_PAIRS: MinimalPairSet[] = [
   },
   {
     id: 'MP-05',
-    title: 'Vogelpaar: Umlatch',
+    title: 'Vogelpaar: Kurz vs Lang (U)',
     contrast: '/ʊ/ vs /uː/',
     wordA: { word: 'Mutter', ipa: '[ˈmʊtɐ]', translation: 'mãe', audioId: 'phoneme_u_short' },
-    wordB: { word: 'Tür', ipa: '[tyːɐ̯]', translation: 'porta', audioId: 'phoneme_y_long' },
+    wordB: { word: 'Tuch', ipa: '[tuːχ]', translation: 'tecido', audioId: 'phoneme_u_long' },
     difficulty: 'medium',
     exerciseTypes: ['abx', 'same_diff']
   },
@@ -165,7 +165,7 @@ export const MINIMAL_PAIRS: MinimalPairSet[] = [
     title: 'Diphthong /au/ vs /ɔʏ̯/',
     contrast: '/aʊ̯/ vs /ɔʏ̯/',
     wordA: { word: 'Haus', ipa: '[haʊ̯s]', translation: 'casa', audioId: 'phoneme_au' },
-    wordB: { word: 'Häuser', ipa: '[ˈhɔʏ̯zɐ]', translation: 'casas', audioId: 'phoneme_oy' },
+    wordB: { word: 'neu', ipa: '[nɔʏ̯]', translation: 'novo', audioId: 'phoneme_oy' },
     difficulty: 'critical',
     exerciseTypes: ['abx', 'same_diff', 'odd_one_out']
   },

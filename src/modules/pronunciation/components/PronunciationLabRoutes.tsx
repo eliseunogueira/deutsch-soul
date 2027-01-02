@@ -7,21 +7,22 @@
 import { useState } from 'react';
 import { PronunciationLabHome } from '../pages/PronunciationLabHome';
 import { PerceptionExercise } from './PerceptionExercise';
-import { RecordingPanel } from './RecordingPanel';
 import { ProgressDashboard } from './ProgressDashboard';
 import { RecordingExercise } from './RecordingExercise';
 import { ListeningRecognitionExercise } from './ListeningRecognitionExercise';
-import { TranslationProductionExercise } from './TranslationProductionExercise';
+import { WrittenProductionExercise } from './WrittenProductionExercise';
 import { ContextMatchingExercise } from './ContextMatchingExercise';
 import { ErrorCorrectionExercise } from './ErrorCorrectionExercise';
 import { RecallExercise } from './RecallExercise';
+import { UnitsDashboard } from './UnitsDashboard';
 import type { Phoneme } from '../types/phoneme';
-import type { ListeningExercise, ProductionExercise } from '../types/exercises';
+import type { ProductionExercise } from '../types/exercises';
 import { usePronunciationProgress } from '../hooks/usePronunciationProgress';
 import { useAudioPlayback } from '../hooks/useAudioPlayback';
-import { PHONEMES, MINIMAL_PAIRS, generateABXTest, LISTENING_EXERCISES, PRODUCTION_EXERCISES, CONTEXT_EXERCISES, ERROR_CORRECTION_EXERCISES, RECALL_EXERCISES } from '../index';
+import { PHONEMES, MINIMAL_PAIRS, generateABXTest, LISTENING_EXERCISES, PRODUCTION_EXERCISES, CONTEXT_EXERCISES, ERROR_CORRECTION_EXERCISES, RECALL_EXERCISES, UNITS } from '../index';
+import { getUnitUnlockStatus } from '../data/units';
 
-type PronunciationTab = 'home' | 'phonemes' | 'exercises' | 'record' | 'progress';
+type PronunciationTab = 'home' | 'units' | 'phonemes' | 'exercises' | 'record' | 'progress';
 
 type ExerciseSubType = 'listening' | 'translation' | 'context' | 'error-correction' | 'recall' | 'perception';
 
@@ -91,6 +92,7 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
       <div className="flex border-b border-neutral-200 dark:border-neutral-800">
         {[
           { id: 'home', label: 'Início' },
+          { id: 'units', label: 'Unidades' },
           { id: 'phonemes', label: 'Fonemas' },
           { id: 'exercises', label: 'Exercícios' },
           { id: 'record', label: 'Gravar' },
@@ -123,6 +125,19 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
           />
         )}
 
+        {activeTab === 'units' && (
+          <UnitsDashboard
+            onUnitSelect={(unitId) => {
+              // Navigate to phonemes filtered by unit
+              const unit = UNITS.find(u => u.id === unitId);
+              if (unit && unit.phonemesFocus.length > 0 && onTabChange) {
+                setSelectedPhoneme(unit.phonemesFocus[0]);
+                onTabChange({ section: 'pronunciation', subsection: 'phonemes' });
+              }
+            }}
+          />
+        )}
+
         {activeTab === 'phonemes' && !selectedPhoneme && (
           <PhonemeGridView onPhonemeSelect={setSelectedPhoneme} />
         )}
@@ -142,9 +157,9 @@ export const PronunciationLabRoutes: React.FC<PronunciationLabRoutesProps> = ({
               onNext={() => setSelectedExercise(getNextExercise('listening', selectedExercise))}
             />
           ) : selectedExerciseType === 'translation' && selectedExercise ? (
-            <TranslationProductionExercise
+            <WrittenProductionExercise
               key={selectedExercise}
-              exercise={PRODUCTION_EXERCISES.find(e => e.id === selectedExercise)!}
+              exercise={PRODUCTION_EXERCISES.find(e => e.id === selectedExercise)! as ProductionExercise}
               onComplete={(answer, correct) => {
                 console.log('Translation exercise completed:', answer, correct);
               }}

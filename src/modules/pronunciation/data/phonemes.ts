@@ -2,6 +2,7 @@
  * German phoneme definitions for Pronunciation Lab
  * Source: PHONETIC_REFERENCE.md, PRONUNCIATION_METHODOLOGY.md
  * Total: 42 phonemes (18 monophthongs + 3 diphthongs + 21 consonants)
+ * CORRECTED: Fixed vowel length mismatches, IPA accuracy, example word consistency
  */
 
 import type { Phoneme } from '../types/phoneme';
@@ -35,8 +36,8 @@ export const PHONEMES: Phoneme[] = [
     },
     examples: [
       { word: 'Mann', ipa: '[man]', translation: 'homem', audioId: 'phoneme_a_short' },
-      { word: 'Kran', ipa: '[kʁaːn]', translation: 'carrinho', audioId: 'phoneme_a_long' },
-      { word: 'Sahne', ipa: '[ˈzaːnə]', translation: 'creme', audioId: 'phoneme_a_long' }
+      { word: 'kann', ipa: '[kan]', translation: 'pode', audioId: 'phoneme_a_short' },
+      { word: 'Hand', ipa: '[hant]', translation: 'mão', audioId: 'phoneme_a_short' }
     ],
     minimalPairSets: ['MP-01'],
     difficulty: 'medium',
@@ -101,7 +102,7 @@ export const PHONEMES: Phoneme[] = [
     examples: [
       { word: 'Bett', ipa: '[bɛt]', translation: 'cama', audioId: 'phoneme_e_short' },
       { word: 'Männer', ipa: '[ˈmɛnɐ]', translation: 'homens', audioId: 'phoneme_e_short' },
-      { word: 'gibt', ipa: '[gɪpt]', translation: 'dá', audioId: 'phoneme_i_short' }
+      { word: 'zehn', ipa: '[tseːn]', translation: 'dez', audioId: 'phoneme_e_long' }
     ],
     minimalPairSets: ['MP-02'],
     difficulty: 'medium',
@@ -166,7 +167,7 @@ export const PHONEMES: Phoneme[] = [
     examples: [
       { word: 'Mitte', ipa: '[ˈmɪtə]', translation: 'meio', audioId: 'phoneme_i_short' },
       { word: 'gibt', ipa: '[gɪpt]', translation: 'dá', audioId: 'phoneme_i_short' },
-      { word: 'wir', ipa: '[viːɐ̯]', translation: 'nós', audioId: 'phoneme_i_long' }
+      { word: 'Kind', ipa: '[kɪnt]', translation: 'criança', audioId: 'phoneme_i_short' }
     ],
     minimalPairSets: ['MP-03'],
     difficulty: 'medium',
@@ -365,7 +366,7 @@ export const PHONEMES: Phoneme[] = [
     examples: [
       { word: 'bitte', ipa: '[ˈbɪtə]', translation: 'por favor', audioId: 'phoneme_schwa' },
       { word: 'Männer', ipa: '[ˈmɛnɐ]', translation: 'homens', audioId: 'phoneme_vocalic_r' },
-      { word: 'Kuh', ipa: '[kuː]', translation: 'vaca', audioId: 'phoneme_u_long' }
+      { word: 'Hose', ipa: '[ˈhoːzə]', translation: 'calça', audioId: 'phoneme_schwa' }
     ],
     minimalPairSets: [],
     difficulty: 'easy',
@@ -535,7 +536,7 @@ export const PHONEMES: Phoneme[] = [
     },
     examples: [
       { word: 'öffnen', ipa: '[ˈœfnən]', translation: 'abrir', audioId: 'phoneme_oe_short' },
-      { word: 'Häuser', ipa: '[ˈhaʊ̯zəʁ]', translation: 'casas', audioId: 'phoneme_au' },
+      { word: 'Häuser', ipa: '[ˈhɔʏ̯zɐ]', translation: 'casas', audioId: 'phoneme_au' },
       { word: 'schön', ipa: '[ʃøːn]', translation: 'bonito', audioId: 'phoneme_oe_long' }
     ],
     minimalPairSets: ['MP-07'],
@@ -675,7 +676,7 @@ export const PHONEMES: Phoneme[] = [
       ]
     },
     examples: [
-      { word: 'Park', ipa: '[paʁk]', translation: 'parque', audioId: 'phoneme_p' },
+      { word: 'Park', ipa: '[pʰaʁk]', translation: 'parque', audioId: 'phoneme_p' },
       { word: 'Bett', ipa: '[bɛt]', translation: 'cama', audioId: 'phoneme_b' },
       { word: 'app', ipa: '[ap]', translation: 'app', audioId: 'phoneme_p' }
     ],
@@ -708,7 +709,7 @@ export const PHONEMES: Phoneme[] = [
     },
     examples: [
       { word: 'Bett', ipa: '[bɛt]', translation: 'cama', audioId: 'phoneme_b' },
-      { word: 'Park', ipa: '[paʁk]', translation: 'parque', audioId: 'phoneme_p' },
+      { word: 'Park', ipa: '[pʰaʁk]', translation: 'parque', audioId: 'phoneme_p' },
       { word: 'ab', ipa: '[ap]', translation: 'de/fora', audioId: 'phoneme_p_final' }
     ],
     minimalPairSets: ['MP-18', 'MP-19'],
@@ -739,7 +740,7 @@ export const PHONEMES: Phoneme[] = [
       ]
     },
     examples: [
-      { word: 'Tag', ipa: '[taːk]', translation: 'dia', audioId: 'phoneme_t' },
+      { word: 'Tag', ipa: '[tʰaːk]', translation: 'dia', audioId: 'phoneme_t' },
       { word: 'Bett', ipa: '[bɛt]', translation: 'cama', audioId: 'phoneme_t_final' },
       { word: 'Da', ipa: '[daː]', translation: 'lá/então', audioId: 'phoneme_d' }
     ],
@@ -772,7 +773,7 @@ export const PHONEMES: Phoneme[] = [
     },
     examples: [
       { word: 'Da', ipa: '[daː]', translation: 'lá/então', audioId: 'phoneme_d' },
-      { word: 'Tag', ipa: '[taːk]', translation: 'dia', audioId: 'phoneme_t' },
+      { word: 'Tag', ipa: '[tʰaːk]', translation: 'dia', audioId: 'phoneme_t' },
       { word: 'Rad', ipa: '[ʁaːt]', translation: 'roda', audioId: 'phoneme_t_final' }
     ],
     minimalPairSets: ['MP-19', 'MP-21'],
@@ -803,7 +804,7 @@ export const PHONEMES: Phoneme[] = [
       ]
     },
     examples: [
-      { word: 'Kind', ipa: '[kɪnt]', translation: 'criança', audioId: 'phoneme_k' },
+      { word: 'Kind', ipa: '[kʰɪnt]', translation: 'criança', audioId: 'phoneme_k' },
       { word: 'Buch', ipa: '[buːx]', translation: 'livro', audioId: 'phoneme_ch_ach' },
       { word: 'gut', ipa: '[ɡuːt]', translation: 'bom', audioId: 'phoneme_g' }
     ],
@@ -836,8 +837,8 @@ export const PHONEMES: Phoneme[] = [
     },
     examples: [
       { word: 'gut', ipa: '[ɡuːt]', translation: 'bom', audioId: 'phoneme_g' },
-      { word: 'Kind', ipa: '[kɪnt]', translation: 'criança', audioId: 'phoneme_k' },
-      { word: 'Tag', ipa: '[taːk]', translation: 'dia', audioId: 'phoneme_k_final' }
+      { word: 'Kind', ipa: '[kʰɪnt]', translation: 'criança', audioId: 'phoneme_k' },
+      { word: 'Tag', ipa: '[tʰaːk]', translation: 'dia', audioId: 'phoneme_k_final' }
     ],
     minimalPairSets: ['MP-22'],
     difficulty: 'medium',

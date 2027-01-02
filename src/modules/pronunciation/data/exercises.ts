@@ -75,7 +75,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
   },
   {
     id: 'listen-008',
-    audioId: 'phoneme_voiced_r',
+    audioId: 'consonant_r',
     germanText: 'Vater',
     portugueseTranslation: 'pai',
     options: ['Vater', 'Wasser', 'Rad', 'Tag'],

@@ -1,8 +1,8 @@
 /**
  * German phoneme definitions for Pronunciation Lab
- * Source: PHONETIC_REFERENCE.md, PRONUNCIATION_METHODOLOGY.md
+ * Source: GERMAN_PHONETIC_INVENTORY.md (v2.0 validated), PRONUNCIATION_METHODOLOGY.md
  * Total: 42 phonemes (18 monophthongs + 3 diphthongs + 21 consonants)
- * CORRECTED: Fixed vowel length mismatches, IPA accuracy, example word consistency
+ * CORRECTED: All vowel examples match validated IPA, orthography rules fixed
  */
 
 import type { Phoneme } from '../types/phoneme';
@@ -102,7 +102,7 @@ export const PHONEMES: Phoneme[] = [
     examples: [
       { word: 'Bett', ipa: '[bɛt]', translation: 'cama', audioId: 'phoneme_e_short' },
       { word: 'Männer', ipa: '[ˈmɛnɐ]', translation: 'homens', audioId: 'phoneme_e_short' },
-      { word: 'zehn', ipa: '[tseːn]', translation: 'dez', audioId: 'phoneme_e_long' }
+      { word: 'Geld', ipa: '[gɛlt]', translation: 'dinheiro', audioId: 'phoneme_e_short' }
     ],
     minimalPairSets: ['MP-02'],
     difficulty: 'medium',
@@ -134,7 +134,7 @@ export const PHONEMES: Phoneme[] = [
     examples: [
       { word: 'mehr', ipa: '[meːɐ̯]', translation: 'mais', audioId: 'phoneme_e_long' },
       { word: 'See', ipa: '[zeː]', translation: 'lago', audioId: 'phoneme_e_long' },
-      { word: 'Bett', ipa: '[bɛt]', translation: 'cama', audioId: 'phoneme_e_short' }
+      { word: 'Schnee', ipa: '[ˈʃneː]', translation: 'neve', audioId: 'phoneme_e_long' }
     ],
     minimalPairSets: ['MP-02'],
     difficulty: 'medium',
@@ -199,7 +199,7 @@ export const PHONEMES: Phoneme[] = [
     examples: [
       { word: 'wir', ipa: '[viːɐ̯]', translation: 'nós', audioId: 'phoneme_i_long' },
       { word: 'Biene', ipa: '[ˈbiːnə]', translation: 'abelha', audioId: 'phoneme_i_long' },
-      { word: 'Mitte', ipa: '[ˈmɪtə]', translation: 'meio', audioId: 'phoneme_i_short' }
+      { word: 'Liebe', ipa: '[ˈliːbə]', translation: 'amor', audioId: 'phoneme_i_long' }
     ],
     minimalPairSets: ['MP-03'],
     difficulty: 'easy',
@@ -233,7 +233,7 @@ export const PHONEMES: Phoneme[] = [
     examples: [
       { word: 'Gott', ipa: '[gɔt]', translation: 'Deus', audioId: 'phoneme_o_short' },
       { word: 'kommen', ipa: '[ˈkɔmən]', translation: 'vir', audioId: 'phoneme_o_short' },
-      { word: 'Boot', ipa: '[boːt]', translation: 'barco', audioId: 'phoneme_o_long' }
+      { word: 'Sonne', ipa: '[ˈzɔnə]', translation: 'sol', audioId: 'phoneme_o_short' }
     ],
     minimalPairSets: ['MP-04'],
     difficulty: 'medium',
@@ -266,7 +266,7 @@ export const PHONEMES: Phoneme[] = [
     examples: [
       { word: 'Boot', ipa: '[boːt]', translation: 'barco', audioId: 'phoneme_o_long' },
       { word: 'Rose', ipa: '[ˈʁoːzə]', translation: 'rosa', audioId: 'phoneme_o_long' },
-      { word: 'Gott', ipa: '[gɔt]', translation: 'Deus', audioId: 'phoneme_o_short' }
+      { word: 'Brot', ipa: '[bʁoːt]', translation: 'pão', audioId: 'phoneme_o_long' }
     ],
     minimalPairSets: ['MP-04'],
     difficulty: 'medium',
@@ -299,8 +299,8 @@ export const PHONEMES: Phoneme[] = [
     },
     examples: [
       { word: 'Mutter', ipa: '[ˈmʊtɐ]', translation: 'mãe', audioId: 'phoneme_u_short' },
-      { word: 'küssen', ipa: '[ˈkʏsn̩]', translation: 'beijar', audioId: 'phoneme_y_short' },
-      { word: 'Kuh', ipa: '[kuː]', translation: 'vaca', audioId: 'phoneme_u_long' }
+      { word: 'Bus', ipa: '[bʊs]', translation: 'ônibus', audioId: 'phoneme_u_short' },
+      { word: 'Kunde', ipa: '[ˈkʊndə]', translation: 'cliente', audioId: 'phoneme_u_short' }
     ],
     minimalPairSets: ['MP-05'],
     difficulty: 'medium',
@@ -333,7 +333,7 @@ export const PHONEMES: Phoneme[] = [
     examples: [
       { word: 'Kuh', ipa: '[kuː]', translation: 'vaca', audioId: 'phoneme_u_long' },
       { word: 'Schuh', ipa: '[ʃuː]', translation: 'sapato', audioId: 'phoneme_u_long' },
-      { word: 'Mutter', ipa: '[ˈmʊtɐ]', translation: 'mãe', audioId: 'phoneme_u_short' }
+      { word: 'gut', ipa: '[ɡuːt]', translation: 'bom', audioId: 'phoneme_u_long' }
     ],
     minimalPairSets: ['MP-05'],
     difficulty: 'easy',
@@ -365,8 +365,8 @@ export const PHONEMES: Phoneme[] = [
     },
     examples: [
       { word: 'bitte', ipa: '[ˈbɪtə]', translation: 'por favor', audioId: 'phoneme_schwa' },
-      { word: 'Männer', ipa: '[ˈmɛnɐ]', translation: 'homens', audioId: 'phoneme_vocalic_r' },
-      { word: 'Hose', ipa: '[ˈhoːzə]', translation: 'calça', audioId: 'phoneme_schwa' }
+      { word: 'Hose', ipa: '[ˈhoːzə]', translation: 'calça', audioId: 'phoneme_schwa' },
+      { word: 'legen', ipa: '[ˈleːɡən]', translation: 'deixar', audioId: 'phoneme_schwa' }
     ],
     minimalPairSets: [],
     difficulty: 'easy',
@@ -398,7 +398,7 @@ export const PHONEMES: Phoneme[] = [
     examples: [
       { word: 'Vater', ipa: '[ˈfaːtɐ]', translation: 'pai', audioId: 'phoneme_vocalic_r' },
       { word: 'Männer', ipa: '[ˈmɛnɐ]', translation: 'homens', audioId: 'phoneme_vocalic_r' },
-      { word: 'bitte', ipa: '[ˈbɪtə]', translation: 'por favor', audioId: 'phoneme_schwa' }
+      { word: 'Wasser', ipa: '[ˈvasɐ]', translation: 'água', audioId: 'phoneme_vocalic_r' }
     ],
     minimalPairSets: [],
     difficulty: 'medium',
@@ -432,7 +432,7 @@ export const PHONEMES: Phoneme[] = [
     examples: [
       { word: 'fühlen', ipa: '[ˈfyːlən]', translation: 'sentir', audioId: 'phoneme_y_long' },
       { word: 'Tür', ipa: '[tyːɐ̯]', translation: 'porta', audioId: 'phoneme_y_long' },
-      { word: 'müde', ipa: '[ˈmʏdə]', translation: 'cansado', audioId: 'phoneme_y_short' }
+      { word: 'über', ipa: '[ˈyːbɐ]', translation: 'sobre', audioId: 'phoneme_y_long' }
     ],
     minimalPairSets: ['MP-06', 'MP-09', 'MP-12'],
     difficulty: 'critical',
@@ -468,7 +468,7 @@ export const PHONEMES: Phoneme[] = [
     examples: [
       { word: 'müde', ipa: '[ˈmʏdə]', translation: 'cansado', audioId: 'phoneme_y_short' },
       { word: 'Küsse', ipa: '[ˈkʏsə]', translation: 'beijos', audioId: 'phoneme_y_short' },
-      { word: 'Bürgermeister', ipa: '[ˈbyːʁgɐˈmaɪstɐ]', translation: 'prefeito', audioId: 'phoneme_y_long' }
+      { word: 'fünf', ipa: '[fʏnf]', translation: 'cinco', audioId: 'phoneme_y_short' }
     ],
     minimalPairSets: ['MP-06', 'MP-08', 'MP-13'],
     difficulty: 'critical',
@@ -504,8 +504,8 @@ export const PHONEMES: Phoneme[] = [
     },
     examples: [
       { word: 'schön', ipa: '[ʃøːn]', translation: 'bonito', audioId: 'phoneme_oe_long' },
-      { word: 'Tört', ipa: '[tøːɐ̯t]', translation: 'esquema', audioId: 'phoneme_oe_long' },
-      { word: 'öffnen', ipa: '[ˈœfnən]', translation: 'abrir', audioId: 'phoneme_oe_short' }
+      { word: 'können', ipa: '[ˈkøːnən]', translation: 'poder', audioId: 'phoneme_oe_long' },
+      { word: 'Söhne', ipa: '[ˈzøːnə]', translation: 'filhos', audioId: 'phoneme_oe_long' }
     ],
     minimalPairSets: ['MP-07', 'MP-10', 'MP-11'],
     difficulty: 'critical',
@@ -530,14 +530,14 @@ export const PHONEMES: Phoneme[] = [
       airflow: 'unimpeded',
       voicing: 'voiced',
       steps: [
-        '1. Same as /a/ but with rounded lips',
+        '1. Same as /ɛ/ but with rounded lips',
         '2. Tongue at open-mid front'
       ]
     },
     examples: [
       { word: 'öffnen', ipa: '[ˈœfnən]', translation: 'abrir', audioId: 'phoneme_oe_short' },
-      { word: 'Häuser', ipa: '[ˈhɔʏ̯zɐ]', translation: 'casas', audioId: 'phoneme_au' },
-      { word: 'schön', ipa: '[ʃøːn]', translation: 'bonito', audioId: 'phoneme_oe_long' }
+      { word: 'Hölle', ipa: '[ˈhœlə]', translation: 'inferno', audioId: 'phoneme_oe_short' },
+      { word: 'zwölf', ipa: '[t͡svœlf]', translation: 'doze', audioId: 'phoneme_oe_short' }
     ],
     minimalPairSets: ['MP-07'],
     difficulty: 'critical',
@@ -605,7 +605,7 @@ export const PHONEMES: Phoneme[] = [
     examples: [
       { word: 'Haus', ipa: '[haʊ̯s]', translation: 'casa', audioId: 'phoneme_au' },
       { word: 'Braut', ipa: '[bʁaʊ̯t]', translation: 'noiva', audioId: 'phoneme_au' },
-      { word: 'mein', ipa: '[maɪ̯n]', translation: 'meu', audioId: 'phoneme_ai' }
+      { word: 'Maus', ipa: '[maʊ̯s]', translation: 'rato', audioId: 'phoneme_au' }
     ],
     minimalPairSets: ['MP-14', 'MP-16'],
     difficulty: 'medium',
@@ -637,7 +637,7 @@ export const PHONEMES: Phoneme[] = [
     examples: [
       { word: 'neu', ipa: '[nɔʏ̯]', translation: 'novo', audioId: 'phoneme_oy' },
       { word: 'Häuser', ipa: '[ˈhɔʏ̯zɐ]', translation: 'casas', audioId: 'phoneme_oy' },
-      { word: 'Haus', ipa: '[haʊ̯s]', translation: 'casa', audioId: 'phoneme_au' }
+      { word: 'neun', ipa: '[nɔʏ̯n]', translation: 'nove', audioId: 'phoneme_oy' }
     ],
     minimalPairSets: ['MP-15', 'MP-16', 'MP-17'],
     difficulty: 'critical',
@@ -660,7 +660,7 @@ export const PHONEMES: Phoneme[] = [
     ipa: '/p/',
     category: 'consonant',
     subcategory: 'plosive',
-    orthography: ['p', 'pp'],
+    orthography: ['p', 'pp', 'ph'],
     length: 'short',
     tense: false,
     articulation: {
@@ -672,17 +672,17 @@ export const PHONEMES: Phoneme[] = [
       steps: [
         '1. Close lips completely',
         '2. Build up air pressure',
-        '3. Release with strong puff of air (aspirated)'
+        '3. Release with strong puff of air (aspirated [pʰ] in stressed syllable onset)'
       ]
     },
     examples: [
       { word: 'Park', ipa: '[pʰaʁk]', translation: 'parque', audioId: 'phoneme_p' },
       { word: 'Bett', ipa: '[bɛt]', translation: 'cama', audioId: 'phoneme_b' },
-      { word: 'app', ipa: '[ap]', translation: 'app', audioId: 'phoneme_p' }
+      { word: 'App', ipa: '[ap]', translation: 'app', audioId: 'phoneme_p' }
     ],
     minimalPairSets: ['MP-18'],
     difficulty: 'easy',
-    commonErrorsBR: ['Portuguese p is unaspirated — German p is aspirated [pʰ]'],
+    commonErrorsBR: ['Portuguese p is unaspirated — German p is aspirated [pʰ] in stressed onset'],
     unitId: 'unit04',
     orderInUnit: 1
   },
@@ -736,7 +736,7 @@ export const PHONEMES: Phoneme[] = [
       steps: [
         '1. Tongue tip behind upper teeth',
         '2. Build up air pressure',
-        '3. Release with strong puff of air (aspirated [tʰ])'
+        '3. Release with strong puff of air (aspirated [tʰ] in stressed onset)'
       ]
     },
     examples: [
@@ -746,7 +746,7 @@ export const PHONEMES: Phoneme[] = [
     ],
     minimalPairSets: ['MP-19', 'MP-20'],
     difficulty: 'easy',
-    commonErrorsBR: ['Portuguese t is unaspirated — German t is aspirated [tʰ]'],
+    commonErrorsBR: ['Portuguese t is unaspirated — German t is aspirated [tʰ] in stressed onset'],
     unitId: 'unit04',
     orderInUnit: 3
   },
@@ -800,7 +800,7 @@ export const PHONEMES: Phoneme[] = [
       steps: [
         '1. Tongue back against soft palate',
         '2. Build up air pressure',
-        '3. Release with strong puff of air (aspirated [kʰ])'
+        '3. Release with strong puff of air (aspirated [kʰ] in stressed onset)'
       ]
     },
     examples: [
@@ -810,7 +810,7 @@ export const PHONEMES: Phoneme[] = [
     ],
     minimalPairSets: ['MP-21', 'MP-22'],
     difficulty: 'easy',
-    commonErrorsBR: ['Portuguese k is unaspirated — German k is aspirated [kʰ]'],
+    commonErrorsBR: ['Portuguese k is unaspirated — German k is aspirated [kʰ] in stressed onset'],
     unitId: 'unit04',
     orderInUnit: 5
   },
@@ -853,7 +853,7 @@ export const PHONEMES: Phoneme[] = [
     ipa: '/f/',
     category: 'consonant',
     subcategory: 'fricative',
-    orthography: ['f', 'ff', 'ph', 'v (final)'],
+    orthography: ['f', 'ff', 'ph', 'v (initial native)'],
     length: 'short',
     tense: false,
     articulation: {
@@ -885,7 +885,7 @@ export const PHONEMES: Phoneme[] = [
     ipa: '/v/',
     category: 'consonant',
     subcategory: 'fricative',
-    orthography: ['v', 'w', 'f (initial)'],
+    orthography: ['v (medial/final native)', 'w'],
     length: 'short',
     tense: false,
     articulation: {
@@ -901,15 +901,15 @@ export const PHONEMES: Phoneme[] = [
       ]
     },
     examples: [
-      { word: 'Vater', ipa: '[ˈfaːtɐ]', translation: 'pai', audioId: 'phoneme_v' },
       { word: 'Wasser', ipa: '[ˈvasɐ]', translation: 'água', audioId: 'phoneme_v' },
+      { word: 'haben', ipa: '[ˈhaːbən]', translation: 'ter', audioId: 'phoneme_v' },
       { word: 'Lauf', ipa: '[laʊ̯f]', translation: 'corrida', audioId: 'phoneme_f' }
     ],
     minimalPairSets: ['MP-23'],
     difficulty: 'medium',
     commonErrorsBR: [
       'German w = [v] — Portuguese w does not exist',
-      'German v at word start = [f] (devoicing)'
+      'German v at word start = [f] (devoicing — see /f/)'
     ],
     unitId: 'unit04',
     orderInUnit: 8
@@ -920,7 +920,7 @@ export const PHONEMES: Phoneme[] = [
     ipa: '/s/',
     category: 'consonant',
     subcategory: 'fricative',
-    orthography: ['s', 'ss', 'ß', 'c', 'z (initial)'],
+    orthography: ['s (final)', 'ss', 'ß', 'c (before e/i)'],
     length: 'short',
     tense: false,
     articulation: {
@@ -938,11 +938,11 @@ export const PHONEMES: Phoneme[] = [
     examples: [
       { word: 'Haus', ipa: '[haʊ̯s]', translation: 'casa', audioId: 'phoneme_s' },
       { word: 'Sonne', ipa: '[ˈzɔnə]', translation: 'sol', audioId: 'phoneme_s_voiced' },
-      { word: 'ß (Eszett)', ipa: '[s]', translation: 'ss after long vowel', audioId: 'phoneme_s' }
+      { word: 'Straße', ipa: '[ˈʃtʁaːsə]', translation: 'rua', audioId: 'phoneme_s' }
     ],
     minimalPairSets: ['MP-20'],
     difficulty: 'easy',
-    commonErrorsBR: ['Portuguese s varies — German initial s = [z]'],
+    commonErrorsBR: ['Portuguese s varies — German final s = [s], initial s = [z]'],
     unitId: 'unit04',
     orderInUnit: 9
   },
@@ -952,7 +952,7 @@ export const PHONEMES: Phoneme[] = [
     ipa: '/z/',
     category: 'consonant',
     subcategory: 'fricative',
-    orthography: ['s (initial)', 'z', 'ß (between vowels)'],
+    orthography: ['s (initial)', 'ß (intervocalic)'],
     length: 'short',
     tense: false,
     articulation: {
@@ -976,7 +976,8 @@ export const PHONEMES: Phoneme[] = [
     difficulty: 'medium',
     commonErrorsBR: [
       'German initial s = [z] — Portuguese initial s = [s]',
-      'German final s = [s] — Portuguese final s = [s] or [ʃ]'
+      'German final s = [s] — Portuguese final s = [s] or [ʃ]',
+      'German z = [ts] NOT [z] — see /ts/ affricate'
     ],
     unitId: 'unit04',
     orderInUnit: 10
@@ -1112,7 +1113,7 @@ export const PHONEMES: Phoneme[] = [
     ],
     minimalPairSets: [],
     difficulty: 'easy',
-    commonErrorsBR: ['Portuguese "rr" in "honra" is silent — German h is always pronounced'],
+    commonErrorsBR: ['Portuguese "h" in "honra" is silent — German h is always pronounced'],
     unitId: 'unit04',
     orderInUnit: 14
   },
@@ -1259,7 +1260,7 @@ export const PHONEMES: Phoneme[] = [
     ipa: '/ts/',
     category: 'consonant',
     subcategory: 'affricate',
-    orthography: ['z', 'tz', 'z (initial)'],
+    orthography: ['z', 'tz'],
     length: 'short',
     tense: false,
     articulation: {
@@ -1490,7 +1491,7 @@ export const PHONEMES: Phoneme[] = [
     ipa: '/[f]/',
     category: 'consonant',
     subcategory: 'fricative',
-    orthography: ['v (initial)', 'w', 'f'],
+    orthography: ['v (initial native)', 'w'],
     length: 'short',
     tense: false,
     articulation: {
@@ -1500,8 +1501,9 @@ export const PHONEMES: Phoneme[] = [
       airflow: 'continuous friction',
       voicing: 'voiceless',
       steps: [
-        '1. German initial v/w = [f]',
-        '2. Same as /f/ — voiceless labiodental fricative'
+        '1. German initial v (native words) = [f]',
+        '2. German w = [v] (always)',
+        '3. Same articulation as /f/ — voiceless labiodental fricative'
       ]
     },
     examples: [
